@@ -13,6 +13,9 @@ announcements:
 latest_posts:
   enabled: false
 ---
+
+{% include academic_style.html %}
+
 <div class="bo-kicker">Marketing &amp; Business Information Systems</div>
 <div class="bo-intro">
 <p>I am an Assistant Lecturer at Technological University Dublin. My research brings together marketing and information systems to understand how digital technologies shape consumer behaviour, engagement and wellbeing.</p>
