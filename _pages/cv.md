@@ -1,20 +1,25 @@
 ---
 layout: page
-permalink: /cv/
 title: CV
+permalink: /cv/
 nav: true
 nav_order: 5
 ---
 
 ## Academic appointment
 
-Assistant Lecturer, Technological University Dublin (2025–present).
+**Assistant Lecturer**, Technological University Dublin · 2025–present
 
 ## Education
 
-- PhD in Marketing, Dokuz Eylül University.
-- Doctoral research in Business Information Systems, University of Galway.
+**University of Galway** — Doctoral research in Business Information Systems; viva completed in October 2026.
+
+**Dokuz Eylül University** — PhD in Marketing.
 
 ## Research interests
 
-Digital marketing, sharing economy, videoconferencing fatigue and digital communication.
+Digital marketing, sharing economy, videoconferencing fatigue, digital communication and consumer behaviour.
+
+## Research methods
+
+Quantitative research, systematic literature reviews and experimental studies.
