@@ -6,6 +6,9 @@ nav: true
 nav_order: 6
 ---
 
+{% include academic_style.html %}
+
+
 School of Marketing and Entrepreneurship
 
 Technological University Dublin, Ireland
