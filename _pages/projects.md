@@ -6,6 +6,9 @@ nav: true
 nav_order: 4
 ---
 
+{% include academic_style.html %}
+
+
 ## Videoconferencing fatigue
 
 Research on digital communication, interface design and the experience of videoconferencing.
