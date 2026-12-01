@@ -6,6 +6,9 @@ nav: true
 nav_order: 5
 ---
 
+{% include academic_style.html %}
+
+
 ## Academic appointment
 
 **Assistant Lecturer**, Technological University Dublin · 2025–present
