@@ -6,6 +6,9 @@ nav: true
 nav_order: 3
 ---
 
+{% include academic_style.html %}
+
+
 ## Technological University Dublin
 
 My teaching spans business, digital marketing and information systems. Modules include:
