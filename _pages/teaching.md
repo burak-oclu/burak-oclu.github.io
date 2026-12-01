@@ -1,15 +1,22 @@
 ---
 layout: page
+title: Teaching
 permalink: /teaching/
-title: teaching
-description: Course materials, schedules, and resources for classes taught.
 nav: true
-nav_order: 6
-calendar: true
+nav_order: 3
 ---
 
-This page displays a collection of courses with detailed schedules, materials, and resources. You can organize your courses by years, terms, or topics.
+## Technological University Dublin
 
-{% include calendar.liquid calendar_id='test@gmail.com' timezone='Asia/Shanghai' %}
+My teaching spans business, digital marketing and information systems. Modules include:
 
-{% include courses.liquid %}
+- Global Business
+- Online Selling and Sales Management
+- Quantitative Methods
+- Data and the Digital
+- Business IT and Introduction to Data Analysis
+- Trends in Cultures and Societies
+
+## Teaching approach
+
+I use practical business cases, interactive activities and applied data analysis to connect academic concepts with professional practice.
