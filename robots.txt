@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://burak-oclu.github.io/sitemap.xml
