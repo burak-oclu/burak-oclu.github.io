@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://burak-oclu.github.io/sitemap.xml
+Sitemap: https://www.burak.ie/sitemap.xml
