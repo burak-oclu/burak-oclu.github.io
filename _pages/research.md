@@ -6,6 +6,9 @@ nav: true
 nav_order: 1
 ---
 
+{% include academic_style.html %}
+
+
 ## Videoconferencing fatigue
 
 My research examines how digital communication environments influence fatigue, stress and engagement, including the role of interface design and meeting formats.
