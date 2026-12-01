@@ -6,6 +6,9 @@ nav: true
 nav_order: 2
 ---
 
+{% include academic_style.html %}
+
+
 ## Teaching and learning
 
 Öçlü, B. (2025). *Breaking the Silence: Encouraging Engagement with Written Responses via Whiteboard*. TU Dublin, Case Studies: Digital Education.
