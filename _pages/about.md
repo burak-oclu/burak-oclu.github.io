@@ -1,21 +1,23 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: Assistant Lecturer in Business and Digital Marketing | TU Dublin
+subtitle: Lecturer in Business and Digital Marketing · TU Dublin
 profile:
   align: right
   image:
 selected_papers: false
-social: false
+social: true
 announcements:
   enabled: false
 latest_posts:
   enabled: false
 ---
 
-I am an Assistant Lecturer at Technological University Dublin, Ireland. My teaching and research interests span digital marketing, business information systems and the impact of digital technologies on human behaviour.
+I am an Assistant Lecturer at Technological University Dublin. My academic work brings together marketing and business information systems, exploring how digital technologies shape consumer behaviour, engagement and wellbeing.
 
-My research explores videoconferencing fatigue, digital communication, consumer behaviour and the sharing economy.
+My doctoral research at the University of Galway focuses on videoconferencing fatigue. My earlier PhD in Marketing at Dokuz Eylül University examined the sharing economy.
 
-I am interested in connecting academic research with practical challenges in business and society.
+In teaching, I connect business theory with practice through case studies, applied data analysis and interactive learning.
+
+[Research interests](/research/) · [Academic CV](/cv/) · [Contact](/contact/)
