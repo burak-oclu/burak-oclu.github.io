@@ -1,0 +1,80 @@
+"""Verify the academic site's generated pages and key interactions before publishing."""
+import functools
+import http.server
+import json
+from pathlib import Path
+import shutil
+import sys
+import threading
+from playwright.sync_api import sync_playwright
+
+root = Path(sys.argv[1]).resolve()
+routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
+for path in ('assets/css/academic-style.css', 'assets/js/academic-site.js',
+             'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
+             'assets/bibliography/selected-works.bib'):
+    assert (root / path).is_file(), f'Missing {path}'
+assert (root / 'assets/pdf/academic-cv.pdf').read_bytes().startswith(b'%PDF-'), 'Invalid PDF'
+for route in routes:
+    html = (root / route.strip('/') / 'index.html').read_text(encoding='utf-8')
+    assert 'bo-header' in html and 'bo-navigation' in html, f'Wrong layout: {route}'
+    assert 'id="navbar"' not in html, f'Legacy navigation: {route}'
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        pass
+handler = functools.partial(QuietHandler, directory=str(root))
+with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}'
+    with sync_playwright() as pw:
+        chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
+        opts = {'executable_path': chrome} if chrome else {}
+        browser = pw.chromium.launch(headless=True, args=['--no-sandbox'], **opts)
+        checks = []
+        for width in (320, 390, 768, 1024, 1440):
+            page = browser.new_page(viewport={'width': width, 'height': 850})
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            for route in routes:
+                response = page.goto(url + route, wait_until='load')
+                assert response and response.ok, f'HTTP error: {route}'
+                page.locator('html.bo-js').wait_for()
+                assert page.locator('h1').count() == 1, f'Unexpected heading count: {route}'
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Horizontal overflow: {route} at {width}px'
+                assert page.locator('#bo-navigation a').count() == len(routes), f'Incomplete navigation: {route}'
+                assert page.locator('#bo-navigation [aria-current="page"]').count() == 1, f'No active page: {route}'
+                if width <= 980:
+                    assert not page.locator('#bo-navigation').is_visible(), 'Mobile menu must start closed'
+                    page.locator('#bo-menu-toggle').click()
+                    assert page.locator('#bo-navigation').is_visible(), 'Mobile menu did not open'
+                    page.keyboard.press('Escape')
+                    assert not page.locator('#bo-navigation').is_visible(), 'Mobile menu did not close'
+                else:
+                    assert page.locator('#bo-navigation').is_visible(), 'Desktop menu hidden'
+                if route == '/':
+                    assert page.locator('.bo-portrait img').evaluate('el => el.complete && el.naturalWidth >= 800'), 'Portrait did not load at expected resolution'
+                    assert '100+' in page.locator('.bo-metrics').inner_text()
+                checks.append({'route': route, 'width': width, 'passed': True})
+            page.goto(url + '/publications/', wait_until='load')
+            rows = page.locator('#pub-list .bo-paper')
+            assert rows.count() >= 14
+            page.locator('#pub-search').fill('zz_no_publication_matches_zz')
+            assert page.locator('#pub-list .bo-paper:visible').count() == 0
+            assert page.locator('#pub-empty').is_visible()
+            page.locator('#pub-reset').click()
+            assert page.locator('#pub-list .bo-paper:visible').count() == rows.count()
+            page.locator('#pub-year').select_option('2025')
+            assert page.locator('#pub-list .bo-paper:visible').count() > 0
+            assert page.locator('#pub-list .bo-paper:visible').count() < rows.count()
+            page.locator('#bo-theme').click()
+            assert page.locator('html').get_attribute('data-theme') == 'dark'
+            page.goto(url + '/cv/', wait_until='load')
+            assert page.locator('html').get_attribute('data-theme') == 'dark'
+            assert page.locator('a[href="/assets/pdf/academic-cv.pdf"]').count() == 1
+            assert not errors, f'Browser errors at {width}px: {errors}'
+            page.close()
+        browser.close()
+    server.shutdown()
+(root / 'assets' / 'site-checks.json').write_text(json.dumps({'status':'passed','viewport_widths':[320,390,768,1024,1440],'page_checks':checks,'interactions':['menu','publication filters','theme persistence','portrait','PDF']},indent=2))
+print(f'PASS: {len(checks)} responsive page checks and interaction tests')
