@@ -26,6 +26,8 @@ latest_posts:
 
 My doctoral research at the University of Galway examines the antecedents, consequences and coping strategies of videoconferencing fatigue. I also hold a PhD in Marketing from Dokuz Eylül University, where my research focused on the sharing economy.
 
+My academic background also includes an MSc in Supply Chain Management from Istanbul University, a Bachelor of Business Administration and Erasmus exchange studies at the University of Applied Sciences Worms in Germany.
+
 ## Research and teaching
 
 <div class="bo-grid"><a class="bo-card" href="/research/"><strong>Digital wellbeing</strong><span>Videoconferencing fatigue, digital communication and engagement.</span></a><a class="bo-card" href="/research/"><strong>Consumer behaviour</strong><span>Digital marketing and the sharing economy.</span></a><a class="bo-card" href="/teaching/"><strong>Higher education</strong><span>Applied business education, data analysis and student engagement.</span></a></div>
