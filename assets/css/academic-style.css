@@ -95,6 +95,7 @@ a.bo-card:hover{box-shadow:0 4px 16px #14243815;transform:translateY(-2px);borde
  .bo-nav-controls{order:0}
  .bo-menu-toggle{display:inline-flex}
  #bo-navigation{width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px 0 10px}
+ #bo-navigation:not(.bo-open){display:none}
  #bo-navigation a{padding:12px 10px;font-size:.92rem}
  .bo-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .bo-filter input{grid-column:1/-1}
@@ -117,3 +118,23 @@ a.bo-card:hover{box-shadow:0 4px 16px #14243815;transform:translateY(-2px);borde
 @media(max-width:360px){.bo-nav-shell{padding:8px 13px}.bo-brand{font-size:.83rem}.bo-menu-toggle{padding:0 7px}.bo-menu-toggle span{display:none}.bo-main{padding-left:15px;padding-right:15px}.bo-section-head a{font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 @media print{.bo-header,.bo-footer,.bo-filter,.bo-actions,.bo-icons,.bo-skip{display:none!important}body,.bo-main{background:#fff!important;color:#111!important;margin:0;padding:0;max-width:none}.bo-section,.bo-event{break-inside:avoid}.bo-page-title{padding:0}.bo-card{border:0}.bo-portrait{max-width:120px}a{color:#111!important}}
+
+/* Compact mobile navigation: one slim row; menu overlays the page only when opened. */
+@media(max-width:980px){
+  html{scroll-padding-top:62px}
+  .bo-nav-shell{position:relative;min-height:48px;padding:2px 16px;gap:6px;flex-wrap:wrap}
+  .bo-brand{font-size:.91rem;line-height:1.2;font-weight:600;letter-spacing:-.025em}
+  .bo-nav-controls{gap:0;flex-shrink:0}
+  .bo-theme,.bo-menu-toggle{border:0;border-radius:4px;width:44px;min-width:44px;height:44px;padding:0;background:transparent}
+  .bo-theme svg{width:17px;height:17px}
+  .bo-menu-toggle svg{width:21px;height:21px}
+  .bo-menu-toggle span{display:none}
+  #bo-navigation.bo-open{position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 50px);overflow-y:auto;overscroll-behavior:contain;background:#142438;padding:8px 16px 14px;box-shadow:0 12px 20px #0003;border-top:1px solid #334e68;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  #bo-navigation a{min-height:44px;display:flex;align-items:center;font-size:.88rem;padding:10px 12px}
+}
+@media(max-width:360px){.bo-nav-shell{padding:2px 12px}.bo-brand{font-size:.85rem}}
+.bo-journey-subtitle{font-size:1.05rem;font-weight:650;color:var(--ink);margin:24px 0 12px}
+
+/* Visible mobile menu label without increasing header height. */
+@media(max-width:980px){.bo-menu-toggle{width:auto;min-width:44px;padding:0 6px;gap:5px;flex-shrink:0}.bo-menu-toggle span{display:inline;font-size:.78rem;font-weight:500;line-height:1;white-space:nowrap}.bo-menu-toggle svg{flex-shrink:0;width:19px;height:19px}}
+@media(max-width:360px){.bo-menu-toggle{padding:0 3px;gap:4px}.bo-menu-toggle span{font-size:.73rem}}
