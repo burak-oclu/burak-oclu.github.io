@@ -27,3 +27,16 @@ description: Selected research publications, teaching scholarship, conference co
 <div class="bo-paper" data-type="Journal article" data-year="2015"><span class="bo-tag">2015 · Journal article</span><h3>Yeşil Pazarlama Uygulamasının Tüketiciler Açısından Algılanmasının Nöropazarlama Tekniği ile Araştırılması</h3><p>Özgüven Tayfun, N., &amp; Öçlü, B. · Uludağ Üniversitesi İktisadi ve İdari Bilimler Fakültesi Dergisi, 34(2)</p><div class="bo-paper-links"><a href="https://www.academia.edu/30077243/Ye%C5%9Fil_Pazarlama_Uygulamas%C4%B1n%C4%B1n_T%C3%BCketiciler_A%C3%A7%C4%B1s%C4%B1ndan_Alg%C4%B1lanmas%C4%B1n%C4%B1n_N%C3%B6ropazarlama_Tekni%C4%9Fi_ile_Ara%C5%9Ft%C4%B1r%C4%B1lmas%C4%B1">Source record</a></div><details><summary>Citation</summary><p>Özgüven Tayfun, N., &amp; Öçlü, B. (2015). Yeşil Pazarlama Uygulamasının Tüketiciler Açısından Algılanmasının Nöropazarlama Tekniği ile Araştırılması. Uludağ Üniversitesi İktisadi ve İdari Bilimler Fakültesi Dergisi, 34(2).</p></details></div>
 <div class="bo-paper" data-type="Thesis" data-year="2015"><span class="bo-tag">2015 · Thesis</span><h3>The Relationship Between Green Supply Chain Management and Firm Performance: A Study</h3><p>Öçlü, B. · Master’s thesis, Istanbul University · YÖK thesis no. 391503</p><div class="bo-paper-links"><a href="https://tezara.org/theses/391503">Source record</a></div><details><summary>Citation</summary><p>Öçlü, B. (2015). The Relationship Between Green Supply Chain Management and Firm Performance: A Study. Master’s thesis, Istanbul University · YÖK thesis no. 391503.</p></details></div></div>
 <script src="/assets/js/academic-publications.js" defer></script>
+
+<section class="bo-section">
+<h2>ORCID research record</h2>
+{% if site.data.orcid_publications.works and site.data.orcid_publications.works.size > 0 %}
+<p class="bo-note">Public ORCID records · refreshed {{ site.data.orcid_publications.updated | escape }}. Some works may also appear in the curated bibliography above.</p>
+{% for work in site.data.orcid_publications.works %}
+<div class="bo-paper"><span class="bo-tag">{{ work.year | escape }} · {{ work.type | escape }}</span><h3><a href="{{ work.url | escape }}">{{ work.title | escape }}</a></h3></div>
+{% endfor %}
+{% else %}
+<p>The curated bibliography above remains available. For the latest public researcher record, visit ORCID.</p>
+{% endif %}
+<a href="https://orcid.org/0000-0001-6010-1442">View ORCID record →</a>
+</section>
