@@ -140,3 +140,11 @@ a.bo-card:hover{box-shadow:0 4px 16px #14243815;transform:translateY(-2px);borde
 @media(max-width:360px){.bo-menu-toggle{padding:0 3px;gap:4px}.bo-menu-toggle span{font-size:.73rem}}
 
 .bo-language{display:inline-block;margin-left:10px;font-size:.83rem}.bo-footer-inner a[hreflang]{font-weight:600}.bo-print-name{display:none}@media print{.bo-print-name{display:block;font-size:1.6rem;font-weight:650;margin-bottom:12px}.bo-portrait img{border:0;box-shadow:none}}
+
+/* Allow longer Turkish headings and labels to wrap without horizontal overflow. */
+html[lang="tr"] .bo-section-head{flex-wrap:wrap}
+html[lang="tr"] .bo-section-head h2,html[lang="tr"] .bo-section-head a{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html[lang="tr"] .bo-section-head a{flex-shrink:1;text-align:left}
+html[lang="tr"] .bo-metrics>*,html[lang="tr"] .bo-hero>*,html[lang="tr"] .bo-grid>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:680px){html[lang="tr"] .bo-hero,html[lang="tr"] .bo-grid{grid-template-columns:minmax(0,1fr)}html[lang="tr"] .bo-section-head{gap:6px 12px}html[lang="tr"] .bo-action{max-width:100%;min-width:0;overflow-wrap:anywhere}}
+@media(max-width:980px){html[lang="tr"] #bo-navigation a{white-space:normal;overflow-wrap:anywhere;min-width:0}}
