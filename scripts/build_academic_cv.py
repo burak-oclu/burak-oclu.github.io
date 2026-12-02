@@ -32,7 +32,12 @@ p('Dr Dr Burak Öçlü', 'name')
 p('Lecturer in Business and Digital Marketing', 'role')
 p('Technological University Dublin, Ireland', 'sub')
 p('<link href="https://www.burak.ie/">www.burak.ie</link>  |  <link href="mailto:burak.oclu@tudublin.ie">burak.oclu@tudublin.ie</link>  |  <link href="https://orcid.org/0000-0001-6010-1442">ORCID</link>', 'sub')
-section('Academic appointment', ['<b>Technological University Dublin</b> — Lecturer, 2025–present.'])
+section('Academic appointments', [
+    '<b>Technological University Dublin, Ireland</b> — Lecturer, 2025–present.',
+    '<b>Atlantic Technological University, Ireland</b> — Lecturer.',
+    '<b>Technological University of the Shannon, Ireland</b> — Lecturer.',
+    '<b>Istanbul Kültür University, Türkiye</b> — Lecturer.'
+])
 section('Education', [
     '<b>University of Galway, Ireland</b> — Doctoral research in Business Information Systems; viva completed in October 2026.',
     '<b>Dokuz Eylül University, Türkiye</b> — PhD in Marketing, 2022.',
