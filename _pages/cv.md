@@ -13,7 +13,7 @@ description: Academic appointments, qualifications and research experience.
 <div class="bo-timeline">
 <div class="bo-event"><time>Jan 2025 – Present</time><strong>Technological University Dublin · Ireland</strong><p>Lecturer in Business and Digital Marketing</p></div>
 <div class="bo-event"><time>Sep 2024 – Jan 2025</time><strong>Technological University of the Shannon · Ireland</strong><p>Lecturer in Marketing</p></div>
-<div class="bo-event"><time>Sep 2024 – Jan 2025</time><strong>Atlantic Technological University · Ireland</strong><p>Lecturer</p></div>
+<div class="bo-event"><time>Sep 2024 – Jan 2025</time><strong>Atlantic Technological University · Ireland</strong><p>Lecturer in BIS</p></div>
 <div class="bo-event"><time>Sep 2021 – Jan 2025</time><strong>University of Galway · Ireland</strong><p>Teaching Support Staff</p></div>
 <div class="bo-event"><time>Apr 2019 – Sep 2021</time><strong>İstanbul Kültür University · Türkiye</strong><p>Lecturer · <a href="https://myo.iku.edu.tr/tr/haberler/ogr-gor-burak-oclu-uluslararasi-katilimli-wurzburg-international-business-forum">Institutional academic activity (2020)</a></p></div>
 <div class="bo-event"><time>Sep 2013 – Aug 2016</time><strong>İzmir University · Türkiye</strong><p>Research Assistant, Business Administration</p></div>

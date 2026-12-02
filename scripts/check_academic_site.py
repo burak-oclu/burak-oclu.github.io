@@ -73,6 +73,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         appointment = page.locator('.bo-event, .bo-card').filter(has_text=institution)
                         assert appointment.count() == 1, f'Missing or duplicate appointment: {institution}, {route}'
                         assert ('Eylül 2024 – Ocak 2025' if route.startswith('/tr/') else 'Sep 2024 – Jan 2025') in appointment.inner_text(), f'Wrong employment period: {institution}, {route}'
+                    atu = page.locator('.bo-event, .bo-card').filter(has_text='Atlantic Technological University')
+                    assert ('Dr. Öğretim Üyesi' if route.startswith('/tr/') else 'Lecturer in BIS') in atu.inner_text(), f'Wrong ATU appointment title: {route}'
                     if route.startswith('/tr/'):
                         assert body_text.count('öğretim görevlisi') == 1, f'Unexpected Turkish title outside Galway appointment: {route}'
                 if route in ('/', '/tr/'):

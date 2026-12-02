@@ -39,6 +39,7 @@ Full CV →|Özgeçmişin tamamını incele →
 Academic appointments|Akademik Görevler
 Lecturer in Marketing|Dr. Öğretim Üyesi
 Lecturer|Dr. Öğretim Üyesi
+Lecturer in BIS|Dr. Öğretim Üyesi
 Teaching Support Staff|Öğretim Görevlisi
 Institutional academic activity (2020)|Kurumsal akademik etkinlik (2020)
 Research Assistant, Business Administration|Araştırma Görevlisi · İşletme
