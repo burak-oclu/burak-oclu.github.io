@@ -24,6 +24,8 @@ latest_posts:
 
 <div class="bo-socials"><a href="https://www.linkedin.com/in/burakoclu/"><i class="fa-brands fa-linkedin"></i> LinkedIn</a> · <a href="https://orcid.org/0000-0001-6010-1442">ORCID</a> · <a href="https://scholar.google.com/scholar?q=Burak+%C3%96%C3%A7l%C3%BC">Google Scholar</a> · <a href="https://universityofgalway.academia.edu/Burak%C3%96%C3%A7l%C3%BC">Academia.edu</a> · <a href="mailto:burak.oclu@tudublin.ie">Email</a></div>
 
+<div class="bo-metrics"><div><strong>2</strong><span>Doctoral degrees</span></div><div><strong>101</strong><span>Academic citations</span><small>December 2026 · reported count</small></div><div><strong>3</strong><span>Countries of study</span></div></div>
+
 ## Academic background
 
 My doctoral research at the University of Galway examines the antecedents, consequences and coping strategies of videoconferencing fatigue. I also hold a PhD in Marketing from Dokuz Eylül University, where my research focused on the sharing economy.
