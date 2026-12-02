@@ -1,0 +1,1 @@
+(()=>{const addBrand=()=>{const nav=document.querySelector('#navbar .container');if(!nav||nav.querySelector('.navbar-brand'))return;const a=document.createElement('a');a.href='/';a.className='navbar-brand bo-nav-brand';a.textContent='Dr Dr Burak Öçlü';nav.prepend(a);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBrand);else addBrand();})();
