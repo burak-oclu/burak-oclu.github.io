@@ -19,6 +19,16 @@ nav_order: 5
 
 **Dokuz Eylül University** — PhD in Marketing.
 
+**Istanbul University** — MSc in Supply Chain Management, 2015.
+
+Thesis: [The Relationship Between Green Supply Chain Management and Firm Performance: A Study](https://tezara.org/theses/391503).
+
+**Bachelor of Business Administration (BBA).**
+
+**University of Applied Sciences Worms, Germany** — Erasmus exchange.
+
+[Institutional academic profile](https://www.itb.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php)
+
 ## Research interests
 
 Digital marketing, sharing economy, videoconferencing fatigue, digital communication and consumer behaviour.
