@@ -9,9 +9,9 @@ routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
 en_host = 'https://www.burak.ie'
 tr_host = 'https://www.burak.name.tr'
-months = {'Jan':'Oca','Apr':'Nis','Sep':'Eyl','Aug':'Ağu','Oct':'Eki','January':'Ocak','April':'Nisan','September':'Eylül','August':'Ağustos','October':'Ekim','December':'Aralık','Present':'Günümüz'}
+months = {'Jan':'Ocak','Feb':'Şubat','Mar':'Mart','Apr':'Nisan','May':'Mayıs','Jun':'Haziran','Jul':'Temmuz','Aug':'Ağustos','Sep':'Eylül','Oct':'Ekim','Nov':'Kasım','Dec':'Aralık','January':'Ocak','February':'Şubat','March':'Mart','April':'Nisan','June':'Haziran','July':'Temmuz','August':'Ağustos','September':'Eylül','October':'Ekim','November':'Kasım','December':'Aralık','Present':'Günümüz'}
 names = {'İstanbul Kültür University':'İstanbul Kültür Üniversitesi','İzmir University':'İzmir Üniversitesi','Dokuz Eylül University':'Dokuz Eylül Üniversitesi','Istanbul University':'İstanbul Üniversitesi','Marmara University':'Marmara Üniversitesi'}
-types = {'Teaching':'Öğretim','Conference':'Konferans','Book chapter':'Kitap bölümü','Journal article':'Dergi makalesi','Thesis':'Tez','Teaching scholarship':'Öğretim araştırması','Conference publication':'Konferans yayını','Open teaching case':'Açık erişimli öğretim vakası','Publication':'Yayın'}
+types = {'Teaching':'Öğretim ve öğrenme araştırması','Conference':'Konferans bildirisi','Book chapter':'Kitap bölümü','Journal article':'Bilimsel dergi makalesi','Thesis':'Tez','Teaching scholarship':'Öğretim ve öğrenme araştırması','Conference publication':'Konferans bildirisi','Open teaching case':'Açık erişimli eğitim amaçlı örnek olay','Publication':'Yayın'}
 def translate(text):
     s = ' '.join(text.split())
     if not s:
@@ -21,7 +21,7 @@ def translate(text):
     elif re.fullmatch(r'\d+ selected records?', s):
         result = s.split()[0] + ' seçilmiş kayıt'
     elif s.startswith('Public ORCID records · refreshed '):
-        result = 'Herkese açık ORCID kayıtları · güncelleme ' + s.split('refreshed ', 1)[1].split('.')[0] + '. Bazı çalışmalar yukarıdaki bibliyografyada da yer alabilir.'
+        result = 'Kamuya açık ORCID kayıtları · Son güncelleme: ' + s.split('refreshed ', 1)[1].split('.')[0] + '. Bazı çalışmalar yukarıdaki kaynakçada da yer alabilir.'
     elif re.match(r'^\d{4} · ', s):
         year, label = s.split(' · ', 1)
         result = year+' · '+types.get(label, terms.get(label, label.replace('-', ' ')))
@@ -87,8 +87,8 @@ for route in routes:
             node.replace_with('Dr. Öğretim Üyesi')
             continue
         node.replace_with(translate(str(node)))
-    for tag in tr.select('[aria-label], [title], [placeholder]'):
-        for attr in ('aria-label','title','placeholder'):
+    for tag in tr.select('[aria-label], [title], [placeholder], [alt]'):
+        for attr in ('aria-label','title','placeholder','alt'):
             if tag.has_attr(attr):
                 tag[attr]=translate(tag[attr])
     for link in tr.select('a[href]'):

@@ -4,7 +4,7 @@ Publications|Yayınlar
 Teaching|Dersler
 Projects|Projeler
 CV|Özgeçmiş
-Updates|Güncel
+Updates|Akademik Gelişmeler
 Contact|İletişim
 Menu|Menü
 Skip to content|İçeriğe geç
@@ -15,12 +15,12 @@ Switch to dark theme|Koyu temaya geç
 Switch to light theme|Açık temaya geç
 Change colour theme|Renk temasını değiştir
 Academic · Researcher · Educator|Akademisyen · Araştırmacı · Eğitimci
-Lecturer in Business and Digital Marketing|İşletme ve Dijital Pazarlama Dr. Öğretim Üyesi
+Lecturer in Business and Digital Marketing|Dr. Öğretim Üyesi · İşletme ve Dijital Pazarlama
 Technological University Dublin, Ireland|Technological University Dublin, İrlanda
-Exploring the intersection of marketing, technology and human behaviour.|Pazarlama, teknoloji ve insan davranışının kesişimini araştırıyorum.
+Exploring the intersection of marketing, technology and human behaviour.|Pazarlama, teknoloji ve insan davranışı arasındaki ilişkileri inceliyorum.
 Academic CV|Akademik Özgeçmiş
-Doctoral Degrees|Doktora Derecesi
-Academic Citations|Akademik Atıf
+Doctoral Degrees|Doktora
+Academic Citations|Bilimsel Atıf
 Countries of Study|Eğitim Alınan Ülke
 Research interests|Araştırma alanları
 Digital Marketing|Dijital Pazarlama
@@ -28,56 +28,56 @@ Digital platforms, social media and the sharing economy.|Dijital platformlar, so
 Business Information Systems|İşletme Bilgi Sistemleri
 Technology use, user experience and digital interaction.|Teknoloji kullanımı, kullanıcı deneyimi ve dijital etkileşim.
 Videoconferencing Fatigue|Video Konferans Yorgunluğu
-Digital wellbeing, stress and engagement.|Dijital iyi oluş, stres ve katılım.
+Digital wellbeing, stress and engagement.|Dijital iyi oluş, stres ve etkileşime katılım.
 Consumer Behaviour|Tüketici Davranışı
-Decision-making, neuromarketing and cognitive engagement.|Karar verme, nöropazarlama ve bilişsel katılım.
+Decision-making, neuromarketing and cognitive engagement.|Karar verme süreçleri, nöropazarlama ve bilişsel katılım.
 About me|Hakkımda
-I teach business and digital marketing at Technological University Dublin. My academic work combines marketing and information systems to investigate how people engage with digital environments. My research spans videoconferencing fatigue, consumer decision-making, the sharing economy and user experience.|Technological University Dublin'de işletme ve dijital pazarlama dersleri veriyorum. Akademik çalışmalarım, insanların dijital ortamlarla nasıl etkileşime girdiğini incelemek için pazarlama ve bilgi sistemlerini bir araya getiriyor. Araştırmalarım video konferans yorgunluğu, tüketici karar verme süreçleri, paylaşım ekonomisi ve kullanıcı deneyimini kapsıyor.
-My international academic background includes doctoral research in Ireland and Türkiye, a master's degree in supply chain management, undergraduate studies in business administration and an Erasmus exchange in Germany.|Uluslararası akademik geçmişim İrlanda ve Türkiye'deki doktora çalışmalarını, tedarik zinciri yönetimi yüksek lisansını, işletme lisans eğitimini ve Almanya'daki Erasmus değişim programını kapsıyor.
-Academic journey|Akademik kariyer
-Full CV →|Özgeçmişin tamamı →
-Academic appointments|Akademik görevler
+I teach business and digital marketing at Technological University Dublin. My academic work combines marketing and information systems to investigate how people engage with digital environments. My research spans videoconferencing fatigue, consumer decision-making, the sharing economy and user experience.|Technological University Dublin'de işletme ve dijital pazarlama alanlarında dersler veriyorum. Akademik çalışmalarım, bireylerin dijital ortamlarla etkileşimini pazarlama ve bilgi sistemleri disiplinlerinin ortak bakış açısıyla ele almaktadır. Araştırmalarım video konferans yorgunluğu, tüketicilerin karar verme süreçleri, paylaşım ekonomisi ve kullanıcı deneyimi üzerine yoğunlaşmaktadır.
+My international academic background includes doctoral research in Ireland and Türkiye, a master's degree in supply chain management, undergraduate studies in business administration and an Erasmus exchange in Germany.|Uluslararası akademik geçmişim; İrlanda ve Türkiye'deki doktora çalışmalarımı, tedarik zinciri yönetimi alanındaki yüksek lisans eğitimimi, işletme lisans eğitimimi ve Almanya'daki Erasmus öğrenci değişim programını kapsamaktadır.
+Academic journey|Akademik Kariyer
+Full CV →|Özgeçmişin tamamını incele →
+Academic appointments|Akademik Görevler
 Lecturer in Marketing|Dr. Öğretim Üyesi
 Lecturer|Dr. Öğretim Üyesi
 Teaching Support Staff|Akademik öğretim desteği
 Institutional academic activity (2020)|Kurumsal akademik etkinlik (2020)
-Research Assistant, Business Administration|Araştırma Görevlisi, İşletme
+Research Assistant, Business Administration|Araştırma Görevlisi · İşletme
 Research Assistant|Araştırma Görevlisi
 Education|Eğitim
-Doctoral research in Business Information Systems — videoconferencing fatigue. Viva completed 30 October 2026.|İşletme Bilgi Sistemleri doktora çalışması — video konferans yorgunluğu. Tez savunması 30 Ekim 2026 tarihinde tamamlandı.
-PhD in Marketing|Pazarlama Doktorası
+Doctoral research in Business Information Systems — videoconferencing fatigue. Viva completed 30 October 2026.|İşletme Bilgi Sistemleri alanında video konferans yorgunluğu üzerine doktora araştırması. Doktora tez savunması 30 Ekim 2026 tarihinde tamamlanmıştır.
+PhD in Marketing|Pazarlama alanında doktora
 Doctoral thesis|Doktora tezi
-MSc in Supply Chain Management|Tedarik Zinciri Yönetimi Yüksek Lisansı
+MSc in Supply Chain Management|Tedarik Zinciri Yönetimi alanında yüksek lisans
 Master's thesis|Yüksek lisans tezi
 Erasmus Exchange Programme|Erasmus Değişim Programı
-Bachelor of Business Administration|İşletme Lisans Derecesi
-Selected publications|Seçilmiş yayınlar
+Bachelor of Business Administration|İşletme lisans eğitimi
+Selected publications|Seçilmiş Yayınlar
 All listed works →|Tüm yayınlar →
-Teaching scholarship|Öğretim araştırması
-Conference publication|Konferans yayını
-DOI / Full record|DOI / Tam kayıt
+Teaching scholarship|Öğretim ve öğrenme araştırması
+Conference publication|Konferans bildirisi
+DOI / Full record|DOI / Yayın kaydı
 Research record|Araştırma kaydı
 Academic profiles|Akademik profiller
 Professional activity and academic updates|Mesleki ve akademik gelişmeler
 Publications and citations|Yayınlar ve atıflar
-Researcher identifier · 0000-0001-6010-1442|Araştırmacı kimliği · 0000-0001-6010-1442
-Research community|Araştırmacı ağı
+Researcher identifier · 0000-0001-6010-1442|Araştırmacı kimlik numarası · 0000-0001-6010-1442
+Research community|Akademik araştırma ağı
 Research papers and theses|Akademik çalışmalar ve tezler
 Institutional academic profile|Kurumsal akademik profil
-Public technology projects|Herkese açık teknoloji projeleri
+Public technology projects|Kamuya açık teknoloji projeleri
 Email|E-posta
 Academic enquiries and collaboration|Akademik iletişim ve iş birliği
-Academic updates|Akademik gelişmeler
-View updates →|Gelişmeleri görüntüle →
+Academic updates|Akademik Gelişmeler
+View updates →|Tüm gelişmeleri incele →
 Doctoral viva · University of Galway|Doktora tez savunması · University of Galway
-Completed the viva in Business Information Systems, with corrections.|İşletme Bilgi Sistemleri doktora tez savunmasını düzeltmelerle tamamladım.
-Digital education case study|Dijital eğitim vaka çalışması
-Published a teaching case study on inclusive classroom participation through Microsoft Whiteboard.|Microsoft Whiteboard aracılığıyla kapsayıcı sınıf içi katılım üzerine bir öğretim vaka çalışması yayımladım.
-Read the case study|Vaka çalışmasını oku
+Completed the viva in Business Information Systems, with corrections.|İşletme Bilgi Sistemleri alanındaki doktora tez savunmamı, düzeltme koşuluyla tamamladım.
+Digital education case study|Dijital eğitim üzerine örnek olay çalışması
+Published a teaching case study on inclusive classroom participation through Microsoft Whiteboard.|Microsoft Whiteboard aracılığıyla kapsayıcı sınıf içi katılımı ele alan bir eğitim amaçlı örnek olay çalışması yayımladım.
+Read the case study|Örnek olay çalışmasını incele
 Research collaboration|Araştırma iş birliği
-Academic enquiries related to digital marketing, information systems, digital wellbeing and higher education are welcome.|Dijital pazarlama, bilgi sistemleri, dijital iyi oluş ve yükseköğretim alanlarında akademik iletişime ve iş birliğine açığım.
+Academic enquiries related to digital marketing, information systems, digital wellbeing and higher education are welcome.|Dijital pazarlama, bilgi sistemleri, dijital iyi oluş ve yükseköğretim alanlarında akademik iletişime ve araştırma iş birliklerine açığım.
 Get in touch|İletişime geç
-Academic appointments, qualifications and research experience.|Akademik görevler, eğitim ve araştırma deneyimi.
+Academic appointments, qualifications and research experience.|Akademik görevlerim, eğitim geçmişim ve araştırma deneyimim.
 Download Academic CV (PDF)|Akademik Özgeçmişi İndir (PDF)
 Print / Save as PDF|Yazdır / PDF olarak kaydet
 Research experience|Araştırma deneyimi
@@ -86,125 +86,134 @@ Videoconferencing fatigue, stress and engagement.|Video konferans yorgunluğu, s
 Consumer research|Tüketici araştırmaları
 Digital marketing, sharing economy and consumer behaviour.|Dijital pazarlama, paylaşım ekonomisi ve tüketici davranışı.
 Research methods|Araştırma yöntemleri
-Experimental designs, quantitative analysis, systematic literature reviews and UX methods.|Deneysel tasarımlar, nicel analiz, sistematik literatür taramaları ve kullanıcı deneyimi yöntemleri.
+Experimental designs, quantitative analysis, systematic literature reviews and UX methods.|Deneysel araştırma tasarımları, nicel analiz, sistematik literatür taraması ve kullanıcı deneyimi araştırma yöntemleri.
 Applied research|Uygulamalı araştırma
-Eye tracking, mouse tracking and cognitive engagement.|Göz takibi, fare hareketlerinin takibi ve bilişsel katılım.
+Eye tracking, mouse tracking and cognitive engagement.|Göz izleme, fare hareketlerinin izlenmesi ve bilişsel katılım.
 Business, marketing, information systems and applied data analysis at TU Dublin.|TU Dublin'de işletme, pazarlama, bilgi sistemleri ve uygulamalı veri analizi.
-Teaching portfolio →|Ders portföyü →
-Professional profiles|Profesyonel profiller
+Teaching portfolio →|Verilen dersleri incele →
+Professional profiles|Mesleki ve akademik profiller
 Marketing, business information systems and digital wellbeing.|Pazarlama, işletme bilgi sistemleri ve dijital iyi oluş.
-My research investigates how digital environments influence human behaviour, decision-making and wellbeing, connecting perspectives from marketing and information systems.|Araştırmalarım, pazarlama ve bilgi sistemleri perspektiflerini birleştirerek dijital ortamların insan davranışını, karar verme süreçlerini ve iyi oluşu nasıl etkilediğini inceliyor.
+My research investigates how digital environments influence human behaviour, decision-making and wellbeing, connecting perspectives from marketing and information systems.|Araştırmalarım, dijital ortamların insan davranışı, karar verme süreçleri ve iyi oluş üzerindeki etkilerini pazarlama ve bilgi sistemleri disiplinlerinin bakış açılarını bir araya getirerek incelemektedir.
 Doctoral research · University of Galway|Doktora araştırması · University of Galway
 Videoconferencing fatigue|Video konferans yorgunluğu
-My doctoral work examines the antecedents, consequences and coping strategies associated with videoconferencing fatigue. It combines literature synthesis and empirical studies to explore how communication environments influence fatigue, stress and engagement.|Doktora çalışmam video konferans yorgunluğunun öncüllerini, sonuçlarını ve başa çıkma stratejilerini inceliyor. İletişim ortamlarının yorgunluk, stres ve katılım üzerindeki etkisini araştırmak için literatür sentezi ve ampirik çalışmaları birleştiriyor.
+My doctoral work examines the antecedents, consequences and coping strategies associated with videoconferencing fatigue. It combines literature synthesis and empirical studies to explore how communication environments influence fatigue, stress and engagement.|Doktora araştırmam, video konferans yorgunluğunun öncüllerini, sonuçlarını ve bu yorgunlukla başa çıkma stratejilerini ele almaktadır. Literatür sentezi ve ampirik araştırmalar yoluyla iletişim ortamlarının yorgunluk, stres ve katılım üzerindeki etkileri incelenmektedir.
 Interface design|Arayüz tasarımı
-Video layouts and the visual demands of online meetings.|Video düzenleri ve çevrim içi toplantıların görsel talepleri.
+Video layouts and the visual demands of online meetings.|Video konferans arayüz düzenleri ve çevrim içi toplantıların oluşturduğu görsel yük.
 Fatigue, engagement and stress in remote interaction.|Uzaktan etkileşimde yorgunluk, katılım ve stres.
 Related peer-reviewed publication →|İlgili hakemli yayın →
 Doctoral research · Dokuz Eylül University|Doktora araştırması · Dokuz Eylül Üniversitesi
 Digital marketing and the sharing economy|Dijital pazarlama ve paylaşım ekonomisi
-My marketing research examines digitally mediated consumption, platform participation and the relationship between digital marketing activities and the sharing economy.|Pazarlama araştırmalarım dijital aracılı tüketimi, platformlara katılımı ve dijital pazarlama faaliyetleri ile paylaşım ekonomisi arasındaki ilişkiyi inceliyor.
+My marketing research examines digitally mediated consumption, platform participation and the relationship between digital marketing activities and the sharing economy.|Pazarlama alanındaki araştırmalarım, dijital teknolojiler aracılığıyla gerçekleşen tüketim faaliyetlerini, dijital platformlara katılımı ve dijital pazarlama faaliyetleri ile paylaşım ekonomisi arasındaki ilişkiyi incelemektedir.
 Related publications|İlgili yayınlar
 Business information systems and user experience|İşletme bilgi sistemleri ve kullanıcı deneyimi
-I explore user experience and digital interaction through approaches including eye tracking, mouse tracking and cognitive engagement research.|Göz takibi, fare hareketlerinin takibi ve bilişsel katılım araştırmaları gibi yaklaşımlarla kullanıcı deneyimini ve dijital etkileşimi inceliyorum.
+I explore user experience and digital interaction through approaches including eye tracking, mouse tracking and cognitive engagement research.|Kullanıcı deneyimini ve dijital etkileşimi; göz izleme, fare hareketlerinin izlenmesi ve bilişsel katılıma yönelik araştırma yöntemleri aracılığıyla inceliyorum.
 Consumer behaviour and neuromarketing|Tüketici davranışı ve nöropazarlama
-My research interests include environmental awareness, brand loyalty, consumer decision-making and applications of neuromarketing to digital and traditional environments.|Araştırma ilgi alanlarım çevre bilinci, marka sadakati, tüketici karar verme süreçleri ve nöropazarlamanın dijital ve geleneksel ortamlardaki uygulamalarını kapsıyor.
+My research interests include environmental awareness, brand loyalty, consumer decision-making and applications of neuromarketing to digital and traditional environments.|Araştırma alanlarım arasında çevre bilinci, marka sadakati, tüketici karar verme süreçleri ve nöropazarlamanın dijital ve geleneksel ortamlardaki uygulamaları yer almaktadır.
 Quantitative research|Nicel araştırma
 Surveys, statistical analysis and measurement.|Anketler, istatistiksel analiz ve ölçüm.
 Experimental research|Deneysel araştırma
 Comparative study designs and digital interfaces.|Karşılaştırmalı araştırma tasarımları ve dijital arayüzler.
-Evidence synthesis|Kanıt sentezi
-Systematic literature review and research mapping.|Sistematik literatür taraması ve araştırma haritalama.
+Evidence synthesis|Bilimsel kanıtların sentezi
+Systematic literature review and research mapping.|Sistematik literatür taraması ve araştırma alanlarının haritalandırılması.
 UX research|Kullanıcı deneyimi araştırması
 Behavioural observation and interaction analysis.|Davranışsal gözlem ve etkileşim analizi.
 Business education and applied digital learning at TU Dublin.|TU Dublin'de işletme eğitimi ve uygulamalı dijital öğrenme.
-My teaching connects academic theory with practical business problems, data-driven decision-making and active student participation.|Öğretim yaklaşımım akademik teoriyi uygulamalı işletme problemleri, veriye dayalı karar verme ve aktif öğrenci katılımıyla birleştiriyor.
-Teaching portfolio · TU Dublin|Ders portföyü · TU Dublin
-Global Business|Küresel İşletme
-International business environments and strategy.|Uluslararası iş ortamları ve strateji.
+My teaching connects academic theory with practical business problems, data-driven decision-making and active student participation.|Öğretim yaklaşımım; kuramsal bilgiyi gerçek işletme sorunları, veriye dayalı karar verme süreçleri ve öğrencilerin etkin katılımıyla bütünleştirmeye dayanmaktadır.
+Teaching portfolio · TU Dublin|Verilen Dersler · TU Dublin
+Global Business|Uluslararası İşletmecilik
+International business environments and strategy.|Uluslararası iş çevreleri ve işletme stratejileri.
 Online Selling & Sales Management|Çevrim İçi Satış ve Satış Yönetimi
-Digital selling and commercial decision-making.|Dijital satış ve ticari karar verme.
+Digital selling and commercial decision-making.|Dijital satış süreçleri ve ticari karar verme.
 Quantitative Methods|Nicel Yöntemler
-Applied quantitative skills and business analysis.|Uygulamalı nicel beceriler ve işletme analizi.
+Applied quantitative skills and business analysis.|Nicel yöntemlerin uygulanması ve işletme analizi.
 Data and the Digital|Veri ve Dijital Dünya
-Data literacy and digital business contexts.|Veri okuryazarlığı ve dijital işletme bağlamları.
+Data literacy and digital business contexts.|Veri okuryazarlığı ve dijital iş ortamları.
 Business IT & Introduction to Data Analysis|İşletme Bilgi Teknolojileri ve Veri Analizine Giriş
-Practical information technology and data skills.|Uygulamalı bilgi teknolojileri ve veri becerileri.
-Trends in Cultures and Societies|Kültür ve Toplumlardaki Eğilimler
-Social and cultural trends in business contexts.|İşletme bağlamında sosyal ve kültürel eğilimler.
+Practical information technology and data skills.|Bilgi teknolojilerinin kullanımı ve uygulamalı veri becerileri.
+Trends in Cultures and Societies|Kültürel ve Toplumsal Eğilimler
+Social and cultural trends in business contexts.|İş dünyasını etkileyen toplumsal ve kültürel eğilimler.
 Previous teaching appointments|Önceki akademik görevler
 Teaching approach|Öğretim yaklaşımı
-Case-based learning|Vaka temelli öğrenme
-Applying concepts to real-world business decisions.|Kavramları gerçek işletme kararlarına uygulama.
+Case-based learning|Örnek olay temelli öğrenme
+Applying concepts to real-world business decisions.|Kuramsal kavramların gerçek işletme kararlarına uygulanması.
 Applied analysis|Uygulamalı analiz
-Building practical skills through structured exercises.|Yapılandırılmış alıştırmalarla uygulamalı beceriler geliştirme.
+Building practical skills through structured exercises.|Yapılandırılmış uygulamalarla mesleki becerilerin geliştirilmesi.
 Inclusive participation|Kapsayıcı katılım
-Creating opportunities for written and spoken engagement.|Yazılı ve sözlü katılım olanakları oluşturma.
+Creating opportunities for written and spoken engagement.|Öğrencilerin yazılı ve sözlü katılımını teşvik eden öğrenme ortamları.
 Digital learning|Dijital öğrenme
-Using collaborative tools to support student interaction.|Öğrenci etkileşimini desteklemek için iş birliği araçlarını kullanma.
-Scholarship of teaching and learning|Öğretim ve öğrenme araştırmaları
-Open teaching case|Açık erişimli öğretim vakası
-A practical case study on supporting participation through Microsoft Whiteboard.|Microsoft Whiteboard ile katılımı desteklemeye yönelik uygulamalı bir vaka çalışması.
-Read the case study →|Vaka çalışmasını oku →
-Research and applied digital initiatives.|Araştırma ve uygulamalı dijital girişimler.
-Selected research programmes and applied initiatives at the intersection of marketing, technology and education.|Pazarlama, teknoloji ve eğitimin kesişimindeki seçilmiş araştırma programları ve uygulamalı girişimler.
+Using collaborative tools to support student interaction.|Öğrenci etkileşiminin iş birliğine dayalı dijital araçlarla desteklenmesi.
+Scholarship of teaching and learning|Öğretim ve Öğrenme Araştırmaları
+Open teaching case|Açık erişimli eğitim amaçlı örnek olay
+A practical case study on supporting participation through Microsoft Whiteboard.|Microsoft Whiteboard kullanarak öğrenci katılımının desteklenmesine yönelik uygulamalı bir örnek olay çalışması.
+Read the case study →|Örnek olay çalışmasını incele →
+Research and applied digital initiatives.|Araştırma projeleri ve uygulamalı dijital girişimler.
+Selected research programmes and applied initiatives at the intersection of marketing, technology and education.|Pazarlama, teknoloji ve eğitim disiplinlerini bir araya getiren seçilmiş araştırma çalışmaları ve uygulamalı girişimler.
 Research projects|Araştırma projeleri
 Business information systems|İşletme bilgi sistemleri
-Understanding digital communication, interface design and wellbeing.|Dijital iletişimi, arayüz tasarımını ve iyi oluşu anlamak.
+Understanding digital communication, interface design and wellbeing.|Dijital iletişim, arayüz tasarımı ve iyi oluş arasındaki ilişkilerin incelenmesi.
 Marketing|Pazarlama
 The sharing economy|Paylaşım ekonomisi
-Exploring digitally mediated consumer participation.|Dijital aracılı tüketici katılımını incelemek.
+Exploring digitally mediated consumer participation.|Tüketicilerin dijital teknolojiler aracılığıyla gerçekleşen katılımının incelenmesi.
 User experience and interaction|Kullanıcı deneyimi ve etkileşim
 Behavioural measures and consumer interactions with digital systems.|Davranışsal ölçümler ve tüketicilerin dijital sistemlerle etkileşimi.
 Higher education|Yükseköğretim
 Digital education|Dijital eğitim
-Supporting student participation with collaborative learning tools.|İş birliğine dayalı öğrenme araçlarıyla öğrenci katılımını desteklemek.
+Supporting student participation with collaborative learning tools.|Öğrenci katılımının iş birliğine dayalı öğrenme araçlarıyla desteklenmesi.
 Applied research and innovation|Uygulamalı araştırma ve yenilik
-My institutional profile describes a funded consumer behaviour study focused on web design and interaction, along with UX training and neuromarketing initiatives.|Kurumsal profilimde web tasarımı ve etkileşime odaklanan fon destekli tüketici davranışı araştırması, kullanıcı deneyimi eğitimleri ve nöropazarlama girişimleri yer alıyor.
+My institutional profile describes a funded consumer behaviour study focused on web design and interaction, along with UX training and neuromarketing initiatives.|Kurumsal akademik profilimde, web tasarımı ve kullanıcı etkileşimine odaklanan finansal destekli bir tüketici davranışı araştırmasının yanı sıra kullanıcı deneyimi eğitimleri ve nöropazarlama girişimleri yer almaktadır.
 Institutional profile →|Kurumsal profil →
-Academic milestones and selected professional activity.|Akademik dönüm noktaları ve seçilmiş mesleki faaliyetler.
-Selected academic milestones, publications and professional activities.|Seçilmiş akademik dönüm noktaları, yayınlar ve mesleki faaliyetler.
-Completed my doctoral viva in Business Information Systems, with corrections.|İşletme Bilgi Sistemleri doktora tez savunmamı düzeltmelerle tamamladım.
+Academic milestones and selected professional activity.|Akademik kariyerimdeki önemli gelişmeler ve seçilmiş mesleki faaliyetler.
+Selected academic milestones, publications and professional activities.|Akademik kariyerimde öne çıkan gelişmeler, yayınlar ve mesleki faaliyetler.
+Completed my doctoral viva in Business Information Systems, with corrections.|İşletme Bilgi Sistemleri alanındaki doktora tez savunmamı, düzeltme koşuluyla tamamladım.
 Publication|Yayın
-Published a digital education case study on written classroom participation.|Yazılı sınıf içi katılım üzerine bir dijital eğitim vaka çalışması yayımladım.
+Published a digital education case study on written classroom participation.|Sınıf içi yazılı katılımı ele alan, dijital eğitim odaklı bir örnek olay çalışması yayımladım.
 Publication record|Yayın kaydı
 Joined TU Dublin to teach business and digital marketing.|İşletme ve dijital pazarlama dersleri vermek üzere TU Dublin'de göreve başladım.
 Conference proceedings|Konferans bildirileri
-Research presented at NeuroIS Retreat 2023 appeared in the Springer proceedings in 2024.|NeuroIS Retreat 2023'te sunulan araştırma, 2024'te Springer konferans bildirileri kitabında yayımlandı.
-More updates on LinkedIn|LinkedIn'de daha fazla gelişme
-Academic enquiries, research collaboration and professional connections.|Akademik iletişim, araştırma iş birliği ve profesyonel bağlantılar.
-School of Marketing and Entrepreneurship|Pazarlama ve Girişimcilik Okulu
+Research presented at NeuroIS Retreat 2023 appeared in the Springer proceedings in 2024.|NeuroIS Retreat 2023 konferansında sunulan araştırma, 2024 yılında Springer tarafından yayımlanan konferans bildirileri kitabında yer aldı.
+More updates on LinkedIn|LinkedIn'de diğer akademik gelişmeler
+Academic enquiries, research collaboration and professional connections.|Akademik iletişim, araştırma iş birliği ve mesleki bağlantılar.
+School of Marketing and Entrepreneurship|Pazarlama ve Girişimcilik Akademik Birimi
 Email me|E-posta gönder
-For academic enquiries and research collaboration, please use my university email address.|Akademik iletişim ve araştırma iş birliği için üniversite e-posta adresimi kullanabilirsiniz.
-Connect with me|Bağlantı kur
-Selected research publications, teaching scholarship, conference contributions and theses.|Seçilmiş akademik yayınlar, öğretim araştırmaları, konferans bildirileri ve tezler.
-Explore my research across marketing, digital wellbeing, consumer behaviour and business information systems. This curated bibliography is based on publicly available university, publisher and repository records.|Pazarlama, dijital iyi oluş, tüketici davranışı ve işletme bilgi sistemleri alanlarındaki araştırmalarımı inceleyebilirsiniz. Bu seçilmiş bibliyografya, herkese açık üniversite, yayınevi ve arşiv kayıtlarına dayanmaktadır.
+For academic enquiries and research collaboration, please use my university email address.|Akademik konularda iletişim kurmak ve araştırma iş birliği önerilerinizi iletmek için kurumsal e-posta adresimi kullanabilirsiniz.
+Connect with me|Akademik ve mesleki profiller
+Selected research publications, teaching scholarship, conference contributions and theses.|Seçilmiş bilimsel yayınlar, öğretim ve öğrenme araştırmaları, konferans bildirileri ve tezler.
+Explore my research across marketing, digital wellbeing, consumer behaviour and business information systems. This curated bibliography is based on publicly available university, publisher and repository records.|Pazarlama, dijital iyi oluş, tüketici davranışı ve işletme bilgi sistemleri alanlarındaki araştırmalarımın yer aldığı bu seçilmiş kaynakça, kamuya açık üniversite, yayınevi ve akademik arşiv kayıtlarına dayanmaktadır.
 Download BibTeX|BibTeX indir
 Search publications|Yayınlarda ara
-Search title, author or topic|Başlık, yazar veya konu ara
+Search title, author or topic|Başlık, yazar veya konuya göre ara
 Publication type|Yayın türü
 All types|Tüm türler
-Conference|Konferans
+Conference|Konferans bildirisi
 Book chapter|Kitap bölümü
-Journal article|Dergi makalesi
+Journal article|Bilimsel dergi makalesi
 Thesis|Tez
 Publication year|Yayın yılı
 All years|Tüm yıllar
 Reset filters|Filtreleri temizle
 Source record|Kaynak kaydı
-Citation|Atıf künyesi
-A teaching case examining how collaborative written responses can broaden participation in classroom discussions.|İş birliğine dayalı yazılı yanıtların sınıf tartışmalarına katılımı nasıl artırabileceğini inceleyen bir öğretim vakası.
-A pilot study of video layout effects on fatigue, stress, engagement and multitasking.|Video düzenlerinin yorgunluk, stres, katılım ve aynı anda birden çok iş yapma üzerindeki etkilerine ilişkin pilot çalışma.
-English title as listed in the university profile.|Üniversite profilindeki İngilizce başlık.
-Explores the association between demographic characteristics and willingness to participate in the sharing economy.|Demografik özellikler ile paylaşım ekonomisine katılma isteği arasındaki ilişkiyi inceler.
-Examines digital marketing and participation in the sharing economy.|Dijital pazarlama ve paylaşım ekonomisine katılımı inceler.
+Citation|Bibliyografik künye
+A teaching case examining how collaborative written responses can broaden participation in classroom discussions.|İş birliğine dayalı yazılı yanıtların sınıf içi tartışmalara katılımı nasıl artırabileceğini inceleyen eğitim amaçlı bir örnek olay çalışması.
+A pilot study of video layout effects on fatigue, stress, engagement and multitasking.|Video konferans arayüz düzenlerinin yorgunluk, stres, katılım ve eş zamanlı görev yürütme üzerindeki etkilerine ilişkin bir pilot araştırma.
+English title as listed in the university profile.|Üniversitenin akademik profilinde yer alan İngilizce başlık.
+Explores the association between demographic characteristics and willingness to participate in the sharing economy.|Demografik özellikler ile paylaşım ekonomisine katılma isteği arasındaki ilişkiyi ele almaktadır.
+Examines digital marketing and participation in the sharing economy.|Dijital pazarlama ve paylaşım ekonomisine katılım arasındaki ilişkiyi incelemektedir.
 University record|Üniversite kaydı
-A study of environmental considerations in purchasing decisions.|Satın alma kararlarında çevresel faktörleri inceleyen bir çalışma.
+A study of environmental considerations in purchasing decisions.|Satın alma kararlarında çevresel faktörlerin rolünü inceleyen bir araştırma.
 No matching publications. Try a different keyword or reset the filters.|Eşleşen yayın bulunamadı. Farklı bir anahtar kelime deneyin veya filtreleri temizleyin.
 ORCID research record|ORCID araştırma kaydı
-The curated bibliography above remains available. For the latest public researcher record, visit ORCID.|Yukarıdaki seçilmiş bibliyografyaya erişebilirsiniz. En güncel herkese açık araştırmacı kaydı için ORCID'i ziyaret edin.
+The curated bibliography above remains available. For the latest public researcher record, visit ORCID.|Güncel ve kamuya açık araştırmacı kayıtlarına ORCID üzerinden ulaşabilirsiniz. Seçilmiş kaynakça yukarıda sunulmaktadır.
 View ORCID record →|ORCID kaydını görüntüle →
-Academic website of Dr Dr Burak Öçlü, Lecturer at TU Dublin.|TU Dublin Dr. Öğretim Üyesi Dr Dr Burak Öçlü'nün akademik web sitesi.
+Academic website of Dr Dr Burak Öçlü, Lecturer at TU Dublin.|Technological University Dublin'de görev yapan Dr Dr Burak Öçlü'nün kişisel akademik web sitesi.
 Lecturer · Technological University Dublin|Dr. Öğretim Üyesi · Technological University Dublin
 Built with Jekyll and|Jekyll ve
 English|English
+conference paper|Konferans bildirisi
+conference presentation|Konferans sunumu
+conference abstract|Konferans bildiri özeti
+book chapter|Kitap bölümü
+journal article|Bilimsel dergi makalesi
+dissertation thesis|Tez
+Lecturer ·|Dr. Öğretim Üyesi ·
+PhD in Marketing ·|Pazarlama alanında doktora ·
+MSc in Supply Chain Management ·|Tedarik Zinciri Yönetimi alanında yüksek lisans ·
