@@ -95,7 +95,6 @@ a.bo-card:hover{box-shadow:0 4px 16px #14243815;transform:translateY(-2px);borde
  .bo-nav-controls{order:0}
  .bo-menu-toggle{display:inline-flex}
  #bo-navigation{width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px 0 10px}
- .bo-js #bo-navigation:not(.bo-open){display:none}
  #bo-navigation a{padding:12px 10px;font-size:.92rem}
  .bo-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .bo-filter input{grid-column:1/-1}
