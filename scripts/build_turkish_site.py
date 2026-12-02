@@ -83,6 +83,9 @@ for route in routes:
             node.parent['value']=str(node).strip()
             node.replace_with(types.get(str(node).strip(),translate(str(node))))
             continue
+        if node.find_parent(class_='bo-event') and str(node).strip() in ('Lecturer in Business and Digital Marketing', 'Lecturer in Marketing', 'Lecturer'):
+            node.replace_with('Dr. Öğretim Üyesi')
+            continue
         node.replace_with(translate(str(node)))
     for tag in tr.select('[aria-label], [title], [placeholder]'):
         for attr in ('aria-label','title','placeholder'):
