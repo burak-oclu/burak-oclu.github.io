@@ -15,6 +15,8 @@ latest_posts:
 ---
 {% include academic_style.html %}
 
+<figure class="bo-portrait"><img src="/assets/img/burak-profile.svg" alt="Burak Öçlü" width="320" height="320" fetchpriority="high"><figcaption>Lecturer · Technological University Dublin</figcaption></figure>
+
 <div class="bo-kicker">Academic profile · Ireland</div>
 <div class="bo-intro"><p>My work lies at the intersection of marketing, information systems and human behaviour. I teach at Technological University Dublin and investigate how digital environments influence the way people communicate, engage and make decisions.</p></div>
 
@@ -27,6 +29,8 @@ latest_posts:
 My doctoral research at the University of Galway examines the antecedents, consequences and coping strategies of videoconferencing fatigue. I also hold a PhD in Marketing from Dokuz Eylül University, where my research focused on the sharing economy.
 
 My academic background also includes an MSc in Supply Chain Management from Istanbul University, a Bachelor of Business Administration and Erasmus exchange studies at the University of Applied Sciences Worms in Germany.
+
+<div style="clear:both"></div>
 
 ## Research and teaching
 
