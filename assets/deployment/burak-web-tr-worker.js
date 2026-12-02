@@ -1,14 +1,14 @@
-// Deploy as a Cloudflare Worker on www.burak.web.tr; no changes to burak.ie DNS.
+// Deploy as a Cloudflare Worker on www.burak.name.tr; no changes to burak.ie DNS.
 export default {
   async fetch(request) {
     const incoming = new URL(request.url);
     if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405});
     const origin = new URL('https://www.burak.ie');
     const p = incoming.pathname;
-    if (p === '/robots.txt') return new Response('User-agent: *\nAllow: /\nSitemap: https://www.burak.web.tr/sitemap.xml\n',{headers:{'content-type':'text/plain; charset=utf-8'}});
+    if (p === '/robots.txt') return new Response('User-agent: *\nAllow: /\nSitemap: https://www.burak.name.tr/sitemap.xml\n',{headers:{'content-type':'text/plain; charset=utf-8'}});
     if (p === '/sitemap.xml') {
       const paths=['/','/research/','/publications/','/teaching/','/projects/','/cv/','/updates/','/contact/'];
-      return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(x=>'<url><loc>https://www.burak.web.tr'+x+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml; charset=utf-8'}});
+      return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(x=>'<url><loc>https://www.burak.name.tr'+x+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml; charset=utf-8'}});
     }
     const asset=p.startsWith('/assets/');
     if (!asset && p.startsWith('/tr/')) return Response.redirect(new URL(p.slice(3)+incoming.search,incoming.origin),302);

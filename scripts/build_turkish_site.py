@@ -8,7 +8,7 @@ root = Path(sys.argv[1])
 routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/')
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
 en_host = 'https://www.burak.ie'
-tr_host = 'https://www.burak.web.tr'
+tr_host = 'https://www.burak.name.tr'
 months = {'Jan':'Oca','Apr':'Nis','Sep':'Eyl','Aug':'Ağu','Oct':'Eki','January':'Ocak','April':'Nisan','September':'Eylül','August':'Ağustos','October':'Ekim','December':'Aralık','Present':'Günümüz'}
 names = {'İstanbul Kültür University':'İstanbul Kültür Üniversitesi','İzmir University':'İzmir Üniversitesi','Dokuz Eylül University':'Dokuz Eylül Üniversitesi','Istanbul University':'İstanbul Üniversitesi','Marmara University':'Marmara Üniversitesi'}
 types = {'Teaching':'Öğretim','Conference':'Konferans','Book chapter':'Kitap bölümü','Journal article':'Dergi makalesi','Thesis':'Tez','Teaching scholarship':'Öğretim araştırması','Conference publication':'Konferans yayını','Open teaching case':'Açık erişimli öğretim vakası','Publication':'Yayın'}
