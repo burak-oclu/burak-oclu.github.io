@@ -36,7 +36,7 @@ section('Academic appointments', [
     '<b>Technological University Dublin, Ireland</b> — Lecturer, Jan 2025–present.',
     '<b>Technological University of the Shannon, Ireland</b> — Lecturer in Marketing, 2024.',
     '<b>Atlantic Technological University, Ireland</b> — Lecturer, 2024.',
-    '<b>University of Galway, Ireland</b> — Teaching Support Staff, from Sep 2021.',
+    '<b>University of Galway, Ireland</b> — Teaching Support Staff, Sep 2021–Jan 2025.',
     '<b>Istanbul Kültür University, Türkiye</b> — Lecturer, Apr 2019–Sep 2021.',
     '<b>Izmir University, Türkiye</b> — Research Assistant, Business Administration, Sep 2013–Aug 2016.'
 ])
