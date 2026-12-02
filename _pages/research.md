@@ -1,12 +1,12 @@
 ---
-layout: page
+layout: academic
 title: Research
 permalink: /research/
 nav: true
 nav_order: 1
 description: Marketing, business information systems and digital wellbeing.
 ---
-{% include academic_style.html %}
+
 
 <p class="bo-lead">My research investigates how digital environments influence human behaviour, decision-making and wellbeing, connecting perspectives from marketing and information systems.</p>
 <section class="bo-section" id="fatigue"><p class="bo-kicker">Doctoral research · University of Galway</p><h2>Videoconferencing fatigue</h2><p>My doctoral work examines the antecedents, consequences and coping strategies associated with videoconferencing fatigue. It combines literature synthesis and empirical studies to explore how communication environments influence fatigue, stress and engagement.</p><div class="bo-grid"><div class="bo-card"><strong>Interface design</strong><span>Video layouts and the visual demands of online meetings.</span></div><div class="bo-card"><strong>Digital wellbeing</strong><span>Fatigue, engagement and stress in remote interaction.</span></div></div><a href="https://doi.org/10.1007/978-3-031-58396-4_27">Related peer-reviewed publication →</a></section>
