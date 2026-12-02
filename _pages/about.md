@@ -35,6 +35,9 @@ latest_posts:
 <section class="bo-section"><h2>About me</h2><p>I teach business and digital marketing at Technological University Dublin. My academic work combines marketing and information systems to investigate how people engage with digital environments. My research spans videoconferencing fatigue, consumer decision-making, the sharing economy and user experience.</p><p>My international academic background includes doctoral research in Ireland and Türkiye, a master's degree in supply chain management, undergraduate studies in business administration and an Erasmus exchange in Germany.</p></section>
 <section class="bo-section"><div class="bo-section-head"><h2>Academic journey</h2><a href="/cv/">Full CV →</a></div><div class="bo-timeline">
 <div class="bo-event"><time>2025 – Present</time><strong>Technological University Dublin · Ireland</strong><p>Lecturer in Business and Digital Marketing</p></div>
+<div class="bo-event"><strong>Atlantic Technological University · Ireland</strong><p>Lecturer</p></div>
+<div class="bo-event"><strong>Technological University of the Shannon · Ireland</strong><p>Lecturer</p></div>
+<div class="bo-event"><strong>İstanbul Kültür University · Türkiye</strong><p>Lecturer · <a href="https://www.iku.edu.tr/sites/default/files/inline-files/EN020421.html">Institutional academic activity (2021)</a></p></div>
 <div class="bo-event"><time>2026 · Viva completed</time><strong>University of Galway · Ireland</strong><p>Doctoral research in Business Information Systems — videoconferencing fatigue.</p></div>
 <div class="bo-event"><time>2022</time><strong>Dokuz Eylül University · Türkiye</strong><p>PhD in Marketing · <a href="https://tezara.org/theses/747968">Doctoral thesis</a></p></div>
 <div class="bo-event"><time>2015</time><strong>Istanbul University · Türkiye</strong><p>MSc in Supply Chain Management · <a href="https://tezara.org/theses/391503">Master's thesis</a></p></div>
