@@ -15,7 +15,7 @@ latest_posts:
 ---
 {% include academic_style.html %}
 
-<figure class="bo-portrait"><img src="/assets/img/burak-profile.svg" alt="Burak Öçlü" width="320" height="320" fetchpriority="high"><figcaption>Lecturer · Technological University Dublin</figcaption></figure>
+<figure class="bo-portrait"><img src="/assets/img/burak-profile-hd.svg" alt="Burak Öçlü" width="840" height="840" fetchpriority="high"><figcaption>Lecturer · Technological University Dublin</figcaption></figure>
 
 <div class="bo-kicker">Academic profile · Ireland</div>
 <div class="bo-intro"><p>My work lies at the intersection of marketing, information systems and human behaviour. I teach at Technological University Dublin and investigate how digital environments influence the way people communicate, engage and make decisions.</p></div>
