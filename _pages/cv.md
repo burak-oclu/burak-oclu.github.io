@@ -11,7 +11,7 @@ nav_order: 5
 
 ## Academic appointment
 
-**Assistant Lecturer**, Technological University Dublin · 2025–present
+**Lecturer**, Technological University Dublin · 2025–present
 
 ## Education
 
