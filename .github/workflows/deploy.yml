@@ -61,6 +61,10 @@ on:
   schedule:
     - cron: "17 4 * * 0"
 
+concurrency:
+  group: academic-site-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -98,15 +102,17 @@ jobs:
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
-          pip3 install --upgrade nbconvert reportlab
+          pip3 install --upgrade nbconvert reportlab playwright
           python scripts/refresh_orcid.py
           export JEKYLL_ENV=production
           bundle exec jekyll build
           python scripts/build_academic_cv.py _site/assets/pdf/academic-cv.pdf
-      - name: Purge unused CSS 🧹
+      - name: Check responsive layout and navigation
         run: |
-          npm install -g purgecss
-          purgecss -c purgecss.config.js
+          if ! command -v google-chrome && ! command -v chromium && ! command -v chromium-browser; then
+            python -m playwright install --with-deps chromium
+          fi
+          python scripts/check_academic_site.py _site
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
