@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 root = Path(sys.argv[1]).resolve()
 routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
-for path in ('assets/css/academic-style.css', 'assets/js/academic-site.js',
+for path in ('assets/css/academic-style-v6.css', 'assets/js/academic-site-v6.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
              'assets/bibliography/selected-works.bib'):
     assert (root / path).is_file(), f'Missing {path}'
@@ -46,6 +46,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 assert page.locator('#bo-navigation [aria-current="page"]').count() == 1, f'No active page: {route}'
                 if width <= 980:
                     assert not page.locator('#bo-navigation').is_visible(), 'Mobile menu must start closed'
+                    assert page.locator('.bo-header').bounding_box()['height'] <= 52, 'Mobile header exceeds compact height'
+                    assert page.locator('#bo-menu-toggle span').is_visible(), 'Menu label hidden'
                     page.locator('#bo-menu-toggle').click()
                     assert page.locator('#bo-navigation').is_visible(), 'Mobile menu did not open'
                     page.keyboard.press('Escape')

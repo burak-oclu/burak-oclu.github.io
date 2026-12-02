@@ -95,7 +95,7 @@ a.bo-card:hover{box-shadow:0 4px 16px #14243815;transform:translateY(-2px);borde
  .bo-nav-controls{order:0}
  .bo-menu-toggle{display:inline-flex}
  #bo-navigation{width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px 0 10px}
- .bo-js #bo-navigation:not(.bo-open){display:none}
+ #bo-navigation:not(.bo-open){display:none}
  #bo-navigation a{padding:12px 10px;font-size:.92rem}
  .bo-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .bo-filter input{grid-column:1/-1}
@@ -129,7 +129,7 @@ a.bo-card:hover{box-shadow:0 4px 16px #14243815;transform:translateY(-2px);borde
   .bo-theme svg{width:17px;height:17px}
   .bo-menu-toggle svg{width:21px;height:21px}
   .bo-menu-toggle span{display:none}
-  .bo-js #bo-navigation.bo-open{position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 50px);overflow-y:auto;overscroll-behavior:contain;background:#142438;padding:8px 16px 14px;box-shadow:0 12px 20px #0003;border-top:1px solid #334e68;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  #bo-navigation.bo-open{position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 50px);overflow-y:auto;overscroll-behavior:contain;background:#142438;padding:8px 16px 14px;box-shadow:0 12px 20px #0003;border-top:1px solid #334e68;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
   #bo-navigation a{min-height:44px;display:flex;align-items:center;font-size:.88rem;padding:10px 12px}
 }
 @media(max-width:360px){.bo-nav-shell{padding:2px 12px}.bo-brand{font-size:.85rem}}
