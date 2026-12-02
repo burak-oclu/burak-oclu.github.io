@@ -1,12 +1,12 @@
 ---
-layout: page
+layout: academic
 title: Publications
 permalink: /publications/
 nav: true
 nav_order: 2
 description: Selected research publications, teaching scholarship, conference contributions and theses.
 ---
-{% include academic_style.html %}
+
 
 <p class="bo-lead">Explore my research across marketing, digital wellbeing, consumer behaviour and business information systems. This curated bibliography is based on publicly available university, publisher and repository records.</p>
 <div class="bo-actions"><a class="bo-action" href="https://scholar.google.com/scholar?q=Burak+%C3%96%C3%A7l%C3%BC">Google Scholar</a><a class="bo-action secondary" href="https://orcid.org/0000-0001-6010-1442">ORCID</a><a class="bo-action secondary" href="/assets/bibliography/selected-works.bib" download>Download BibTeX</a></div>
