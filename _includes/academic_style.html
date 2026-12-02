@@ -1,1 +1,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/academic-style.css' | relative_url }}">
+<script src="{{ '/assets/js/academic-site.js' | relative_url }}" defer></script>
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","@id":"https://www.burak.ie/#person","name":"Burak Öçlü","honorificPrefix":"Dr Dr","url":"https://www.burak.ie/","image":"https://www.burak.ie/assets/img/burak-profile-hd.svg","jobTitle":"Lecturer in Business and Digital Marketing","worksFor":{"@type":"CollegeOrUniversity","name":"Technological University Dublin","url":"https://www.tudublin.ie/"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Galway"},{"@type":"CollegeOrUniversity","name":"Dokuz Eylül University"},{"@type":"CollegeOrUniversity","name":"Istanbul University"}],"sameAs":["https://www.linkedin.com/in/burakoclu/","https://orcid.org/0000-0001-6010-1442","https://universityofgalway.academia.edu/Burak%C3%96%C3%A7l%C3%BC","https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php","https://github.com/burak-oclu"],"knowsAbout":["Digital marketing","Business information systems","Videoconferencing fatigue","Consumer behaviour","User experience"]}
+</script>
+{% endif %}
