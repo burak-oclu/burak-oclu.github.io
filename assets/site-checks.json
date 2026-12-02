@@ -49,6 +49,46 @@
       "passed": true
     },
     {
+      "route": "/tr/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/research/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/publications/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/teaching/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/projects/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/cv/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/updates/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/contact/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/",
       "width": 390,
       "passed": true
@@ -89,6 +129,46 @@
       "passed": true
     },
     {
+      "route": "/tr/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/research/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/publications/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/teaching/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/projects/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/cv/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/updates/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/contact/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/",
       "width": 768,
       "passed": true
@@ -129,6 +209,46 @@
       "passed": true
     },
     {
+      "route": "/tr/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/research/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/publications/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/teaching/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/projects/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/cv/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/updates/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/contact/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/",
       "width": 1024,
       "passed": true
@@ -169,6 +289,46 @@
       "passed": true
     },
     {
+      "route": "/tr/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/research/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/publications/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/teaching/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/projects/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/cv/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/updates/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/contact/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/",
       "width": 1440,
       "passed": true
@@ -205,6 +365,46 @@
     },
     {
       "route": "/contact/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/research/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/publications/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/teaching/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/projects/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/cv/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/updates/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/contact/",
       "width": 1440,
       "passed": true
     }
