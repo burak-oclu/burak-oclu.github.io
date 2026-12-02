@@ -1,1 +1,0 @@
-(()=>{const e=()=>{const e=document.querySelector("#navbar .container");if(!e||e.querySelector(".navbar-brand"))return;const n=document.createElement("a");n.href="/",n.className="navbar-brand bo-nav-brand",n.textContent="Dr Dr Burak \xd6\xe7l\xfc",e.prepend(n)};"loading"===document.readyState?document.addEventListener("DOMContentLoaded",e):e()})();

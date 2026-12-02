@@ -129,6 +129,16 @@ div#notebook {
   background-color: #1e1e1e;
 }
 
+#header .header-bar {
+  background: #1e1e1e;
+  background-color: #1e1e1e;
+}
+
+body > #header .header-bar {
+  width: 100%;
+  background: #1e1e1e;
+}
+
 .navbar {
   border: none;
 }
@@ -166,6 +176,16 @@ div#notebook {
     -webkit-transform: scale(1, 1);
     opacity: 0.8;
   }
+}
+
+.fa {
+  display: inline-block;
+  font:
+    normal normal normal 10pt/1 "FontAwesome",
+    sans-serif;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .dropdown-menu {
@@ -427,9 +447,12 @@ h1,
 h2,
 h3,
 h4,
+h5,
+h6,
 pre,
 code,
 form,
+legend,
 input,
 button,
 textarea,
@@ -575,7 +598,7 @@ input.raw_input {
   box-shadow: none;
 }
 
-
+audio,
 video {
   display: inline;
   vertical-align: middle;
