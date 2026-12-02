@@ -15,7 +15,7 @@ Switch to dark theme|Koyu temaya geç
 Switch to light theme|Açık temaya geç
 Change colour theme|Renk temasını değiştir
 Academic · Researcher · Educator|Akademisyen · Araştırmacı · Eğitimci
-Lecturer in Business and Digital Marketing|İşletme ve Dijital Pazarlama Öğretim Görevlisi
+Lecturer in Business and Digital Marketing|İşletme ve Dijital Pazarlama Dr. Öğretim Üyesi
 Technological University Dublin, Ireland|Technological University Dublin, İrlanda
 Exploring the intersection of marketing, technology and human behaviour.|Pazarlama, teknoloji ve insan davranışının kesişimini araştırıyorum.
 Academic CV|Akademik Özgeçmiş
@@ -37,9 +37,9 @@ My international academic background includes doctoral research in Ireland and T
 Academic journey|Akademik kariyer
 Full CV →|Özgeçmişin tamamı →
 Academic appointments|Akademik görevler
-Lecturer in Marketing|Pazarlama Öğretim Görevlisi
-Lecturer|Öğretim Görevlisi
-Teaching Support Staff|Öğretim Destek Personeli
+Lecturer in Marketing|Pazarlama Dr. Öğretim Üyesi
+Lecturer|Dr. Öğretim Üyesi
+Teaching Support Staff|Dr. Öğretim Üyesi (özgün görev unvanı: Teaching Support Staff)
 Institutional academic activity (2020)|Kurumsal akademik etkinlik (2020)
 Research Assistant, Business Administration|Araştırma Görevlisi, İşletme
 Research Assistant|Araştırma Görevlisi
@@ -204,7 +204,7 @@ No matching publications. Try a different keyword or reset the filters.|Eşleşe
 ORCID research record|ORCID araştırma kaydı
 The curated bibliography above remains available. For the latest public researcher record, visit ORCID.|Yukarıdaki seçilmiş bibliyografyaya erişebilirsiniz. En güncel herkese açık araştırmacı kaydı için ORCID'i ziyaret edin.
 View ORCID record →|ORCID kaydını görüntüle →
-Academic website of Dr Dr Burak Öçlü, Lecturer at TU Dublin.|TU Dublin öğretim görevlisi Dr Dr Burak Öçlü'nün akademik web sitesi.
-Lecturer · Technological University Dublin|Öğretim Görevlisi · Technological University Dublin
+Academic website of Dr Dr Burak Öçlü, Lecturer at TU Dublin.|TU Dublin Dr. Öğretim Üyesi Dr Dr Burak Öçlü'nün akademik web sitesi.
+Lecturer · Technological University Dublin|Dr. Öğretim Üyesi · Technological University Dublin
 Built with Jekyll and|Jekyll ve
 English|English

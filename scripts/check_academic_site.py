@@ -62,6 +62,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 else:
                     assert page.locator('#bo-navigation').is_visible(), 'Desktop menu hidden'
                 assert page.locator('html').get_attribute('lang') == ('tr' if route.startswith('/tr/') else 'en')
+                if route.startswith('/tr/'):
+                    body_text = page.locator('body').inner_text().casefold()
+                    assert 'öğretim görevlisi' not in body_text and 'öğretim destek personeli' not in body_text, f'Outdated Turkish title: {route}'
                 if route in ('/', '/tr/'):
                     assert page.locator('.bo-portrait img').evaluate('el => el.complete && el.naturalWidth >= 800'), 'Portrait did not load at expected resolution'
                     assert page.locator('.bo-portrait').evaluate("el => getComputedStyle(el).overflow === 'hidden' && getComputedStyle(el).borderTopLeftRadius === '18px'"), 'Portrait crop or shape incorrect'
