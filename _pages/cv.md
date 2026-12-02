@@ -11,6 +11,9 @@ description: Academic appointments, qualifications and research experience.
 <div class="bo-actions"><a class="bo-action" href="/assets/pdf/academic-cv.pdf" download>Download Academic CV (PDF)</a><button class="bo-action secondary" type="button" onclick="window.print()">Print / Save as PDF</button><a class="bo-action secondary" href="/publications/">Publications</a></div>
 <section class="bo-section"><h2>Academic journey</h2><div class="bo-timeline">
 <div class="bo-event"><time>2025 – Present</time><strong>Technological University Dublin · Ireland</strong><p>Lecturer in Business and Digital Marketing</p></div>
+<div class="bo-event"><strong>Atlantic Technological University · Ireland</strong><p>Lecturer</p></div>
+<div class="bo-event"><strong>Technological University of the Shannon · Ireland</strong><p>Lecturer</p></div>
+<div class="bo-event"><strong>İstanbul Kültür University · Türkiye</strong><p>Lecturer · <a href="https://www.iku.edu.tr/sites/default/files/inline-files/EN020421.html">Institutional academic activity (2021)</a></p></div>
 <div class="bo-event"><time>2026 · Viva completed</time><strong>University of Galway · Ireland</strong><p>Doctoral research in Business Information Systems — videoconferencing fatigue.</p></div>
 <div class="bo-event"><time>2022</time><strong>Dokuz Eylül University · Türkiye</strong><p>PhD in Marketing · <a href="https://tezara.org/theses/747968">Doctoral thesis</a></p></div>
 <div class="bo-event"><time>2015</time><strong>Istanbul University · Türkiye</strong><p>MSc in Supply Chain Management · <a href="https://tezara.org/theses/391503">Master's thesis</a></p></div>
