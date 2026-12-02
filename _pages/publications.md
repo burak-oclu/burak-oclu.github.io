@@ -24,6 +24,10 @@ nav_order: 2
 - Antecedents, Consequences, and Coping Strategies of Videoconferencing Fatigue — University of Galway.
 - Doctoral thesis on consumer attitudes in the sharing economy — Dokuz Eylül University (2022).
 
+## Master's thesis
+
+Öçlü, B. (2015). *The Relationship Between Green Supply Chain Management and Firm Performance: A Study*. Istanbul University. [Thesis record (No. 391503)](https://tezara.org/theses/391503).
+
 ## Further publications and research profiles
 
 [ORCID](https://orcid.org/0000-0001-6010-1442) · [Academia.edu](https://universityofgalway.academia.edu/Burak%C3%96%C3%A7l%C3%BC/Papers) · [Google Scholar search](https://scholar.google.com/scholar?q=Burak+%C3%96%C3%A7l%C3%BC)
