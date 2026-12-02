@@ -9,8 +9,9 @@ import threading
 from playwright.sync_api import sync_playwright
 
 root = Path(sys.argv[1]).resolve()
-routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
-for path in ('assets/css/academic-style-v6.css', 'assets/js/academic-site-v6.js',
+en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
+routes = en_routes + ['/tr'+r for r in en_routes]
+for path in ('assets/css/academic-style-v7.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
              'assets/bibliography/selected-works.bib'):
     assert (root / path).is_file(), f'Missing {path}'
@@ -31,6 +32,12 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
         chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
         opts = {'executable_path': chrome} if chrome else {}
         browser = pw.chromium.launch(headless=True, args=['--no-sandbox'], **opts)
+        pdf_page = browser.new_page()
+        pdf_page.goto(url + '/tr/cv/', wait_until='load')
+        pdf_page.emulate_media(media='print')
+        pdf_page.pdf(path=str(root / 'assets/pdf/academic-cv-tr.pdf'), format='A4', print_background=True, margin={'top':'16mm','bottom':'16mm','left':'15mm','right':'15mm'}, display_header_footer=True, header_template='<div style="font-size:10px;width:100%;text-align:center">Dr Dr Burak Öçlü</div>', footer_template='<div style="font-size:9px;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>')
+        pdf_page.close()
+        assert (root / 'assets/pdf/academic-cv-tr.pdf').read_bytes().startswith(b'%PDF-')
         checks = []
         for width in (320, 390, 768, 1024, 1440):
             page = browser.new_page(viewport={'width': width, 'height': 850})
@@ -42,7 +49,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 page.locator('html.bo-js').wait_for()
                 assert page.locator('h1').count() == 1, f'Unexpected heading count: {route}'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Horizontal overflow: {route} at {width}px'
-                assert page.locator('#bo-navigation a').count() == len(routes), f'Incomplete navigation: {route}'
+                assert page.locator('#bo-navigation a').count() == len(en_routes), f'Incomplete navigation: {route}'
                 assert page.locator('#bo-navigation [aria-current="page"]').count() == 1, f'No active page: {route}'
                 if width <= 980:
                     assert not page.locator('#bo-navigation').is_visible(), 'Mobile menu must start closed'
@@ -54,13 +61,15 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert not page.locator('#bo-navigation').is_visible(), 'Mobile menu did not close'
                 else:
                     assert page.locator('#bo-navigation').is_visible(), 'Desktop menu hidden'
-                if route == '/':
+                assert page.locator('html').get_attribute('lang') == ('tr' if route.startswith('/tr/') else 'en')
+                if route in ('/', '/tr/'):
                     assert page.locator('.bo-portrait img').evaluate('el => el.complete && el.naturalWidth >= 800'), 'Portrait did not load at expected resolution'
                     assert '100+' in page.locator('.bo-metrics').inner_text()
                 checks.append({'route': route, 'width': width, 'passed': True})
             page.goto(url + '/publications/', wait_until='load')
             rows = page.locator('#pub-list .bo-paper')
-            assert rows.count() >= 14
+            english_total = rows.count()
+            assert english_total >= 14
             page.locator('#pub-search').fill('zz_no_publication_matches_zz')
             assert page.locator('#pub-list .bo-paper:visible').count() == 0
             assert page.locator('#pub-empty').is_visible()
@@ -74,6 +83,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
             page.goto(url + '/cv/', wait_until='load')
             assert page.locator('html').get_attribute('data-theme') == 'dark'
             assert page.locator('a[href="/assets/pdf/academic-cv.pdf"]').count() == 1
+            page.goto(url + '/tr/publications/', wait_until='load')
+            assert page.locator('#pub-list .bo-paper').count() == english_total
+            page.locator('#pub-type').select_option('Conference')
+            assert page.locator('#pub-list .bo-paper:visible').count() > 0
+            assert 'seçilmiş kayıt' in page.locator('#pub-count').inner_text()
+            page.locator('#pub-reset').click()
+            assert page.locator('#pub-list .bo-paper:visible').count() >= 14
             assert not errors, f'Browser errors at {width}px: {errors}'
             page.close()
         browser.close()

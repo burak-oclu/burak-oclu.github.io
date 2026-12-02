@@ -102,11 +102,12 @@ jobs:
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
-          pip3 install --upgrade nbconvert reportlab playwright
+          pip3 install --upgrade nbconvert reportlab playwright beautifulsoup4
           python scripts/refresh_orcid.py
           export JEKYLL_ENV=production
           bundle exec jekyll build
           python scripts/build_academic_cv.py _site/assets/pdf/academic-cv.pdf
+          python scripts/build_turkish_site.py _site
       - name: Check responsive layout and navigation
         run: |
           if ! command -v google-chrome && ! command -v chromium && ! command -v chromium-browser; then

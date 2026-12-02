@@ -1,0 +1,105 @@
+"""Produce Turkish pages from the same built English pages, preserving HTML structure and links."""
+from pathlib import Path
+import re
+import sys
+from bs4 import BeautifulSoup, NavigableString, Comment
+
+root = Path(sys.argv[1])
+routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/')
+terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
+en_host = 'https://www.burak.ie'
+tr_host = 'https://www.burak.web.tr'
+months = {'Jan':'Oca','Apr':'Nis','Sep':'Eyl','Aug':'Ağu','Oct':'Eki','January':'Ocak','April':'Nisan','September':'Eylül','August':'Ağustos','October':'Ekim','December':'Aralık','Present':'Günümüz'}
+names = {'İstanbul Kültür University':'İstanbul Kültür Üniversitesi','İzmir University':'İzmir Üniversitesi','Dokuz Eylül University':'Dokuz Eylül Üniversitesi','Istanbul University':'İstanbul Üniversitesi','Marmara University':'Marmara Üniversitesi'}
+types = {'Teaching':'Öğretim','Conference':'Konferans','Book chapter':'Kitap bölümü','Journal article':'Dergi makalesi','Thesis':'Tez','Teaching scholarship':'Öğretim araştırması','Conference publication':'Konferans yayını','Open teaching case':'Açık erişimli öğretim vakası','Publication':'Yayın'}
+def translate(text):
+    s = ' '.join(text.split())
+    if not s:
+        return text
+    if s in terms:
+        result = terms[s]
+    elif re.fullmatch(r'\d+ selected records?', s):
+        result = s.split()[0] + ' seçilmiş kayıt'
+    elif s.startswith('Public ORCID records · refreshed '):
+        result = 'Herkese açık ORCID kayıtları · güncelleme ' + s.split('refreshed ', 1)[1].split('.')[0] + '. Bazı çalışmalar yukarıdaki bibliyografyada da yer alabilir.'
+    elif re.match(r'^\d{4} · ', s):
+        year, label = s.split(' · ', 1)
+        result = year+' · '+types.get(label, terms.get(label, label.replace('-', ' ')))
+    elif s.startswith('©'):
+        result = s.replace('Built with Jekyll and','Jekyll ve')
+    else:
+        result = s
+        if ' · ' in s:
+            parts = s.split(' · ')
+            result = ' · '.join(terms.get(p, names.get(p, {'Ireland':'İrlanda','Germany':'Almanya'}.get(p,p))) for p in parts)
+        if s in names:
+            result = names[s]
+        if re.search(r'\d{4}', s) and not re.search(r'https?://|Öçlü,|DOI|ORCID', s):
+            for a,b in months.items():
+                result = re.sub(r'\b'+a+r'\b',b,result)
+            result = re.sub(r'^From (.+)$',r'\1 itibarıyla',result)
+    return (' ' if text[:1].isspace() else '')+result+(' ' if text[-1:].isspace() else '')
+
+for route in routes:
+    path = root / route.strip('/') / 'index.html'
+    english = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
+    # One shared page structure: language link is inserted in both outputs.
+    for lang, href in [('en',en_host+route),('tr',tr_host+route)]:
+        link = english.new_tag('link', rel='alternate', hreflang=lang, href=href)
+        english.head.append(link)
+    footer = english.select_one('.bo-footer-inner > div:last-child')
+    switch = english.new_tag('a', href='/tr'+route, hreflang='tr', lang='tr')
+    switch.string = 'Türkçe'
+    footer.append(' · ')
+    footer.append(switch)
+    path.write_text(str(english),encoding='utf-8')
+    tr = BeautifulSoup(str(english),'html.parser')
+    tr.html['lang']='tr'
+    for tag in tr.select('title'):
+        s=tag.get_text()
+        if ' | ' in s:
+            label,rest=s.split(' | ',1)
+            tag.string=terms.get(label,label)+' | '+rest
+    for meta in tr.select('meta[content]'):
+        key=meta.get('name') or meta.get('property')
+        if key in ('description','og:description'):
+            meta['content']=translate(meta['content'])
+        if key=='og:title':
+            label,sep,rest=meta['content'].partition(' | ')
+            meta['content']=terms.get(label,label)+sep+rest
+        if key=='og:url':
+            meta['content']=tr_host+route
+    tr.select_one('link[rel=canonical]')['href']=tr_host+route
+    # Keep official publication titles, author names and citation strings intact.
+    for node in list(tr.body.find_all(string=True)):
+        if isinstance(node,Comment) or node.parent.name in ('script','style') or not node.strip():
+            continue
+        if node.find_parent('details') and node.parent.name != 'summary':
+            continue
+        if node.find_parent('h3') and node.find_parent(class_='bo-paper'):
+            if str(node).strip() not in terms:
+                continue
+        if node.parent.name=='option' and node.parent.parent.get('id')=='pub-type' and not node.parent.has_attr('value'):
+            node.parent['value']=str(node).strip()
+            node.replace_with(types.get(str(node).strip(),translate(str(node))))
+            continue
+        node.replace_with(translate(str(node)))
+    for tag in tr.select('[aria-label], [title], [placeholder]'):
+        for attr in ('aria-label','title','placeholder'):
+            if tag.has_attr(attr):
+                tag[attr]=translate(tag[attr])
+    for link in tr.select('a[href]'):
+        href=link['href']
+        if link.get('hreflang')=='tr':
+            link['href']=en_host+route
+            link['hreflang']='en'
+            link['lang']='en'
+            link.string='English'
+        elif href=='/' or any(href.startswith(r) for r in routes if r!='/'):
+            link['href']='/tr'+href
+        if href=='/assets/pdf/academic-cv.pdf':
+            link['href']='/assets/pdf/academic-cv-tr.pdf'
+    out=root / 'tr' / route.strip('/') / 'index.html'
+    out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(str(tr),encoding='utf-8')
+print('Generated 8 Turkish pages from the same 8 English pages.')
