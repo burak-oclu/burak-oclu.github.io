@@ -69,6 +69,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     galway = page.locator('.bo-event, .bo-card').filter(has_text='University of Galway').filter(has_text=('Öğretim Görevlisi' if route.startswith('/tr/') else 'Teaching Support Staff'))
                     assert galway.count() == 1, f'Missing or duplicate Galway teaching appointment: {route}'
                     assert ('Eylül 2021 – Ocak 2025' if route.startswith('/tr/') else 'Sep 2021 – Jan 2025') in galway.inner_text(), f'Wrong Galway employment period: {route}'
+                    for institution in ('Technological University of the Shannon', 'Atlantic Technological University'):
+                        appointment = page.locator('.bo-event, .bo-card').filter(has_text=institution)
+                        assert appointment.count() == 1, f'Missing or duplicate appointment: {institution}, {route}'
+                        assert ('Eylül 2024 – Ocak 2025' if route.startswith('/tr/') else 'Sep 2024 – Jan 2025') in appointment.inner_text(), f'Wrong employment period: {institution}, {route}'
                     if route.startswith('/tr/'):
                         assert body_text.count('öğretim görevlisi') == 1, f'Unexpected Turkish title outside Galway appointment: {route}'
                 if route in ('/', '/tr/'):
