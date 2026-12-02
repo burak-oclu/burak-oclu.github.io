@@ -33,17 +33,19 @@ p('Lecturer in Business and Digital Marketing', 'role')
 p('Technological University Dublin, Ireland', 'sub')
 p('<link href="https://www.burak.ie/">www.burak.ie</link>  |  <link href="mailto:burak.oclu@tudublin.ie">burak.oclu@tudublin.ie</link>  |  <link href="https://orcid.org/0000-0001-6010-1442">ORCID</link>', 'sub')
 section('Academic appointments', [
-    '<b>Technological University Dublin, Ireland</b> — Lecturer, 2025–present.',
-    '<b>Atlantic Technological University, Ireland</b> — Lecturer.',
-    '<b>Technological University of the Shannon, Ireland</b> — Lecturer.',
-    '<b>Istanbul Kültür University, Türkiye</b> — Lecturer.'
+    '<b>Technological University Dublin, Ireland</b> — Lecturer, Jan 2025–present.',
+    '<b>Technological University of the Shannon, Ireland</b> — Lecturer in Marketing, 2024.',
+    '<b>Atlantic Technological University, Ireland</b> — Lecturer; dates to be confirmed.',
+    '<b>University of Galway, Ireland</b> — Teaching Support Staff, from Sep 2021.',
+    '<b>Istanbul Kültür University, Türkiye</b> — Lecturer, Apr 2019–Sep 2021.',
+    '<b>Izmir University, Türkiye</b> — Research Assistant, Business Administration, Sep 2013–Aug 2016.'
 ])
 section('Education', [
-    '<b>University of Galway, Ireland</b> — Doctoral research in Business Information Systems; viva completed in October 2026.',
-    '<b>Dokuz Eylül University, Türkiye</b> — PhD in Marketing, 2022.',
-    '<b>Istanbul University, Türkiye</b> — MSc in Supply Chain Management, 2015.',
-    '<b>University of Applied Sciences Worms, Germany</b> — Erasmus exchange.',
-    '<b>Bachelor of Business Administration</b> — Undergraduate degree in Business Administration.'
+    '<b>University of Galway, Ireland</b> — Doctoral research in Business Information Systems, Sep 2021–Oct 2026; viva completed 30 October 2026.',
+    '<b>Dokuz Eylül University, Türkiye</b> — PhD in Marketing, 2015–2022.',
+    '<b>Istanbul University, Türkiye</b> — MSc in Supply Chain Management, 2011–2015.',
+    '<b>University of Applied Sciences Worms, Germany</b> — Erasmus exchange, 2009–2010.',
+    '<b>Marmara University, Türkiye</b> — Bachelor of Business Administration, 2006–2010.'
 ])
 section('Research interests and methods', [
     'Digital marketing, business information systems, videoconferencing fatigue, consumer behaviour, user experience and neuromarketing.',
