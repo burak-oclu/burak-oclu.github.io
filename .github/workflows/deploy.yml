@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "scripts/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -34,6 +35,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "scripts/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -56,6 +58,8 @@ on:
       - "!docs/INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 0"
 
 permissions:
   contents: write
@@ -94,9 +98,11 @@ jobs:
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
-          pip3 install --upgrade nbconvert
+          pip3 install --upgrade nbconvert reportlab
+          python scripts/refresh_orcid.py
           export JEKYLL_ENV=production
           bundle exec jekyll build
+          python scripts/build_academic_cv.py _site/assets/pdf/academic-cv.pdf
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
