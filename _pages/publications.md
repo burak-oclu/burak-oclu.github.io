@@ -5,14 +5,25 @@ permalink: /publications/
 nav: true
 nav_order: 2
 ---
-
 {% include academic_style.html %}
 
+## Selected research outputs
 
-## Teaching and learning
+**Combating Videoconference Fatigue: A Pilot Study on the Effects of Video Layouts** (2023).
 
-Öçlü, B. (2025). *Breaking the Silence: Encouraging Engagement with Written Responses via Whiteboard*. TU Dublin, Case Studies: Digital Education.
+[Institutional research record](https://researchprofiles.tudublin.ie/en/publications/combating-videoconference-fatigue-a-pilot-study-on-the-effects-of/)
 
-## Research profiles
+## Teaching scholarship
 
-[Google Scholar author search](https://scholar.google.com/scholar?q=Burak+%C3%96%C3%A7l%C3%BC) · [TU Dublin academic staff](https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/2/index.php)
+**Breaking the Silence: Encouraging Engagement with Written Responses via Whiteboard** (2025). TU Dublin, Case Studies: Digital Education.
+
+[Institutional repository](https://network.bepress.com/explore/business/?facet=institution_title%3A%22Technological+University+Dublin%22&facet=publication_facet%3A%22Case+studies%3A+Digital+Education%22&facet=publication_year%3A%222025%22)
+
+## Doctoral research
+
+- Antecedents, Consequences, and Coping Strategies of Videoconferencing Fatigue — University of Galway.
+- Doctoral thesis on consumer attitudes in the sharing economy — Dokuz Eylül University (2022).
+
+## Further publications and research profiles
+
+[ORCID](https://orcid.org/0000-0001-6010-1442) · [Academia.edu](https://universityofgalway.academia.edu/Burak%C3%96%C3%A7l%C3%BC/Papers) · [Google Scholar search](https://scholar.google.com/scholar?q=Burak+%C3%96%C3%A7l%C3%BC)
