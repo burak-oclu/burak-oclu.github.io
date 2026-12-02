@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path(sys.argv[1]).resolve()
 en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
 routes = en_routes + ['/tr'+r for r in en_routes]
-for path in ('assets/css/academic-style-v7.css', 'assets/js/academic-site-v7.js',
+for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
              'assets/bibliography/selected-works.bib'):
     assert (root / path).is_file(), f'Missing {path}'
@@ -64,6 +64,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 assert page.locator('html').get_attribute('lang') == ('tr' if route.startswith('/tr/') else 'en')
                 if route in ('/', '/tr/'):
                     assert page.locator('.bo-portrait img').evaluate('el => el.complete && el.naturalWidth >= 800'), 'Portrait did not load at expected resolution'
+                    assert page.locator('.bo-portrait').evaluate("el => getComputedStyle(el).overflow === 'hidden' && getComputedStyle(el).borderTopLeftRadius === '18px'"), 'Portrait crop or shape incorrect'
                     assert '100+' in page.locator('.bo-metrics').inner_text()
                 checks.append({'route': route, 'width': width, 'passed': True})
             page.goto(url + '/publications/', wait_until='load')
