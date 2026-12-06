@@ -8,7 +8,7 @@ description: Academic appointments, qualifications and research experience.
 ---
 
 
-<div class="bo-actions"><a class="bo-action" href="/assets/pdf/academic-cv.pdf" download>Download Academic CV (PDF)</a><button class="bo-action secondary" type="button" onclick="window.print()">Print / Save as PDF</button><a class="bo-action secondary" href="/publications/">Publications</a></div>
+<div class="bo-actions"><a class="bo-action" href="/assets/pdf/academic-cv.pdf" download>Download Academic CV (PDF)</a><a class="bo-action secondary" href="/publications/">Publications</a></div>
 <section class="bo-section"><h2>Academic journey</h2><h3 class="bo-journey-subtitle">Academic appointments</h3>
 <div class="bo-timeline">
 <div class="bo-event"><time>Jan 2025 – Present</time><strong>Technological University Dublin · Ireland</strong><p>Lecturer in Business and Digital Marketing</p></div>
