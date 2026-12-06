@@ -28,7 +28,7 @@ Digital platforms, social media and the sharing economy.|Dijital platformlar, so
 Business Information Systems|İşletme Bilgi Sistemleri
 Technology use, user experience and digital interaction.|Teknoloji kullanımı, kullanıcı deneyimi ve dijital etkileşim.
 Videoconferencing Fatigue|Video Konferans Yorgunluğu
-Digital wellbeing, stress and engagement.|Dijital iyi oluş, stres ve etkileşime katılım.
+Digital wellbeing, stress and engagement.|Dijital teknolojilerin psikolojik etkileri, stres ve katılım.
 Consumer Behaviour|Tüketici Davranışı
 Decision-making, neuromarketing and cognitive engagement.|Karar verme süreçleri, nöropazarlama ve bilişsel katılım.
 About me|Hakkımda
@@ -76,13 +76,13 @@ Digital education case study|Dijital eğitim üzerine örnek olay çalışması
 Published a teaching case study on inclusive classroom participation through Microsoft Whiteboard.|Microsoft Whiteboard aracılığıyla kapsayıcı sınıf içi katılımı ele alan bir eğitim amaçlı örnek olay çalışması yayımladım.
 Read the case study|Örnek olay çalışmasını incele
 Research collaboration|Araştırma iş birliği
-Academic enquiries related to digital marketing, information systems, digital wellbeing and higher education are welcome.|Dijital pazarlama, bilgi sistemleri, dijital iyi oluş ve yükseköğretim alanlarında akademik iletişime ve araştırma iş birliklerine açığım.
+Academic enquiries related to digital marketing, information systems, digital wellbeing and higher education are welcome.|Dijital pazarlama, bilgi sistemleri, dijital teknolojilerin psikolojik etkileri ve yükseköğretim alanlarında araştırma iş birliklerine açığım.
 Get in touch|İletişime geç
 Academic appointments, qualifications and research experience.|Akademik görevlerim, eğitim geçmişim ve araştırma deneyimim.
 Download Academic CV (PDF)|Akademik Özgeçmişi İndir (PDF)
 Print / Save as PDF|Yazdır / PDF olarak kaydet
 Research experience|Araştırma deneyimi
-Digital wellbeing|Dijital iyi oluş
+Digital wellbeing|Dijital Teknolojilerin Psikolojik Etkileri
 Videoconferencing fatigue, stress and engagement.|Video konferans yorgunluğu, stres ve katılım.
 Consumer research|Tüketici araştırmaları
 Digital marketing, sharing economy and consumer behaviour.|Dijital pazarlama, paylaşım ekonomisi ve tüketici davranışı.
@@ -93,8 +93,8 @@ Eye tracking, mouse tracking and cognitive engagement.|Göz izleme, fare hareket
 Business, marketing, information systems and applied data analysis at TU Dublin.|TU Dublin'de işletme, pazarlama, bilgi sistemleri ve uygulamalı veri analizi.
 Teaching portfolio →|Verilen dersleri incele →
 Professional profiles|Mesleki ve akademik profiller
-Marketing, business information systems and digital wellbeing.|Pazarlama, işletme bilgi sistemleri ve dijital iyi oluş.
-My research investigates how digital environments influence human behaviour, decision-making and wellbeing, connecting perspectives from marketing and information systems.|Araştırmalarım, dijital ortamların insan davranışı, karar verme süreçleri ve iyi oluş üzerindeki etkilerini pazarlama ve bilgi sistemleri disiplinlerinin bakış açılarını bir araya getirerek incelemektedir.
+Marketing, business information systems and digital wellbeing.|Pazarlama, işletme bilgi sistemleri ve dijital teknolojilerin psikolojik etkileri.
+My research investigates how digital environments influence human behaviour, decision-making and wellbeing, connecting perspectives from marketing and information systems.|Araştırmalarımda dijital ortamların insan davranışı, karar verme süreçleri ve psikolojik sağlık üzerindeki etkilerini pazarlama ve bilgi sistemleri açısından inceliyorum.
 Doctoral research · University of Galway|Doktora araştırması · University of Galway
 Videoconferencing fatigue|Video konferans yorgunluğu
 My doctoral work examines the antecedents, consequences and coping strategies associated with videoconferencing fatigue. It combines literature synthesis and empirical studies to explore how communication environments influence fatigue, stress and engagement.|Doktora araştırmam, video konferans yorgunluğunun öncüllerini, sonuçlarını ve bu yorgunlukla başa çıkma stratejilerini ele almaktadır. Literatür sentezi ve ampirik araştırmalar yoluyla iletişim ortamlarının yorgunluk, stres ve katılım üzerindeki etkileri incelenmektedir.
@@ -151,7 +151,7 @@ Research and applied digital initiatives.|Araştırma projeleri ve uygulamalı d
 Selected research programmes and applied initiatives at the intersection of marketing, technology and education.|Pazarlama, teknoloji ve eğitim disiplinlerini bir araya getiren seçilmiş araştırma çalışmaları ve uygulamalı girişimler.
 Research projects|Araştırma projeleri
 Business information systems|İşletme bilgi sistemleri
-Understanding digital communication, interface design and wellbeing.|Dijital iletişim, arayüz tasarımı ve iyi oluş arasındaki ilişkilerin incelenmesi.
+Understanding digital communication, interface design and wellbeing.|Dijital iletişimin ve arayüz tasarımının psikolojik sağlık üzerindeki etkileri.
 Marketing|Pazarlama
 The sharing economy|Paylaşım ekonomisi
 Exploring digitally mediated consumer participation.|Tüketicilerin dijital teknolojiler aracılığıyla gerçekleşen katılımının incelenmesi.
@@ -179,7 +179,7 @@ Email me|E-posta gönder
 For academic enquiries and research collaboration, please use my university email address.|Akademik konularda iletişim kurmak ve araştırma iş birliği önerilerinizi iletmek için kurumsal e-posta adresimi kullanabilirsiniz.
 Connect with me|Akademik ve mesleki profiller
 Selected research publications, teaching scholarship, conference contributions and theses.|Seçilmiş bilimsel yayınlar, öğretim ve öğrenme araştırmaları, konferans bildirileri ve tezler.
-Explore my research across marketing, digital wellbeing, consumer behaviour and business information systems. This curated bibliography is based on publicly available university, publisher and repository records.|Pazarlama, dijital iyi oluş, tüketici davranışı ve işletme bilgi sistemleri alanlarındaki araştırmalarımın yer aldığı bu seçilmiş kaynakça, kamuya açık üniversite, yayınevi ve akademik arşiv kayıtlarına dayanmaktadır.
+Explore my research across marketing, digital wellbeing, consumer behaviour and business information systems. This curated bibliography is based on publicly available university, publisher and repository records.|Bu kaynakçada pazarlama, dijital teknolojilerin psikolojik etkileri, tüketici davranışı ve işletme bilgi sistemleri alanlarındaki araştırmalarım yer alıyor. Yayın bilgileri üniversitelerin, yayınevlerinin ve akademik arşivlerin kamuya açık kayıtlarına dayanıyor.
 Download BibTeX|BibTeX indir
 Search publications|Yayınlarda ara
 Search title, author or topic|Başlık, yazar veya konuya göre ara
