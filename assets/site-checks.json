@@ -49,6 +49,51 @@
       "passed": true
     },
     {
+      "route": "/media/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/media-kit/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/video-meeting-fatigue/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/hybrid-working/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/impulse-buying/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/social-media-purchasing/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/digital-fatigue-at-work/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/online-discounts/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 320,
       "passed": true
@@ -85,6 +130,51 @@
     },
     {
       "route": "/tr/contact/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/media/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/media-kit/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/video-meeting-fatigue/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/hybrid-working/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/impulse-buying/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/social-media-purchasing/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/digital-fatigue-at-work/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/online-discounts/",
       "width": 320,
       "passed": true
     },
@@ -129,6 +219,51 @@
       "passed": true
     },
     {
+      "route": "/media/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/media-kit/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/video-meeting-fatigue/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/hybrid-working/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/impulse-buying/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/social-media-purchasing/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/digital-fatigue-at-work/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/online-discounts/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 390,
       "passed": true
@@ -165,6 +300,51 @@
     },
     {
       "route": "/tr/contact/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/media/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/media-kit/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/video-meeting-fatigue/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/hybrid-working/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/impulse-buying/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/social-media-purchasing/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/digital-fatigue-at-work/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/online-discounts/",
       "width": 390,
       "passed": true
     },
@@ -209,6 +389,51 @@
       "passed": true
     },
     {
+      "route": "/media/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/media-kit/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/video-meeting-fatigue/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/hybrid-working/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/impulse-buying/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/social-media-purchasing/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/digital-fatigue-at-work/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/online-discounts/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 768,
       "passed": true
@@ -245,6 +470,51 @@
     },
     {
       "route": "/tr/contact/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/media/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/media-kit/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/video-meeting-fatigue/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/hybrid-working/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/impulse-buying/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/social-media-purchasing/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/digital-fatigue-at-work/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/online-discounts/",
       "width": 768,
       "passed": true
     },
@@ -289,6 +559,51 @@
       "passed": true
     },
     {
+      "route": "/media/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/media-kit/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/video-meeting-fatigue/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/hybrid-working/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/impulse-buying/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/social-media-purchasing/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/digital-fatigue-at-work/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/online-discounts/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1024,
       "passed": true
@@ -325,6 +640,51 @@
     },
     {
       "route": "/tr/contact/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/media/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/media-kit/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/video-meeting-fatigue/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/hybrid-working/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/impulse-buying/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/social-media-purchasing/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/digital-fatigue-at-work/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/online-discounts/",
       "width": 1024,
       "passed": true
     },
@@ -369,6 +729,51 @@
       "passed": true
     },
     {
+      "route": "/media/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/media-kit/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/video-meeting-fatigue/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/hybrid-working/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/impulse-buying/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/social-media-purchasing/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/digital-fatigue-at-work/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/online-discounts/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1440,
       "passed": true
@@ -405,6 +810,51 @@
     },
     {
       "route": "/tr/contact/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/media/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/media-kit/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/video-meeting-fatigue/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/hybrid-working/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/impulse-buying/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/social-media-purchasing/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/digital-fatigue-at-work/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/online-discounts/",
       "width": 1440,
       "passed": true
     }
