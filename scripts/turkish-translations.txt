@@ -218,3 +218,12 @@ dissertation thesis|Tez
 Lecturer ·|Dr. Öğretim Üyesi ·
 PhD in Marketing ·|Pazarlama alanında doktora ·
 MSc in Supply Chain Management ·|Tedarik Zinciri Yönetimi alanında yüksek lisans ·
+Semester 1|1. Dönem
+Semester 2|2. Dönem
+Contemporary Business|Çağdaş İşletmecilik
+Modern business practices, organisational challenges and emerging trends.|Modern işletme uygulamaları, örgütsel sorunlar ve yeni eğilimler.
+Understanding Human Behaviour|İnsan Davranışını Anlamak
+Psychological and social influences on human behaviour and decision-making.|İnsan davranışını ve karar verme süreçlerini etkileyen psikolojik ve toplumsal faktörler.
+Quantitative Methods for Advertising|Reklamcılıkta Nicel Yöntemler
+Quantitative techniques and data analysis for advertising decisions.|Reklamcılık kararlarında nicel teknikler ve veri analizi.
+Business IT & Intro to Data Analysis|İşletme Bilgi Teknolojileri ve Veri Analizine Giriş
