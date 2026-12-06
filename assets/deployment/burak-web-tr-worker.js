@@ -7,7 +7,7 @@ export default {
     const p = incoming.pathname;
     if (p === '/robots.txt') return new Response('User-agent: *\nAllow: /\nSitemap: https://www.burak.name.tr/sitemap.xml\n',{headers:{'content-type':'text/plain; charset=utf-8'}});
     if (p === '/sitemap.xml') {
-      const paths=['/','/research/','/publications/','/teaching/','/projects/','/cv/','/updates/','/contact/'];
+      const paths=['/','/research/','/publications/','/teaching/','/projects/','/cv/','/updates/','/contact/','/media/','/insights/','/media-kit/','/insights/video-meeting-fatigue/','/insights/hybrid-working/','/insights/impulse-buying/','/insights/social-media-purchasing/','/insights/digital-fatigue-at-work/','/insights/online-discounts/'];
       return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(x=>'<url><loc>https://www.burak.name.tr'+x+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml; charset=utf-8'}});
     }
     const asset=p.startsWith('/assets/');

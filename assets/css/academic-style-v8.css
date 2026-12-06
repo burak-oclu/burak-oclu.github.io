@@ -148,3 +148,8 @@ html[lang="tr"] .bo-section-head a{flex-shrink:1;text-align:left}
 html[lang="tr"] .bo-metrics>*,html[lang="tr"] .bo-hero>*,html[lang="tr"] .bo-grid>*{min-width:0;overflow-wrap:anywhere}
 @media(max-width:680px){html[lang="tr"] .bo-hero,html[lang="tr"] .bo-grid{grid-template-columns:minmax(0,1fr)}html[lang="tr"] .bo-section-head{gap:6px 12px}html[lang="tr"] .bo-action{max-width:100%;min-width:0;overflow-wrap:anywhere}}
 @media(max-width:980px){html[lang="tr"] #bo-navigation a{white-space:normal;overflow-wrap:anywhere;min-width:0}}
+
+/* Media resources */
+.bo-insight{max-width:76ch}.bo-insight p{font-size:1.04rem;line-height:1.8}.bo-press-portrait{max-width:260px;margin:12px 0}.bo-press-portrait img{display:block;width:100%;height:auto;border-radius:12px}.bo-press-portrait figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}.bo-research-figure{display:grid;gap:12px;margin:24px 0}.bo-stat-track{height:16px;border:1px solid var(--line);border-radius:4px;overflow:hidden}.bo-stat-track>div{height:100%;background:#4478a3}.bo-research-figure small{color:var(--muted)}
+@media(min-width:981px){#bo-navigation a{padding-left:6px;padding-right:6px;font-size:.81rem}html[lang="tr"] #bo-navigation a{white-space:normal;text-align:center}.bo-nav-shell{gap:10px}}
+@media print{.bo-press-portrait{max-width:135px}}

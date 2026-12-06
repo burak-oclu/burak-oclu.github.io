@@ -10,7 +10,9 @@ from playwright.sync_api import sync_playwright
 
 root = Path(sys.argv[1]).resolve()
 en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
-routes = en_routes + ['/tr'+r for r in en_routes]
+en_routes.append('/media/')
+all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/']
+routes = all_routes + ['/tr'+r for r in all_routes]
 for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
              'assets/bibliography/selected-works.bib'):
@@ -36,6 +38,11 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
         pdf_page.goto(url + '/tr/cv/', wait_until='load')
         pdf_page.emulate_media(media='print')
         pdf_page.pdf(path=str(root / 'assets/pdf/academic-cv-tr.pdf'), format='A4', print_background=True, margin={'top':'16mm','bottom':'16mm','left':'15mm','right':'15mm'}, display_header_footer=True, header_template='<div style="font-size:10px;width:100%;text-align:center">Dr Dr Burak Öçlü</div>', footer_template='<div style="font-size:9px;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>')
+        for lang, route in [('en','/media-kit/'),('tr','/tr/media-kit/')]:
+            pdf_page.goto(url + route, wait_until='load')
+            pdf_page.emulate_media(media='print')
+            pdf_page.pdf(path=str(root / f'assets/pdf/media-kit-{lang}.pdf'), format='A4', print_background=True, margin={'top':'16mm','bottom':'16mm','left':'15mm','right':'15mm'})
+            assert (root / f'assets/pdf/media-kit-{lang}.pdf').read_bytes().startswith(b'%PDF-')
         pdf_page.close()
         assert (root / 'assets/pdf/academic-cv-tr.pdf').read_bytes().startswith(b'%PDF-')
         checks = []
@@ -81,6 +88,14 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert page.locator('.bo-portrait img').evaluate('el => el.complete && el.naturalWidth >= 800'), 'Portrait did not load at expected resolution'
                     assert page.locator('.bo-portrait').evaluate("el => getComputedStyle(el).overflow === 'hidden' && getComputedStyle(el).borderTopLeftRadius === '18px'"), 'Portrait crop or shape incorrect'
                     assert '100+' in page.locator('.bo-metrics').inner_text()
+                if route in ('/insights/', '/tr/insights/'):
+                    assert page.locator('.bo-grid .bo-card').count() == 6
+                if '/insights/' in route and route not in ('/insights/', '/tr/insights/'):
+                    assert page.locator('.bo-insight').count() == 1
+                    assert page.locator('#bo-research-schema').count() == 1
+                if route in ('/media-kit/', '/tr/media-kit/'):
+                    lang = 'tr' if route.startswith('/tr/') else 'en'
+                    assert page.locator(f'a[href="/assets/pdf/media-kit-{lang}.pdf"]').count() == 1
                 checks.append({'route': route, 'width': width, 'passed': True})
             page.goto(url + '/publications/', wait_until='load')
             rows = page.locator('#pub-list .bo-paper')
