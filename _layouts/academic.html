@@ -20,7 +20,19 @@
 {"@context":"https://schema.org","@type":"Person","@id":"https://www.burak.ie/#person","name":"Burak Öçlü","honorificPrefix":"Dr Dr","url":"https://www.burak.ie/","image":"https://www.burak.ie/assets/img/burak-profile-hd.svg","jobTitle":"Lecturer in Business and Digital Marketing","knowsAbout":["Digital marketing","Consumer behaviour","Videoconferencing fatigue","Business information systems","Sharing economy","Digital wellbeing"],"worksFor":{"@type":"CollegeOrUniversity","name":"Technological University Dublin","url":"https://www.tudublin.ie/"},"sameAs":["https://www.linkedin.com/in/burakoclu/","https://orcid.org/0000-0001-6010-1442","https://scholar.google.com/citations?user=jV6o02EAAAAJ&hl=en","https://github.com/burak-oclu"]}
 </script>
 {% endif %}
-<style>@media(max-width:980px){#bo-navigation:not(.bo-open){display:none!important}}</style>
+<style>
+@media(max-width:980px){#bo-navigation:not(.bo-open){display:none!important}}
+.bo-footer{padding:14px 28px 11px}
+.bo-footer-inner{align-items:center;gap:14px}
+.bo-footer-inner>div:last-child{text-align:right}
+.bo-footer .bo-footer-note{max-width:var(--max);margin:7px auto 0;padding:0;text-align:center;font-size:.73rem;font-weight:400;line-height:1.4;color:#bdc9d6}
+@media(max-width:680px){
+  .bo-footer{padding:13px 20px 11px}
+  .bo-footer-inner{gap:7px;text-align:center}
+  .bo-footer-inner>div:last-child{text-align:center}
+  .bo-footer .bo-footer-note{margin-top:7px;font-size:.72rem;max-width:440px}
+}
+</style>
 {% if page.media_article %}
 <script type="application/ld+json" id="bo-research-schema">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":{{ page.article_date | jsonify }},"inLanguage":"en","url":{{ page.url | absolute_url | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"isPartOf":{"@type":"WebSite","url":"https://www.burak.ie/"}}</script>
 {% endif %}
@@ -49,6 +61,6 @@
 {% endunless %}
 <article>{{ content }}</article>
 </main>
-<footer class="bo-footer"><div class="bo-footer-inner"><div><strong>Dr Dr Burak Öçlü</strong><p>Lecturer · Technological University Dublin</p></div><div><a href="/contact/">Contact</a><span aria-hidden="true"> · </span><a href="/publications/">Publications</a><p>© {{ site.time | date: '%Y' }} · Built with Jekyll and <a href="https://github.com/alshedivat/al-folio">al-folio</a></p></div></div><p class="bo-footer-inner" style="font-size:.82rem;line-height:1.55;display:block;margin-top:.75rem;">This is my personal academic website. The views expressed are my own and do not necessarily reflect the official position of TU Dublin.</p></footer>
+<footer class="bo-footer"><div class="bo-footer-inner"><div><strong>Dr Dr Burak Öçlü</strong><p>Lecturer · Technological University Dublin</p></div><div><a href="/contact/">Contact</a><span aria-hidden="true"> · </span><a href="/publications/">Publications</a><p>© {{ site.time | date: '%Y' }} · Built with Jekyll and <a href="https://github.com/alshedivat/al-folio">al-folio</a></p></div></div><p class="bo-footer-note">This is my personal academic website. The views expressed are my own and do not necessarily reflect the official position of TU Dublin.</p></footer>
 </body>
 </html>
