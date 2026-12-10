@@ -94,6 +94,16 @@
       "passed": true
     },
     {
+      "route": "/insights/supermarket-shopping-paths/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/black-friday-consumer-value/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 320,
       "passed": true
@@ -175,6 +185,16 @@
     },
     {
       "route": "/tr/insights/online-discounts/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/supermarket-shopping-paths/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/black-friday-consumer-value/",
       "width": 320,
       "passed": true
     },
@@ -264,6 +284,16 @@
       "passed": true
     },
     {
+      "route": "/insights/supermarket-shopping-paths/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/black-friday-consumer-value/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 390,
       "passed": true
@@ -345,6 +375,16 @@
     },
     {
       "route": "/tr/insights/online-discounts/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/supermarket-shopping-paths/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/black-friday-consumer-value/",
       "width": 390,
       "passed": true
     },
@@ -434,6 +474,16 @@
       "passed": true
     },
     {
+      "route": "/insights/supermarket-shopping-paths/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/black-friday-consumer-value/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 768,
       "passed": true
@@ -515,6 +565,16 @@
     },
     {
       "route": "/tr/insights/online-discounts/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/supermarket-shopping-paths/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/black-friday-consumer-value/",
       "width": 768,
       "passed": true
     },
@@ -604,6 +664,16 @@
       "passed": true
     },
     {
+      "route": "/insights/supermarket-shopping-paths/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/black-friday-consumer-value/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1024,
       "passed": true
@@ -685,6 +755,16 @@
     },
     {
       "route": "/tr/insights/online-discounts/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/supermarket-shopping-paths/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/black-friday-consumer-value/",
       "width": 1024,
       "passed": true
     },
@@ -774,6 +854,16 @@
       "passed": true
     },
     {
+      "route": "/insights/supermarket-shopping-paths/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/black-friday-consumer-value/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1440,
       "passed": true
@@ -855,6 +945,16 @@
     },
     {
       "route": "/tr/insights/online-discounts/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/supermarket-shopping-paths/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/black-friday-consumer-value/",
       "width": 1440,
       "passed": true
     }
