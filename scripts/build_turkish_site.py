@@ -6,7 +6,7 @@ import sys
 from bs4 import BeautifulSoup, NavigableString, Comment
 
 root = Path(sys.argv[1])
-routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/')
+routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/')
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
 en_host = 'https://www.burak.ie'
 tr_host = 'https://www.burak.name.tr'
@@ -147,11 +147,27 @@ SEO = {
     "Geri sayım sayaçları, aciliyet hissi ve yanıltıcı dijital satış yöntemlerinin online alışveriş kararları üzerindeki etkileri."
   ]
 }
+SEO.update({
+  "/insights/supermarket-shopping-paths/": [
+    "Supermarket Layout and Unplanned Spending | Burak Öçlü",
+    "Süpermarket Düzeni ve Plansız Alışveriş | Burak Öçlü",
+    "How supermarket shopping routes and product placement can influence unplanned purchases, explained through consumer behaviour research.",
+    "Süpermarketlerde raf düzeni ve alışveriş güzergâhı plansız satın almayı nasıl etkileyebilir? Tüketici davranışı araştırmaları üzerinden bir değerlendirme."
+  ],
+  "/insights/black-friday-consumer-value/": [
+    "Black Friday Deals: Are the Savings Real? | Burak Öçlü",
+    "Black Friday İndirimleri Gerçekten Avantajlı mı? | Burak Öçlü",
+    "Are Black Friday discounts genuine? Irish consumer trust, price history research and a practical way to assess whether a sale saves money.",
+    "Black Friday ve Kasım indirimleri gerçekten avantajlı mı? Tüketici güveni, fiyat geçmişi ve Türkiye'de 2026'da değişen indirim kuralları."
+  ]
+})
 assert set(SEO) == set(routes), "Every bilingual page must have metadata"
 PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/supermarket-shopping-paths/': ('/research/#behaviour', '/insights/impulse-buying/', '/insights/black-friday-consumer-value/'),
+    '/insights/black-friday-consumer-value/': ('/research/#behaviour', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/'),
     '/insights/video-meeting-fatigue/': ('/research/#fatigue', '/insights/digital-fatigue-at-work/', '/insights/hybrid-working/'),
     '/insights/digital-fatigue-at-work/': ('/research/#fatigue', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/'),
     '/insights/hybrid-working/': ('/research/#fatigue', '/insights/video-meeting-fatigue/', '/insights/digital-fatigue-at-work/'),
@@ -248,7 +264,7 @@ def page_seo(doc, route, lang):
         doc.select_one('main > article').append(section)
     if route=='/research/':
         for fragment, targets in {'fatigue':('/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
-                                  'behaviour':('/insights/impulse-buying/','/insights/online-discounts/'),
+                                  'behaviour':('/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/'),
                                   'marketing':('/insights/social-media-purchasing/',)}.items():
             section=doc.find(id=fragment)
             if not section: continue

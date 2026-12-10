@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path(sys.argv[1]).resolve()
 en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
 en_routes.append('/media/')
-all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/']
+all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/']
 routes = all_routes + ['/tr'+r for r in all_routes]
 for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
@@ -89,7 +89,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert page.locator('.bo-portrait').evaluate("el => getComputedStyle(el).overflow === 'hidden' && getComputedStyle(el).borderTopLeftRadius === '18px'"), 'Portrait crop or shape incorrect'
                     assert '100+' in page.locator('.bo-metrics').inner_text()
                 if route in ('/insights/', '/tr/insights/'):
-                    assert page.locator('.bo-grid .bo-card').count() == 6
+                    assert page.locator('.bo-grid .bo-card').count() == 8
                 if '/insights/' in route and route not in ('/insights/', '/tr/insights/'):
                     assert page.locator('.bo-insight').count() == 1
                     assert page.locator('#bo-research-schema').count() == 1
