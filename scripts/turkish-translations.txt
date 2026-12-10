@@ -239,10 +239,8 @@ Digital fatigue at work: what should employers measure?|İş yerinde dijital yor
 Why meeting duration alone cannot explain fatigue.|Toplantı süresinin yorgunluğu tek başına açıklayamamasının nedenleri.
 Why an online discount can feel hard to resist|İnternet indirimlerine karşı koymak neden zor olabilir?
 Countdown timers and decisions under pressure.|Geri sayım sayaçları ve baskı altında verilen kararlar.
-If you're working on a story related to my research, feel free to get in touch. I'm happy to give interviews or share my views in English or Turkish.|Araştırma alanlarımla ilgili bir haber hazırlıyorsanız bana ulaşabilirsiniz. Türkçe veya İngilizce röportaj verebilir, görüşlerimi paylaşabilirim.
 Request an expert comment|Uzman görüşü talep et
 Media kit|Basın dosyası
-Just let me know what you're working on and when you need a response. I speak in a personal academic capacity, not on behalf of my university.|Bana haberin konusunu ve ne zamana kadar görüşe ihtiyaç duyduğunuzu iletmeniz yeterli. Üniversitem adına değil, kendi akademik görüşlerimle katkıda bulunuyorum.
 TU Dublin official media contacts|TU Dublin resmî basın iletişimi
 Media enquiries|Basın iletişimi
 Video calls, stress and attention.|Görüntülü görüşmeler, stres ve dikkat.
@@ -304,3 +302,5 @@ Contact and research|İletişim ve araştırmalar
 Biographies, a profile photograph and academic contact information for journalists.|Gazeteciler için akademik biyografiler, profil fotoğrafı ve iletişim bilgileri.
 Research-based explanations of digital marketing, consumer behaviour and video meeting fatigue, with information for media enquiries.|Dijital pazarlama, tüketici davranışı ve video konferans yorgunluğu üzerine araştırmalara dayalı açıklamalar ve basın iletişim bilgileri.
 For journalists|Gazeteciler için
+For media enquiries, interviews or questions related to my research, please feel free to contact me. If you are working to a deadline, please include this in your message.|Basın, röportaj ve araştırma alanlarımla ilgili sorularınız için benimle iletişime geçebilirsiniz. Belirli bir yayın takviminiz varsa mesajınızda belirtmenizi rica ederim.
+This is my personal academic website. The views expressed are my own and do not necessarily reflect the official position of TU Dublin.|Bu site kişisel akademik web sitemdir. Burada ifade edilen görüşler bana aittir ve TU Dublin'in resmî görüşlerini yansıtmak zorunda değildir.
