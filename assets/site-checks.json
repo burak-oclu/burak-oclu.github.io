@@ -104,6 +104,16 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-christmas-shopping/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/january-consumer-behaviour/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 320,
       "passed": true
@@ -195,6 +205,16 @@
     },
     {
       "route": "/tr/insights/black-friday-consumer-value/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/ai-christmas-shopping/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/january-consumer-behaviour/",
       "width": 320,
       "passed": true
     },
@@ -294,6 +314,16 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-christmas-shopping/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/january-consumer-behaviour/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 390,
       "passed": true
@@ -385,6 +415,16 @@
     },
     {
       "route": "/tr/insights/black-friday-consumer-value/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/ai-christmas-shopping/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/january-consumer-behaviour/",
       "width": 390,
       "passed": true
     },
@@ -484,6 +524,16 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-christmas-shopping/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/january-consumer-behaviour/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 768,
       "passed": true
@@ -575,6 +625,16 @@
     },
     {
       "route": "/tr/insights/black-friday-consumer-value/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/ai-christmas-shopping/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/january-consumer-behaviour/",
       "width": 768,
       "passed": true
     },
@@ -674,6 +734,16 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-christmas-shopping/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/january-consumer-behaviour/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1024,
       "passed": true
@@ -765,6 +835,16 @@
     },
     {
       "route": "/tr/insights/black-friday-consumer-value/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/ai-christmas-shopping/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/january-consumer-behaviour/",
       "width": 1024,
       "passed": true
     },
@@ -864,6 +944,16 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-christmas-shopping/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/january-consumer-behaviour/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1440,
       "passed": true
@@ -955,6 +1045,16 @@
     },
     {
       "route": "/tr/insights/black-friday-consumer-value/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/ai-christmas-shopping/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/january-consumer-behaviour/",
       "width": 1440,
       "passed": true
     }
