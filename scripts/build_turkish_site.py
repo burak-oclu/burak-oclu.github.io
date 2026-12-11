@@ -6,7 +6,7 @@ import sys
 from bs4 import BeautifulSoup, NavigableString, Comment
 
 root = Path(sys.argv[1])
-routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/')
+routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/')
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
 en_host = 'https://www.burak.ie'
 tr_host = 'https://www.burak.name.tr'
@@ -161,11 +161,27 @@ SEO.update({
     "Black Friday ve Kasım indirimleri gerçekten avantajlı mı? Tüketici güveni, fiyat geçmişi ve Türkiye'de 2026'da değişen indirim kuralları."
   ]
 })
+SEO.update({
+  "/insights/ai-christmas-shopping/": [
+    "AI and Christmas Shopping in 2026 | Burak Öçlü",
+    "Yapay Zekâ ve Yılbaşı Alışverişi 2026 | Burak Öçlü",
+    "How artificial intelligence is changing Christmas shopping, gift recommendations and consumer purchasing decisions in 2026.",
+    "Yapay zekâ yılbaşı alışverişini, hediye seçimlerini ve tüketicilerin satın alma kararlarını nasıl değiştiriyor?"
+  ],
+  "/insights/january-consumer-behaviour/": [
+    "January Spending and the Fresh Start Effect | Burak Öçlü",
+    "Ocak Ayı Alışverişleri ve Yeni Başlangıç Etkisi | Burak Öçlü",
+    "Why January changes our spending habits and how the fresh start effect influences New Year's purchasing decisions.",
+    "Ocak ayında satın alma kararlarımızı yeni başlangıç etkisi ve tüketici psikolojisi nasıl şekillendiriyor?"
+  ]
+})
 assert set(SEO) == set(routes), "Every bilingual page must have metadata"
 PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/ai-christmas-shopping/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/january-consumer-behaviour/'),
+    '/insights/january-consumer-behaviour/': ('/research/#behaviour', '/insights/impulse-buying/', '/insights/ai-christmas-shopping/'),
     '/insights/supermarket-shopping-paths/': ('/research/#behaviour', '/insights/impulse-buying/', '/insights/black-friday-consumer-value/'),
     '/insights/black-friday-consumer-value/': ('/research/#behaviour', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/'),
     '/insights/video-meeting-fatigue/': ('/research/#fatigue', '/insights/digital-fatigue-at-work/', '/insights/hybrid-working/'),
@@ -264,8 +280,8 @@ def page_seo(doc, route, lang):
         doc.select_one('main > article').append(section)
     if route=='/research/':
         for fragment, targets in {'fatigue':('/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
-                                  'behaviour':('/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/'),
-                                  'marketing':('/insights/social-media-purchasing/',)}.items():
+                                  'behaviour':('/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
+                                  'marketing':('/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/')}.items():
             section=doc.find(id=fragment)
             if not section: continue
             label=doc.new_tag('p',attrs={'class':'bo-note'})

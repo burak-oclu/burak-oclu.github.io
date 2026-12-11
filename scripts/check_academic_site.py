@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path(sys.argv[1]).resolve()
 en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
 en_routes.append('/media/')
-all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/']
+all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/']
 routes = all_routes + ['/tr'+r for r in all_routes]
 for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
@@ -88,8 +88,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert page.locator('.bo-portrait img').evaluate('el => el.complete && el.naturalWidth >= 800'), 'Portrait did not load at expected resolution'
                     assert page.locator('.bo-portrait').evaluate("el => getComputedStyle(el).overflow === 'hidden' && getComputedStyle(el).borderTopLeftRadius === '18px'"), 'Portrait crop or shape incorrect'
                     assert '100+' in page.locator('.bo-metrics').inner_text()
+                if route in ('/', '/tr/'):
+                    prefix = '/tr' if route == '/tr/' else ''
+                    assert page.locator(f'.bo-hero a[href="{prefix}/insights/"]').count() == 1
+                    for slug in ('ai-christmas-shopping', 'january-consumer-behaviour'):
+                        assert page.locator(f'.bo-card[href="{prefix}/insights/{slug}/"]').count() == 1
                 if route in ('/insights/', '/tr/insights/'):
-                    assert page.locator('.bo-grid .bo-card').count() == 8
+                    assert page.locator('.bo-grid .bo-card').count() == 10
                 if '/insights/' in route and route not in ('/insights/', '/tr/insights/'):
                     assert page.locator('.bo-insight').count() == 1
                     assert page.locator('#bo-research-schema').count() == 1
