@@ -24,6 +24,7 @@ article_date: "2026-12-12"
 <ul>
 <li><a href="https://www.ccpc.ie/about-us/advocacy-and-research/research/publication-details/ccpc-christmas-shopping-research-2026">CCPC (2026). Christmas Shopping Research 2026.</a></li>
 <li><a href="https://doi.org/10.1016/j.jretai.2025.01.003">Ashby, R., Sharifi, S., Yao, J. &amp; Ang, L. (2025). The influence of the buy-now-pay-later payment mode on consumer spending decisions. Journal of Retailing, 101(1), 103–119.</a></li>
+<li><a href="https://www.centralbank.ie/publication/research-publications/staff-insights/who-clicks-pay-later---financial-vulnerability-and-buy-now-pay-later-usage">Central Bank of Ireland (2025). Who Clicks “Pay Later”? Financial Vulnerability and Buy Now Pay Later Usage.</a></li>
 </ul>
 </section>
 <div class="bo-actions"><a class="bo-action secondary" href="/insights/">All research notes</a><a class="bo-action secondary" href="/media/">Media enquiries</a></div>
