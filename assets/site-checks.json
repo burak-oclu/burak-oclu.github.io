@@ -114,6 +114,16 @@
       "passed": true
     },
     {
+      "route": "/insights/christmas-instalment-shopping/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/christmas-delivery-scam-messages/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 320,
       "passed": true
@@ -215,6 +225,16 @@
     },
     {
       "route": "/tr/insights/january-consumer-behaviour/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-instalment-shopping/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-delivery-scam-messages/",
       "width": 320,
       "passed": true
     },
@@ -324,6 +344,16 @@
       "passed": true
     },
     {
+      "route": "/insights/christmas-instalment-shopping/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/christmas-delivery-scam-messages/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 390,
       "passed": true
@@ -425,6 +455,16 @@
     },
     {
       "route": "/tr/insights/january-consumer-behaviour/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-instalment-shopping/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-delivery-scam-messages/",
       "width": 390,
       "passed": true
     },
@@ -534,6 +574,16 @@
       "passed": true
     },
     {
+      "route": "/insights/christmas-instalment-shopping/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/christmas-delivery-scam-messages/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 768,
       "passed": true
@@ -635,6 +685,16 @@
     },
     {
       "route": "/tr/insights/january-consumer-behaviour/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-instalment-shopping/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-delivery-scam-messages/",
       "width": 768,
       "passed": true
     },
@@ -744,6 +804,16 @@
       "passed": true
     },
     {
+      "route": "/insights/christmas-instalment-shopping/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/christmas-delivery-scam-messages/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1024,
       "passed": true
@@ -845,6 +915,16 @@
     },
     {
       "route": "/tr/insights/january-consumer-behaviour/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-instalment-shopping/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-delivery-scam-messages/",
       "width": 1024,
       "passed": true
     },
@@ -954,6 +1034,16 @@
       "passed": true
     },
     {
+      "route": "/insights/christmas-instalment-shopping/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/christmas-delivery-scam-messages/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1440,
       "passed": true
@@ -1055,6 +1145,16 @@
     },
     {
       "route": "/tr/insights/january-consumer-behaviour/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-instalment-shopping/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/christmas-delivery-scam-messages/",
       "width": 1440,
       "passed": true
     }
