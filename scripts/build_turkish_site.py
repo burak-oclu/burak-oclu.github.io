@@ -6,7 +6,7 @@ import sys
 from bs4 import BeautifulSoup, NavigableString, Comment
 
 root = Path(sys.argv[1])
-routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/')
+routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/')
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
 en_host = 'https://www.burak.ie'
 tr_host = 'https://www.burak.name.tr'
@@ -175,11 +175,27 @@ SEO.update({
     "Ocak ayında satın alma kararlarımızı yeni başlangıç etkisi ve tüketici psikolojisi nasıl şekillendiriyor?"
   ]
 })
+SEO.update({
+  "/insights/christmas-instalment-shopping/": [
+    "Would You Still Buy It If You Had to Pay Today? | Burak Öçlü",
+    "Parasının Tamamını Bugün Ödemek Zorunda Olsaydınız Yine Alır mıydınız? | Burak Öçlü",
+    "How instalment payments change the way consumers perceive prices and make Christmas shopping decisions.",
+    "Taksitli alışverişin fiyat algımızı ve yılbaşı dönemindeki satın alma kararlarımızı nasıl değiştirdiği."
+  ],
+  "/insights/christmas-delivery-scam-messages/": [
+    "Why Are We More Vulnerable to Scam Messages at Christmas? | Burak Öçlü",
+    "Kargo Beklerken Neden Dolandırıcılığa Daha Açık Olabiliriz? | Burak Öçlü",
+    "How time pressure and divided attention may affect our response to fraudulent delivery messages during the festive season.",
+    "Zaman baskısı ve bölünen dikkatin sahte kargo mesajlarına verdiğimiz tepkiler üzerindeki etkisi."
+  ]
+})
 assert set(SEO) == set(routes), "Every bilingual page must have metadata"
 PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/christmas-instalment-shopping/': ('/research/#behaviour', '/insights/online-discounts/', '/insights/christmas-delivery-scam-messages/'),
+    '/insights/christmas-delivery-scam-messages/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/christmas-instalment-shopping/'),
     '/insights/ai-christmas-shopping/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/january-consumer-behaviour/'),
     '/insights/january-consumer-behaviour/': ('/research/#behaviour', '/insights/impulse-buying/', '/insights/ai-christmas-shopping/'),
     '/insights/supermarket-shopping-paths/': ('/research/#behaviour', '/insights/impulse-buying/', '/insights/black-friday-consumer-value/'),
@@ -475,6 +491,12 @@ for route in routes:
             link['href']='/assets/media/burak-media-bio-tr.txt'
         if href=='/assets/pdf/academic-cv.pdf':
             link['href']='/assets/pdf/academic-cv-tr.pdf'
+    # Use independently authored Turkish articles where available, not literal translations.
+    localized = Path('scripts/localized-insights') / (route.strip('/').split('/')[-1] + '.html')
+    if route.startswith('/insights/') and localized.is_file():
+        replacement = BeautifulSoup(localized.read_text(encoding='utf-8'), 'html.parser').select_one('.bo-insight')
+        assert replacement is not None and tr.select_one('.bo-insight') is not None
+        tr.select_one('.bo-insight').replace_with(replacement)
     page_seo(english,route,'en')
     page_seo(tr,route,'tr')
     add_language_picker(english,route,'en')
