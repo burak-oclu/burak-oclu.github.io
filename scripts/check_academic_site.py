@@ -96,7 +96,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 if route in ('/insights/', '/tr/insights/'):
                     assert page.locator('.bo-grid .bo-card').count() == 12
                 if route == '/tr/insights/christmas-instalment-shopping/':
-                    assert '6.000 TL' in body_text and '€120' not in body_text
+                    assert '6.000 tl' in body_text and '€120' not in body_text
                     assert page.locator('.bo-insight a[href="https://doi.org/10.33437/ksusbd.739952"]').count() == 1
                 if route == '/tr/insights/christmas-delivery-scam-messages/':
                     assert page.locator('.bo-insight a[href="https://gonderitakip.ptt.gov.tr/"]').count() == 1
