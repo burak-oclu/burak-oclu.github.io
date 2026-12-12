@@ -435,6 +435,8 @@ for route in routes:
     footer.append(switch)
     tr = BeautifulSoup(str(english),'html.parser')
     tr.html['lang']='tr'
+    for analytics in tr.select('[data-bo-analytics]'):
+        analytics.decompose()
     for tag in tr.select('title'):
         s=tag.get_text()
         if ' | ' in s:
