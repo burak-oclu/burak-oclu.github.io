@@ -299,6 +299,112 @@ def page_seo(doc, route, lang):
     assert doc.html['lang']==lang and len(doc.select('h1'))==1
     for script in doc.select('script[type="application/ld+json"]'):json.loads(script.string)
 
+
+# The selector is added after translation so language names and URLs stay intact.
+LANGUAGE_CSS = """
+.bo-lang-picker{position:relative;flex:0 0 auto;color:#e7edf4}
+.bo-lang-picker summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;height:40px;padding:0 7px;border:1px solid #52677e;border-radius:5px;font-size:.78rem;font-weight:650;white-space:nowrap}
+.bo-lang-picker summary::-webkit-details-marker{display:none}
+.bo-lang-picker summary svg{width:15px;height:15px;flex-shrink:0}
+.bo-lang-picker summary:focus-visible,.bo-lang-options a:focus-visible{outline:2px solid #b9d8f6;outline-offset:2px}
+.bo-lang-options{position:absolute;right:0;top:calc(100% + 6px);min-width:145px;background:#142438;border:1px solid #52677e;border-radius:8px;padding:5px;box-shadow:0 8px 20px #0004;z-index:25}
+.bo-lang-options a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;color:#e7edf4;text-decoration:none;font-size:.85rem;white-space:nowrap;border-radius:4px}
+.bo-lang-options a:hover,.bo-lang-options a[aria-current="true"]{background:#2c4158;color:#fff}
+@media(max-width:980px){.bo-lang-picker summary{height:44px;border:0;padding:0 5px;gap:3px}}
+@media(max-width:360px){.bo-lang-picker summary{padding:0 3px}.bo-lang-picker summary svg{width:13px;height:13px}.bo-nav-shell{gap:4px}.bo-brand{font-size:.82rem}}
+"""
+LANGUAGE_JS = r"""
+(() => {
+  const picker = document.querySelector('.bo-lang-picker');
+  if (!picker) return;
+  document.addEventListener('click', event => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && picker.open) {
+      picker.open = false;
+      picker.querySelector('summary').focus();
+    }
+  });
+  document.querySelector('#bo-menu-toggle')?.addEventListener('click', () => { picker.open = false; });
+  picker.querySelector('summary').addEventListener('click', () => {
+    if (!picker.open && document.querySelector('#bo-navigation')?.classList.contains('bo-open')) {
+      document.querySelector('#bo-menu-toggle')?.click();
+    }
+  });
+  const englishHost = ['burak.ie', 'www.burak.ie'].includes(location.hostname);
+  if (!englishHost || document.documentElement.lang !== 'en') return;
+  const key = 'burak-language-preference';
+  const url = new URL(location.href);
+  if (url.searchParams.get('lang') === 'en') {
+    try {
+      localStorage.setItem(key, 'en');
+      url.searchParams.delete('lang');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    } catch {}
+    return;
+  }
+  let preference;
+  try { preference = localStorage.getItem(key); } catch {}
+  const turkish = document.querySelector('.bo-lang-options a[hreflang="tr"]');
+  let manual = false;
+  document.querySelectorAll('a[hreflang="tr"]').forEach(link => {
+    link.addEventListener('click', () => {
+      manual = true;
+      try { localStorage.removeItem(key); } catch {}
+    });
+  });
+  if (preference === 'en' || !turkish) return;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 1800);
+  fetch('/cdn-cgi/trace', {cache:'no-store', credentials:'omit', signal:controller.signal})
+    .then(response => response.ok ? response.text() : '')
+    .then(trace => {
+      if (!manual && !controller.signal.aborted && /^loc=TR\s*$/m.test(trace)) {
+        const target = new URL(turkish.href);
+        target.hash = location.hash;
+        location.replace(target.href);
+      }
+    })
+    .catch(() => {})
+    .finally(() => clearTimeout(timer));
+})();
+"""
+def add_language_picker(doc, route, lang):
+    controls = doc.select_one('.bo-nav-controls')
+    assert controls is not None
+    picker = BeautifulSoup("""
+<details class="bo-lang-picker">
+<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="width:10px;height:10px"><path d="m4 6 4 4 4-4"/></svg></summary>
+<div class="bo-lang-options"></div></details>
+""", 'html.parser').details
+    picker.summary['aria-label'] = 'Site language: English' if lang == 'en' else 'Site dili: Türkçe'
+    picker.summary.span.string = lang.upper()
+    for code, label, host in [('en','English',en_host),('tr','Türkçe',tr_host)]:
+        href = host + route + ('?lang=en' if code == 'en' else '')
+        link = doc.new_tag('a', href=href, hreflang=code, lang=code)
+        link.string = label
+        if lang == code:
+            link['aria-current'] = 'true'
+            tick = doc.new_tag('span', attrs={'aria-hidden':'true'})
+            tick.string = '✓'
+            link.append(tick)
+        picker.select_one('.bo-lang-options').append(link)
+    controls.insert(0, picker)
+    if lang == 'tr':
+        footer = doc.select_one('.bo-footer a[hreflang="en"]')
+        if footer:
+            footer['href'] = en_host + route + '?lang=en'
+    style = doc.new_tag('style', id='bo-language-style')
+    style.string = LANGUAGE_CSS
+    doc.head.append(style)
+    script = doc.new_tag('script', id='bo-language-script')
+    script.string = LANGUAGE_JS
+    doc.body.append(script)
+    assert len(doc.select('.bo-lang-options a')) == 2
+    assert len(doc.select('.bo-footer a[hreflang]')) == 1
+
+
 for route in routes:
     path = root / route.strip('/') / 'index.html'
     english = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
@@ -371,6 +477,8 @@ for route in routes:
             link['href']='/assets/pdf/academic-cv-tr.pdf'
     page_seo(english,route,'en')
     page_seo(tr,route,'tr')
+    add_language_picker(english,route,'en')
+    add_language_picker(tr,route,'tr')
     path.write_text(str(english),encoding='utf-8')
     out=root / 'tr' / route.strip('/') / 'index.html'
     out.parent.mkdir(parents=True,exist_ok=True)
