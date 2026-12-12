@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,8 +13,9 @@
 <meta property="og:image" content="{{ '/assets/img/burak-profile-hd.svg' | absolute_url }}">
 <meta name="theme-color" content="#142438">
 <link rel="icon" href="{{ '/assets/img/academic-icon.svg' | relative_url }}" type="image/svg+xml">
-<link rel="stylesheet" href="{{ '/assets/css/academic-style-v8.css' | relative_url }}">
-<script src="{{ '/assets/js/academic-site-v7.js' | relative_url }}" defer></script>
+<script>try{if(localStorage.getItem("burak-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+<link rel="stylesheet" href="{{ '/assets/css/academic-style-v8.css' | relative_url }}?v=2">
+<script src="{{ '/assets/js/academic-site-v7.js' | relative_url }}?v=2" defer></script>
 {% if page.url == '/' %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","@id":"https://www.burak.ie/#person","name":"Burak Öçlü","honorificPrefix":"Dr Dr","url":"https://www.burak.ie/","image":"https://www.burak.ie/assets/img/burak-profile-hd.svg","jobTitle":"Lecturer in Business and Digital Marketing","knowsAbout":["Digital marketing","Consumer behaviour","Videoconferencing fatigue","Business information systems","Sharing economy","Digital wellbeing"],"worksFor":{"@type":"CollegeOrUniversity","name":"Technological University Dublin","url":"https://www.tudublin.ie/"},"sameAs":["https://www.linkedin.com/in/burakoclu/","https://orcid.org/0000-0001-6010-1442","https://scholar.google.com/citations?user=jV6o02EAAAAJ&hl=en","https://github.com/burak-oclu"]}
@@ -43,7 +44,7 @@
 <div class="bo-nav-shell">
 <a class="bo-brand" href="{{ '/' | relative_url }}">Dr Dr Burak Öçlü</a>
 <div class="bo-nav-controls">
-<button class="bo-theme" id="bo-theme" type="button" aria-label="Switch to dark theme" title="Change colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></button>
+<button class="bo-theme" id="bo-theme" type="button" aria-label="Switch to light theme" title="Change colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></button>
 <button class="bo-menu-toggle" id="bo-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bo-navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
 </div>
 <nav id="bo-navigation" aria-label="Main navigation">

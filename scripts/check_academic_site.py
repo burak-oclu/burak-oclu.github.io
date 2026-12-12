@@ -54,6 +54,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 response = page.goto(url + route, wait_until='load')
                 assert response and response.ok, f'HTTP error: {route}'
                 page.locator('html.bo-js').wait_for()
+                assert page.locator('html').get_attribute('data-theme') == 'dark', f'Dark theme should be the default: {route}'
                 assert page.locator('h1').count() == 1, f'Unexpected heading count: {route}'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Horizontal overflow: {route} at {width}px'
                 assert page.locator('#bo-navigation a').count() == len(en_routes), f'Incomplete navigation: {route}'
@@ -120,11 +121,18 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
             assert page.locator('#pub-list .bo-paper:visible').count() > 0
             assert page.locator('#pub-list .bo-paper:visible').count() < rows.count()
             page.locator('#bo-theme').click()
-            assert page.locator('html').get_attribute('data-theme') == 'dark'
+            assert page.locator('html').get_attribute('data-theme') == 'light'
             page.goto(url + '/cv/', wait_until='load')
+            assert page.locator('html').get_attribute('data-theme') == 'light'
+            page.locator('#bo-theme').click()
             assert page.locator('html').get_attribute('data-theme') == 'dark'
             assert page.locator('a[href="/assets/pdf/academic-cv.pdf"]').count() == 1
             page.goto(url + '/tr/publications/', wait_until='load')
+            assert page.locator('html').get_attribute('data-theme') == 'dark'
+            page.locator('#bo-theme').click()
+            assert page.locator('html').get_attribute('data-theme') == 'light'
+            page.reload(wait_until='load')
+            assert page.locator('html').get_attribute('data-theme') == 'light'
             assert page.locator('#pub-list .bo-paper').count() == english_total
             page.locator('#pub-type').select_option('Conference')
             assert page.locator('#pub-list .bo-paper:visible').count() > 0
