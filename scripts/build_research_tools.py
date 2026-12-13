@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 from xml.etree import ElementTree as ET
 import sys
 import shutil
+import hashlib
 
 root = Path(sys.argv[1])
 hosts = {'en':'https://www.burak.ie','tr':'https://www.burak.name.tr'}
@@ -219,10 +220,21 @@ article.append(BeautifulSoup("""<div class="brt">
 <label>Payment<select id="payment"><option value="direct_debit">Direct debit</option><option value="other">Other</option><option value="payg">Pay as you go</option></select></label>
 <label>Current annual cost including tax (€), optional<input id="current" type="number" min="0" step="any" placeholder="e.g. 1800"></label>
 <label>Results<select id="one"><option value="true">Cheapest per supplier</option><option value="false">All available plans (up to 100)</option></select></label>
-</div><p class="brt-small">Usage and preferences are sent to the third-party Alva Compare API when you click Compare. No personal identifiers are requested. Your IP address may be visible to the API provider. <a href="https://www.alvacompare.com/privacy">Data provider privacy notice</a>.</p><div class="brt-actions"><button type="submit">Compare energy plans</button></div></form><div id="energy-results" class="brt-result" aria-live="polite">Enter your usage and compare.</div></section>
+</div><p class="brt-small">Usage and preferences are sent to the third-party Alva Compare API when you click Compare. No personal identifiers are requested. Your IP address may be visible to the API provider. <a href="https://www.alvacompare.com/privacy">Data provider privacy notice</a>.</p><div class="brt-actions"><button type="submit">Compare energy plans</button><button type="button" id="energy-print" disabled>Print / Save as PDF</button></div><p class="brt-small" id="energy-print-status" role="status">Compare plans to enable printing.</p></form><div id="energy-results" class="brt-result" aria-live="polite">Enter your usage and compare.</div></section>
 <section class="brt-panel"><h2>About these comparisons</h2><p>Tariff data and estimates: <a href="https://www.alvacompare.com/">Alva Compare (alvacompare.com)</a>. Published supplier rates are refreshed by the data provider; this site does not independently verify every tariff. First-year estimates include discounts and cashback where applicable; ongoing costs may differ. Check the supplier's terms, eligibility and exit fees before switching. Smart-meter usage shares are estimates; exact time-of-use billing may differ.</p><p>This is an independent informational tool, not a CRU-accredited comparison website or switching service. Coverage may be incomplete. For accredited alternatives see <a href="https://www.cru.ie/en-ie/consumer-information/switch-supplier/price-comparison-websites/">CRU's list</a> or <a href="https://www.alvacompare.com/energy/compare">Alva Compare</a>.</p></section></div>""",'html.parser'))
 for tag in doc.select('script[src="/assets/js/burak-everyday-tools.js"]'):tag.decompose()
-doc.head.append(doc.new_tag('script',src='/assets/js/burak-energy-finder.js',defer='defer'))
+# Fingerprinted assets prevent browsers/CDNs from retaining older comparison code.
+for source,folder,stem in [('energy_finder.js','js','burak-energy-finder'),('research_tools.css','css','burak-research-tools')]:
+    raw=(Path('scripts')/source).read_bytes()
+    version=hashlib.sha256(raw).hexdigest()[:12]
+    name=stem+'.'+version+'.'+folder
+    (root/'assets'/folder/name).write_bytes(raw)
+    url='/assets/'+folder+'/'+name
+    if folder=='js':
+        doc.head.append(doc.new_tag('script',src=url,defer='defer'))
+    else:
+        for tag in doc.select('link[href="/assets/css/burak-research-tools.css"]'):
+            tag['href']=url
 out=root/energy_route.strip('/')/'index.html'
 out.parent.mkdir(parents=True,exist_ok=True)
 out.write_text(str(doc),encoding='utf-8')
