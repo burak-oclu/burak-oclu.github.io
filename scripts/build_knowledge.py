@@ -70,7 +70,38 @@ for i in range(2):
         article=doc.select_one('main article')
         if not article:continue
         box=BeautifulSoup('<section class="bo-section"><h2>'+hubtitle+'</h2><p>'+E(hubdesc)+'</p><div class="bo-actions"><a class="bo-action secondary" href="'+prefix+bases[i]+'">'+L('Explore the Knowledge Hub','Bilgi Merkezini keşfedin')+' →</a></div></section>','html.parser')
-        article.append(box);path.write_text(str(doc),encoding='utf-8')
+        if path == folder/L('research/index.html','arastirma/index.html'):
+            # Put visitor resources immediately after the academic introduction.
+            # The existing research sections and their related-note links stay intact.
+            tool_url=prefix+'/tools/'
+            old_tools=next((a for a in article.find_all('div',class_='bo-actions',recursive=False)
+                            if a.find('a',href=tool_url) and len(a.find_all('a'))==1),None)
+            if old_tools:old_tools.decompose()
+            resources=BeautifulSoup(
+                '<section class="bo-section" id="research-resources"><h2>'+L('Research resources','Araştırma kaynakları')+'</h2>'
+                '<div class="bo-grid">'
+                '<a class="bo-card" href="'+prefix+bases[i]+'"><strong>'+E(hubtitle)+' →</strong><span>'+E(hubdesc)+'</span></a>'
+                '<a class="bo-card" href="'+tool_url+'"><strong>'+L('Free Research Tools','Ücretsiz Araştırma Araçları')+' →</strong><span>'
+                +L('Practical online tools for research planning, calculations and referencing.','Araştırma planlama, hesaplama ve kaynak gösterme için ücretsiz çevrimiçi araçlar.')+'</span></a>'
+                '</div><p class="bo-note"><a href="'+prefix+L('/insights/','/arastirma-notlari/')+'">'+L('Browse research notes','Araştırma yazılarını inceleyin')+'</a> · '
+                '<a href="'+prefix+L('/publications/','/yayinlar/')+'">'+L('View academic publications','Akademik yayınları inceleyin')+'</a></p></section>',
+                'html.parser').section
+            methods=next((s for s in article.select('section.bo-section') if s.h2 and s.h2.get_text(strip=True)==L('Research methods','Araştırma yöntemleri')),None)
+            if methods:methods['id']='research-methods'
+            # Derive jump labels from the existing section headings to avoid duplication or drift.
+            targets=[s for s in article.select('section.bo-section[id]') if s.h2 and s['id'] in ('fatigue','marketing','bis','behaviour','research-methods')]
+            jumps=BeautifulSoup('<nav aria-label="'+L('Research topics','Araştırma konuları')+'" class="bo-section"><h2>'+L('Research topics','Araştırma konuları')+'</h2>'
+                '<div style="display:flex;flex-wrap:wrap;gap:8px 18px">'+''.join('<a href="#'+E(s['id'],quote=True)+'">'+E(s.h2.get_text(" ",strip=True))+'</a>' for s in targets)+'</div></nav>','html.parser').nav
+            lead=article.select_one('p.bo-lead')
+            if lead:
+                lead.insert_after(resources)
+                resources.insert_after(jumps)
+            else:
+                article.insert(0,jumps)
+                article.insert(0,resources)
+        else:
+            article.append(box)
+        path.write_text(str(doc),encoding='utf-8')
     for path in ([root/'sitemap.xml'] if not tr else [folder/'sitemap.xml',folder/'sitemap-full.xml']):
         tree=ET.parse(path);entries=tree.getroot();existing={e.findtext('{'+ns+'}loc') for e in entries}
         for routes in pages:
