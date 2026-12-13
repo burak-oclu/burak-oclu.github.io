@@ -1,0 +1,310 @@
+[
+  {
+    "category": [
+      "research-methods",
+      "arastirma-yontemleri"
+    ],
+    "categoryTitle": [
+      "Research Methods",
+      "Araştırma Yöntemleri"
+    ],
+    "categoryDesc": [
+      "Practical guides for designing studies, analysing data and writing research.",
+      "Araştırma tasarımı, veri analizi ve akademik yazım için uygulamalı rehberler."
+    ],
+    "slug": [
+      "sample-size",
+      "orneklem-buyuklugu"
+    ],
+    "title": [
+      "How to calculate sample size for a survey",
+      "Anket araştırmasında örneklem büyüklüğü nasıl hesaplanır?"
+    ],
+    "description": [
+      "A worked example of sample size, finite populations, response rates and when power analysis is needed.",
+      "Güven düzeyi, hata payı, evren büyüklüğü ve yanıt oranı üzerinden uygulamalı örneklem hesabı."
+    ],
+    "sections": [
+      [
+        [
+          "Start with the question",
+          "A survey of 385 people is not automatically representative. First decide what population you want to describe and what you want to estimate. For example, if a university wants to estimate the share of its students who use public transport, each eligible student must have a defined chance of selection for the conventional sampling-error calculation to be meaningful. A questionnaire circulated in a class group may answer a different question: what those who chose to respond say."
+        ],
+        [
+          "Önce araştırma sorusu",
+          "Bir anket için 385 yanıt toplamak tek başına temsiliyet sağlamaz. Örneğin bir üniversitede öğrencilerin toplu taşıma kullanma oranını öğrenmek istiyorsanız evreni ve öğrencilerin örnekleme nasıl seçileceğini tanımlamanız gerekir. Sınıfın WhatsApp grubundan toplanan yanıtlar, tüm öğrenciler yerine ankete katılmayı seçen kişilerin görüşlerini yansıtabilir."
+        ]
+      ],
+      [
+        [
+          "A worked calculation",
+          "For a simple random sample estimating a proportion in a large population, the conventional formula is n₀ = z²p(1 − p)/e². At 95% confidence use z = 1.96; if no prior estimate is available use p = 0.50; for a margin of error of five percentage points use e = 0.05. Substitution gives 384.16, so round up to 385 completed responses. A margin of error of three points, with other assumptions unchanged, requires 1,068 responses. Greater precision is expensive."
+        ],
+        [
+          "Hesabı birlikte yapalım",
+          "Büyük bir evrende basit rastgele örneklemle oran tahmini için n₀ = z²p(1 − p)/e² kullanılır. %95 güven düzeyinde z = 1,96; önceden oran bilgisi yoksa p = 0,50; beş yüzde puanlık hata payında e = 0,05 alınır. Sonuç 384,16 olur. Yukarı yuvarlayarak 385 geçerli yanıt hedeflenir. Hata payını üç yüzde puana indirirseniz diğer varsayımlar aynıyken hedef 1.068 yanıta çıkar."
+        ]
+      ],
+      [
+        [
+          "What if the population is small?",
+          "When sampling without replacement from a known finite population, use n = n₀/[1 + (n₀ − 1)/N]. With N = 1,000 and the previous assumptions, the result is 277.74, rounded up to 278. Keep the unrounded intermediate result until the final step. This correction is not a remedy for a biased sampling frame."
+        ],
+        [
+          "Evren küçük olduğunda",
+          "Evrenin büyüklüğü biliniyorsa ve kişiler yerine koymadan rastgele seçiliyorsa n = n₀/[1 + (n₀ − 1)/N] düzeltmesi uygulanabilir. Örneğin 1.000 kişilik bir evrende yukarıdaki varsayımlarla 277,74; yani 278 geçerli yanıt gerekir. Ara sonuçları yuvarlamadan hesaplamak daha doğrudur. Bu düzeltme, hatalı örnekleme çerçevesini onarmaz."
+        ]
+      ],
+      [
+        [
+          "Responses are not invitations",
+          "At an expected valid response rate of 40%, reaching 385 completed questionnaires requires 963 invitations (385 ÷ 0.40, rounded up). The rate is a planning assumption, not a guarantee. A pilot survey can help you choose a plausible figure. For an open survey link with no known invitation denominator, report your achieved sample and recruitment method rather than claiming a response rate you cannot measure."
+        ],
+        [
+          "Yanıt sayısı ile davet sayısını karıştırmayın",
+          "385 geçerli yanıt hedefinde katılım oranının %40 olacağını varsayarsanız en az 963 kişiye davet göndermeniz gerekir. Bu oran sektör ortalaması değil, örnek bir planlama varsayımıdır. Küçük bir pilot çalışmayla daha gerçekçi bir oran belirleyebilirsiniz. Herkese açık bağlantılarda kaç kişinin davet edildiği bilinmiyorsa ölçemediğiniz bir yanıt oranını raporlamayın."
+        ]
+      ],
+      [
+        [
+          "When this calculation is the wrong one",
+          "A thesis comparing two groups, testing a regression coefficient or evaluating an intervention needs a sample-size calculation for its intended analysis. Specify the smallest meaningful effect, significance level and desired statistical power, then consider missing observations and clustering. Increasing the number of convenience-sampled respondents does not remove selection bias. Report your sampling method and limits alongside your target."
+        ],
+        [
+          "Her araştırmada bu formül kullanılmaz",
+          "İki grubun ortalamalarını karşılaştıran, regresyon katsayısını test eden veya bir müdahalenin etkisini ölçen tezlerde planlanan analize uygun güç analizi gerekir. Anlamlı kabul edilen en küçük etki, anlamlılık düzeyi ve hedef güç belirlenir. Eksik veriler ve kümelenme de hesaba katılır. Kolayda örneklemde katılımcı sayısını artırmak seçim yanlılığını ortadan kaldırmaz. Yöntem bölümünde örneklem seçimini ve sınırlılıkları açıkça yazın."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "Israel, G. D. (1992). Determining sample size. University of Florida IFAS Extension.",
+        "https://doi.org/10.32473/EDIS-PD006-1992"
+      ]
+    ],
+    "related": [
+      [
+        "Free sample size calculator",
+        "Ücretsiz örneklem hesaplayıcı",
+        "/tools/sample-size/",
+        "/tools/sample-size/"
+      ],
+      [
+        "Statistical test selector",
+        "İstatistiksel test seçici",
+        "/tools/statistical-test/",
+        "/tools/statistical-test/"
+      ]
+    ]
+  },
+  {
+    "category": [
+      "digital-marketing",
+      "dijital-pazarlama"
+    ],
+    "categoryTitle": [
+      "Digital Marketing",
+      "Dijital Pazarlama"
+    ],
+    "categoryDesc": [
+      "Consumer decisions, pricing and online marketing explained through research.",
+      "Tüketici kararları, fiyatlandırma ve çevrimiçi pazarlamaya araştırma temelli bakış."
+    ],
+    "slug": [
+      "pricing-psychology",
+      "fiyatlandirma-psikolojisi"
+    ],
+    "title": [
+      "Pricing psychology: why €9.99 feels different from €10",
+      "Fiyatlandırma psikolojisi: 99,99 TL neden 100 TL'den farklı gelir?"
+    ],
+    "description": [
+      "The left-digit effect, reference prices and practical ways to compare a genuine offer.",
+      "Sol basamak etkisi, referans fiyatlar ve gerçek indirimleri değerlendirmenin yolları."
+    ],
+    "sections": [
+      [
+        [
+          "One cent, two impressions",
+          "A price of €9.99 costs only a cent less than €10. Yet a shopper moving quickly through a product list may encode it as being in the nine-euro range. Thomas and Morwitz (2005) tested this left-digit effect experimentally. Their findings do not imply that every nine-ending price produces greater sales; the way competing prices are compared matters."
+        ],
+        [
+          "Bir kuruştan daha büyük bir algı farkı",
+          "99,99 TL ile 100 TL arasındaki parasal fark yalnızca bir kuruştur. Ancak ürünleri hızlıca karşılaştırırken ilk fiyatı doksanlı rakamlar arasında algılayabiliriz. Thomas ve Morwitz'in (2005) deneyleri, sol basamak değiştiğinde ortaya çıkabilen bu etkiyi inceler. Bulgular her 9 ile biten fiyatın daha çok satılacağı anlamına gelmez; karşılaştırılan fiyatların uzaklığı da önemlidir."
+        ]
+      ],
+      [
+        [
+          "The comparison is the context",
+          "Imagine two fictional retailers selling the same kettle. One charges €39.99 with €5.99 delivery; the other charges €43 with free delivery. The cheaper-looking listing actually costs €45.98. A customer looking only at the product price can overlook a larger difference at checkout. Compare the total, including mandatory charges, and consider returns and warranty terms separately."
+        ],
+        [
+          "Etiket değil, toplam maliyet",
+          "İki mağazanın aynı su ısıtıcısını sattığını düşünelim. İlk mağazada fiyat 699,99 TL, kargo 79,99 TL; ikinci mağazada ürün 749 TL ve kargo ücretsiz. Birinci teklifin toplamı 779,98 TL olduğu için ilk bakışta ucuz görünen seçenek aslında pahalıdır. Karşılaştırmayı ödeme aşamasındaki toplam üzerinden yapmak gerekir. Garanti ve iade koşullarını ayrıca değerlendirin."
+        ]
+      ],
+      [
+        [
+          "A crossed-out price is a claim, not proof",
+          "An advertised discount can change your reference point. A product displayed as reduced from €100 to €70 seems attractive compared with its earlier price, but €70 might still be higher than alternatives. In Ireland, the CCPC explains the general prior-price rule for announced reductions on goods: the reference price is generally the lowest applied in the preceding 30 days. Exceptions and campaign-specific rules apply. See the CCPC guidance rather than relying on a sale badge."
+        ],
+        [
+          "Üzeri çizilmiş fiyat tek başına kanıt değildir",
+          "1.000 TL yerine 700 TL yazan bir etikette dikkatiniz 300 TL'lik farka çekilebilir. Oysa benzer ürün 650 TL'ye bulunabiliyorsa yüzde 30 indirim, en uygun alışveriş anlamına gelmez. Türkiye'de Ticaret Bakanlığı'nın 1 Ağustos 2026 itibarıyla yürürlüğe giren düzenlemeye ilişkin açıklamasında indirimden önceki son on gün içindeki en düşük fiyatın esas alınması gerektiği belirtiliyor. Uygulama kapsamı için güncel resmi metne bakın."
+        ]
+      ],
+      [
+        [
+          "What a retailer should measure",
+          "Rather than assuming a psychological price works, compare properly designed tests with comparable audiences. Measure margin after discounts and delivery, returns, conversion and customer complaints. If traffic comes from different acquisition channels or stock availability varies, a simple before-and-after comparison can be misleading. A price that increases conversion but reduces contribution per order may not improve profitability."
+        ],
+        [
+          "İşletmeler için ölçüm meselesi",
+          "Bir ürünün fiyatı 499,99 TL yapıldığında satışlar arttıysa sebep yalnızca fiyat değişikliği olmayabilir. Reklam trafiği, mevsim ve stok durumu da aynı dönemde değişmiş olabilir. Benzer gruplarla planlanmış testlerde dönüşüm oranının yanında indirim sonrası kârı, kargo maliyetini, iadeleri ve müşteri şikâyetlerini izlemek gerekir."
+        ]
+      ],
+      [
+        [
+          "A useful shopping habit",
+          "Write down the total you would willingly pay before opening the promotion. Compare like-for-like products, quantities and delivery conditions. If a smaller package costs less, use a per-unit price. If a purchase was unplanned, consider whether you would still buy it without a discount. These are decision aids, not a claim that shoppers always fall for pricing tactics."
+        ],
+        [
+          "Alışverişte işe yarayan küçük bir alışkanlık",
+          "Kampanyaya bakmadan önce ürün için ayırabileceğiniz bütçeyi belirleyin. Aynı nitelikteki ürünlerin toplam fiyatını karşılaştırın; ambalajlar farklıysa kilogram veya litre fiyatına bakın. Plansız bir ürünü sepete eklerken indirim olmasaydı da alıp almayacağınızı sorun. Bu yöntemler herkesin aynı biçimde fiyatlardan etkilendiği varsayımına dayanmaz."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "Thomas, M., & Morwitz, V. (2005). Penny wise and pound foolish: The left-digit effect in price cognition. Journal of Consumer Research, 32(1), 54–64.",
+        "https://doi.org/10.1086/429600"
+      ]
+    ],
+    "localRefs": [
+      [
+        "Competition and Consumer Protection Commission. Price reductions.",
+        "https://www.ccpc.ie/information-for-businesses/selling-goods-and-services/pricing-and-price-reductions/price-reductions"
+      ],
+      [
+        "T.C. Ticaret Bakanlığı. Aldatıcı reklam ve haksız ticari uygulamalarla mücadelede yeni dönem başlıyor.",
+        "https://www.ticaret.gov.tr/haberler/aldaticici-reklam-ve-haksiz-ticari-uygulamalarla-mucadelede-yeni-donem-basliyor"
+      ]
+    ],
+    "related": [
+      [
+        "Research note: online discounts",
+        "Araştırma notu: çevrimiçi indirimler",
+        "/insights/online-discounts/",
+        "/arastirma-notlari/"
+      ],
+      [
+        "Research notes",
+        "Araştırma notları",
+        "/insights/",
+        "/arastirma-notlari/"
+      ]
+    ]
+  },
+  {
+    "category": [
+      "digital-wellbeing",
+      "dijital-yorgunluk"
+    ],
+    "categoryTitle": [
+      "Digital Wellbeing",
+      "Dijital Yaşam ve Yorgunluk"
+    ],
+    "categoryDesc": [
+      "Evidence-based explanations of video meeting fatigue, digital strain and working practices.",
+      "Video toplantı yorgunluğu, dijital zorlanma ve çalışma alışkanlıklarına bilimsel yaklaşım."
+    ],
+    "slug": [
+      "videoconferencing-fatigue",
+      "video-konferans-yorgunlugu"
+    ],
+    "title": [
+      "What is videoconferencing fatigue?",
+      "Video konferans yorgunluğu nedir?"
+    ],
+    "description": [
+      "Why video meetings may feel exhausting, how researchers measure fatigue and what teams can change.",
+      "Video toplantıların neden yorucu olabildiği, yorgunluğun ölçümü ve iş yerinde uygulanabilecek değişiklikler."
+    ],
+    "sections": [
+      [
+        [
+          "When the meeting is over but the tiredness remains",
+          "Two meetings of the same length need not feel equally tiring. After a video meeting, someone may find it harder to concentrate, may want to stop looking at the screen or may feel less inclined to engage with another person. Videoconferencing fatigue describes exhaustion associated with video-mediated communication. It is not a diagnosis and it is not specific to one brand of meeting software."
+        ],
+        [
+          "Toplantı biter ama yorgunluk kalır",
+          "Aynı süre boyunca yapılan iki toplantı insanda aynı yorgunluğu yaratmayabilir. Video toplantısından sonra ekrana bakmaya devam etmek, yeni bir görüşmeye katılmak veya dikkati bir işe vermek güçleşebilir. Video konferans yorgunluğu, görüntülü iletişimle ilişkili tükenme ve yorgunluk deneyimini tanımlar. Bir klinik tanı ya da yalnızca tek bir uygulamayla sınırlı bir durum değildir."
+        ]
+      ],
+      [
+        [
+          "Why video is different",
+          "Bailenson (2021) proposed a theoretical account centred on unusual nonverbal demands: sustained close-up faces, the presence of one's own image, limited mobility and extra effort to send and interpret gestures. These are plausible mechanisms rather than proof that each causes fatigue in every meeting. A short chat with a friend and a long formal presentation have very different social demands even if both use the same platform."
+        ],
+        [
+          "Görüntülü iletişimi farklı kılan ne?",
+          "Bailenson (2021), ekranda yakın mesafeden görülen yüzler, kişinin kendi görüntüsü, hareket alanının daralması ve sözsüz işaretleri yorumlama çabası gibi etkenler üzerinden kuramsal bir açıklama önerdi. Bunlar her toplantıda aynı sonucu doğuran kanıtlanmış nedenler olarak görülmemeli. Bir arkadaşla kısa sohbet ile yöneticilere yapılan uzun bir sunum, aynı uygulamada gerçekleşse bile farklı sosyal talepler içerir."
+        ]
+      ],
+      [
+        [
+          "How fatigue is measured",
+          "Fauville and colleagues (2021) developed the Zoom Exhaustion & Fatigue Scale. Its 15 items cover five dimensions: general, visual, social, motivational and emotional fatigue. In their validation research, meeting characteristics were associated with fatigue; the relationships alone do not establish causality. Researchers can use a validated instrument and describe the timing of measurement, but an informal online quiz should not claim to diagnose a condition."
+        ],
+        [
+          "Araştırmacılar yorgunluğu nasıl ölçüyor?",
+          "Fauville ve arkadaşları (2021), Zoom Exhaustion & Fatigue Scale (ZEF) adlı 15 maddelik ölçme aracını geliştirdi. Ölçek genel, görsel, sosyal, motivasyonel ve duygusal yorgunluk boyutlarını kapsıyor. Geçerleme araştırmasında toplantı özellikleriyle yorgunluk arasında ilişkiler bulunması tek başına neden-sonuç kanıtı değildir. Araştırmalarda geçerli bir ölçek kullanmak ve ölçümün hangi zamanda yapıldığını açıklamak önemlidir. İnternetteki basit bir test klinik tanı koyamaz."
+        ]
+      ],
+      [
+        [
+          "What teams can change",
+          "Start with meeting design rather than blaming individuals for being tired. Consider whether an update needs a live call, agree when cameras are genuinely useful, leave time between calls and allow people to hide self-view if they prefer. A manager can try one change and ask about workload and participation as well as perceived fatigue. Camera flexibility must respect accessibility, safeguarding and the purpose of the meeting."
+        ],
+        [
+          "İş yerinde nereden başlanabilir?",
+          "Yorgunluğu bireyin dayanıklılığına bağlamak yerine toplantının tasarımına bakmak daha yararlı olabilir. Bir bilgilendirme mutlaka canlı görüşme mi gerektiriyor? Kamera ne zaman gerçekten gerekli? Arka arkaya toplantılar arasında ara verilebiliyor mu? Kendi görüntüsünü gizlemek isteyenlere bu seçenek sunuluyor mu? Bir ekip küçük bir değişiklik yapıp hem yorgunluk algısını hem iş yükünü ve katılımı değerlendirebilir. Erişilebilirlik ve toplantının amacı da dikkate alınmalıdır."
+        ]
+      ],
+      [
+        [
+          "What the research does not tell us",
+          "Video is neither universally better nor universally worse than face-to-face interaction. Meeting purpose, duration, social context, other tasks and individual differences can all complicate comparisons. A useful evaluation measures fatigue before and after comparable meetings and distinguishes immediate discomfort from more persistent difficulties. If tiredness is severe, ongoing or interfering with everyday life, it should not be attributed to video meetings alone; seek appropriate professional advice."
+        ],
+        [
+          "Araştırmalardan hangi sonucu çıkarmamalıyız?",
+          "Görüntülü iletişimin her koşulda yüz yüze iletişimden daha kötü veya daha iyi olduğunu söylemek mümkün değildir. Toplantının amacı, süresi, sosyal bağlamı, eşzamanlı işler ve kişisel farklılıklar karşılaştırmayı etkileyebilir. Benzer toplantılardan önce ve sonra ölçüm yapmak, anlık rahatsızlık ile daha kalıcı güçlükleri ayırmaya yardımcı olur. Şiddetli, süreğen ya da günlük yaşamı etkileyen yorgunluğu yalnızca video görüşmelerine bağlamamak ve uygun uzman desteğini almak gerekir."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "Bailenson, J. N. (2021). Nonverbal overload: A theoretical argument for the causes of Zoom fatigue. Technology, Mind, and Behavior.",
+        "https://vhil.stanford.edu/publications/social-interaction/nonverbal-overload-theoretical-argument-causes-zoom-fatigue"
+      ],
+      [
+        "Fauville, G., Luo, M., Queiroz, A. C. M., Bailenson, J. N., & Hancock, J. (2021). Zoom Exhaustion & Fatigue Scale. Computers in Human Behavior Reports, 4, 100119.",
+        "https://doi.org/10.1016/j.chbr.2021.100119"
+      ]
+    ],
+    "related": [
+      [
+        "Video meeting fatigue research note",
+        "Video toplantı yorgunluğu araştırma notu",
+        "/insights/video-meeting-fatigue/",
+        "/arastirma-notlari/video-toplanti-yorgunlugu/"
+      ],
+      [
+        "Research interests",
+        "Araştırma alanları",
+        "/research/",
+        "/arastirma/"
+      ]
+    ]
+  }
+]

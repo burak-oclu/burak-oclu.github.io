@@ -14,8 +14,10 @@ en_routes.append('/media/')
 all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/']
 from academic_routes import TR_ROUTES, turkish_route
 assert set(all_routes) == set(TR_ROUTES)
-tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/', '/tools/net-salary/', '/tools/mortgage/', '/tools/ev-charging/', '/tools/deposit-interest/', '/tools/electricity-cost/', '/tools/rent-vs-buy/']
+tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/', '/tools/net-salary/', '/tools/mortgage/', '/tools/ev-charging/', '/tools/deposit-interest/', '/tools/electricity-cost/', '/tools/rent-vs-buy/', '/tools/apa7-citation-generator/']
 routes = all_routes + ['/tr'+turkish_route(r) for r in all_routes] + tool_routes + ['/tr'+r for r in tool_routes]
+knowledge_routes = ['/knowledge/', '/knowledge/research-methods/', '/knowledge/research-methods/sample-size/', '/knowledge/digital-marketing/', '/knowledge/digital-marketing/pricing-psychology/', '/knowledge/digital-wellbeing/', '/knowledge/digital-wellbeing/videoconferencing-fatigue/', '/tr/bilgi-merkezi/', '/tr/bilgi-merkezi/arastirma-yontemleri/', '/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/', '/tr/bilgi-merkezi/dijital-pazarlama/', '/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/', '/tr/bilgi-merkezi/dijital-yorgunluk/', '/tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/']
+routes += knowledge_routes
 for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
              'assets/bibliography/selected-works.bib'):
@@ -74,7 +76,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 if route in tool_routes or route in ['/tr'+r for r in tool_routes]:
                     assert page.locator('.brt').count() == 1
                     if route in ('/tools/', '/tr/tools/'):
-                        assert page.locator('.brt-card').count() == (12 if route.startswith('/tr/') else 13)
+                        assert page.locator('.brt-card').count() == (13 if route.startswith('/tr/') else 14)
+                    elif route.endswith('/apa7-citation-generator/'):
+                        page.locator('#apa-example').evaluate('el => el.click()')
+                        page.locator('#apa-output').wait_for(state='visible')
+                        assert 'Smith, A.' in page.locator('#apa-ref').inner_text()
+                        page.locator('#apa-add').evaluate('el => el.click()')
+                        assert page.locator('#apa-count').inner_text() == '1'
                     elif any(route.endswith('/'+s+'/') for s in ["net-salary","mortgage","ev-charging","deposit-interest","electricity-cost","rent-vs-buy"]):
                         assert page.locator('#brt-result strong').count() == 1
                         assert 'Check your inputs' not in page.locator('#brt-result').inner_text()

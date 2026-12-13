@@ -33,7 +33,7 @@ def build(root):
         origin = "https://" + host
         sitemap = folder / ("sitemap.xml" if lang == "en" else "sitemap-full.xml")
         records = {}
-        groups = {"profile": [], "research": [], "tools": [], "notes": []}
+        groups = {"profile": [], "research": [], "tools": [], "guides": [], "notes": []}
         for entry in ET.parse(sitemap).getroot().findall(NS + "url"):
             url = entry.findtext(NS + "loc", "")
             parsed = urlsplit(url)
@@ -60,6 +60,8 @@ def build(root):
             title = " ".join(h1.get_text(" ", strip=True).split()).replace("[", "(").replace("]", ")")
             if parsed.path.startswith("/tools/"):
                 group = "tools"
+            elif parsed.path.startswith(("/knowledge/", "/bilgi-merkezi/")):
+                group = "guides"
             elif parsed.path.startswith(("/insights/", "/arastirma-notlari/")):
                 group = "notes"
             elif parsed.path.startswith(("/research/", "/publications/", "/arastirma/", "/yayinlar/")):
@@ -70,8 +72,8 @@ def build(root):
             records[url] = sha(raw)
         if not records or origin + "/" not in records:
             raise RuntimeError(f"No canonical homepage in {sitemap}")
-        labels = ({"profile":"Academic profile and website", "research":"Research and publications", "tools":"Free online tools", "notes":"Research notes"} if lang == "en"
-                  else {"profile":"Akademik profil ve web sitesi", "research":"Araştırma ve yayınlar", "tools":"Ücretsiz çevrimiçi araçlar", "notes":"Araştırma notları"})
+        labels = ({"profile":"Academic profile and website", "research":"Research and publications", "tools":"Free online tools", "guides":"Knowledge Hub guides", "notes":"Research notes"} if lang == "en"
+                  else {"profile":"Akademik profil ve web sitesi", "research":"Araştırma ve yayınlar", "tools":"Ücretsiz çevrimiçi araçlar", "guides":"Bilgi Merkezi rehberleri", "notes":"Araştırma notları"})
         lines = ["# Burak Öçlü", "", ("> Personal academic website of Burak Öçlü. Research areas include digital marketing, consumer behaviour, business information systems and videoconferencing fatigue." if lang == "en" else "> Burak Öçlü'nün kişisel akademik web sitesi. Araştırma alanları dijital pazarlama, tüketici davranışları, işletme bilgi sistemleri ve video konferans yorgunluğudur."), ""]
         for group, items in groups.items():
             if not items:
