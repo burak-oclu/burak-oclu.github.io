@@ -135,6 +135,24 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                             assert cover.evaluate('el => el.currentSrc').endswith(webp)
                 if route == '/tr/arastirma-notlari/sahte-kargo-mesajlari/':
                     assert page.locator('.bo-insight a[href="https://gonderitakip.ptt.gov.tr/"]').count() == 1
+                # Every available localized cover must load and provide the matching OG image.
+                if route.startswith('/insights/') or route.startswith('/tr/arastirma-notlari/'):
+                    lang = 'tr' if route.startswith('/tr/') else 'en'
+                    original_route = route if lang == 'en' else next((r for r, tr in TR_ROUTES.items() if '/tr'+tr == route), '')
+                    if original_route.startswith('/insights/') and original_route != '/insights/':
+                        slug = original_route.strip('/').split('/')[-1]
+                        stem = 'spotify-wrapped-2026' if slug == 'why-we-advertise-spotify-for-free' else slug
+                        jpg = f'/assets/img/research-covers/{stem}-{lang}.jpg'
+                        webp = f'/assets/img/research-covers/{stem}-{lang}.webp'
+                        if (root / jpg.lstrip('/')).is_file():
+                            cover = page.locator('.bo-article-cover img')
+                            assert cover.count() == 1 and cover.get_attribute('width') == '1200' and cover.get_attribute('height') == '630'
+                            assert cover.evaluate('el => el.complete && el.naturalWidth === 1200 && el.naturalHeight === 630')
+                            assert page.locator('meta[property="og:image"]').get_attribute('content').endswith(jpg)
+                            assert (root / jpg.lstrip('/')).stat().st_size <= 150000
+                            if (root / webp.lstrip('/')).is_file():
+                                assert (root / webp.lstrip('/')).stat().st_size <= 80000
+                                assert cover.evaluate('el => el.currentSrc').endswith(webp)
                 if (route.startswith('/insights/') or route.startswith('/tr/arastirma-notlari/')) and route not in ('/insights/', '/tr/arastirma-notlari/'):
                     assert page.locator('.bo-insight').count() == 1
                     assert page.locator('#bo-research-schema').count() == 1

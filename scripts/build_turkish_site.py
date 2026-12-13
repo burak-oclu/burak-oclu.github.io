@@ -236,6 +236,54 @@ def jsonld(doc, key, data, tag=None):
 # Each article may opt in to a pair of small local cover assets. JPEG is
 # used for social crawlers; modern browsers select WebP without downloading both.
 COVERS = {
+    '/insights/video-meeting-fatigue/': {
+        'en': ('video-meeting-fatigue-en', "Laptop showing a video meeting; why do video meetings leave us tired?"),
+        'tr': ('video-meeting-fatigue-tr', "Video konferans ekranı; video konferanslar neden bizi yoruyor?"),
+    },
+    '/insights/hybrid-working/': {
+        'en': ('hybrid-working-en', "Laptop illustrating home and office work; hybrid working and job satisfaction."),
+        'tr': ('hybrid-working-tr', "Ev ve ofis çalışmasını gösteren ekran; hibrit çalışma ve iş tatmini."),
+    },
+    '/insights/impulse-buying/': {
+        'en': ('impulse-buying-en', "Online shopping screen; the psychology of impulse buying."),
+        'tr': ('impulse-buying-tr', "İnternet alışverişi ekranı; dürtüsel satın alma psikolojisi."),
+    },
+    '/insights/social-media-purchasing/': {
+        'en': ('social-media-purchasing-en', "Social media shopping interface; influencer recommendations and consumer trust."),
+        'tr': ('social-media-purchasing-tr', "Sosyal medya alışveriş ekranı; influencer önerileri ve tüketici güveni."),
+    },
+    '/insights/digital-fatigue-at-work/': {
+        'en': ('digital-fatigue-at-work-en', "Multiple devices with notifications; measuring digital fatigue at work."),
+        'tr': ('digital-fatigue-at-work-tr', "Bildirimlerle dolu dijital cihazlar; iş yerinde dijital yorgunluğun ölçülmesi."),
+    },
+    '/insights/online-discounts/': {
+        'en': ('online-discounts-en', "Online discount and price display; urgency and consumer psychology."),
+        'tr': ('online-discounts-tr', "İnternet indirimi ve fiyat ekranı; aciliyet hissi ve tüketici psikolojisi."),
+    },
+    '/insights/supermarket-shopping-paths/': {
+        'en': ('supermarket-shopping-paths-en', "Shopping trolley and highlighted route through supermarket aisles."),
+        'tr': ('supermarket-shopping-paths-tr', "Alışveriş arabası ve süpermarket rafları arasında gösterilen güzergâh."),
+    },
+    '/insights/black-friday-consumer-value/': {
+        'en': ('black-friday-consumer-value-en', "Online product comparison; Black Friday discounts and consumer value."),
+        'tr': ('black-friday-consumer-value-tr', "İnternette ürün karşılaştırması; Kara Cuma indirimleri ve tüketici değeri."),
+    },
+    '/insights/ai-christmas-shopping/': {
+        'en': ('ai-christmas-shopping-en', "Gift recommendations on a laptop; AI and Christmas shopping."),
+        'tr': ('ai-christmas-shopping-tr', "Bilgisayarda hediye önerileri; yapay zekâ ve yılbaşı alışverişi."),
+    },
+    '/insights/january-consumer-behaviour/': {
+        'en': ('january-consumer-behaviour-en', "Budget planning and shopping dashboard; the fresh start effect."),
+        'tr': ('january-consumer-behaviour-tr', "Bütçe planlaması ve alışveriş ekranı; yeni başlangıç etkisi."),
+    },
+    '/insights/christmas-instalment-shopping/': {
+        'en': ('christmas-instalment-shopping-en', "Gift box, credit card and four payment instalments on a smartphone."),
+        'tr': ('christmas-instalment-shopping-tr', "Hediye paketi, kredi kartı ve telefonda dört taksit göstergesi."),
+    },
+    '/insights/christmas-delivery-scam-messages/': {
+        'en': ('christmas-delivery-scam-messages-en', "Parcel and illustrative suspicious message notification on a phone."),
+        'tr': ('christmas-delivery-scam-messages-tr', "Paket ve telefonda temsili şüpheli mesaj bildirimi."),
+    },
     '/insights/why-we-advertise-spotify-for-free/': {
         'en': ('spotify-wrapped-2026-en', 'Spotify Wrapped 2026 on a smartphone, with headphones and notes about music, identity and marketing.'),
         'tr': ('spotify-wrapped-2026-tr', 'Spotify Wrapped 2026 özeti, kulaklık ve müzik, kimlik, pazarlama notları.'),
