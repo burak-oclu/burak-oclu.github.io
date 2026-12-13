@@ -115,6 +115,11 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 if route == '/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/':
                     assert '6.000 tl' in body_text and '€120' not in body_text
                     assert page.locator('.bo-insight a[href="https://doi.org/10.33437/ksusbd.739952"]').count() == 1
+                if route in ('/insights/why-we-advertise-spotify-for-free/', '/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/'):
+                    linkedin = page.locator('.bo-insight a[href^="https://www.linkedin.com/pulse/"]')
+                    assert linkedin.count() == 1
+                    expected = 'https://www.linkedin.com/pulse/spotify%C4%B1n-reklam%C4%B1n%C4%B1-neden-%C3%BCcretsiz-yap%C4%B1yoruz-burak-%C3%B6%C3%A7l%C3%BC-5kl8f/' if route.startswith('/tr/') else 'https://www.linkedin.com/pulse/why-do-we-advertise-spotify-free-burak-%C3%B6%C3%A7l%C3%BC-meuff/'
+                    assert linkedin.get_attribute('href') == expected
                 if route == '/tr/arastirma-notlari/sahte-kargo-mesajlari/':
                     assert page.locator('.bo-insight a[href="https://gonderitakip.ptt.gov.tr/"]').count() == 1
                 if (route.startswith('/insights/') or route.startswith('/tr/arastirma-notlari/')) and route not in ('/insights/', '/tr/arastirma-notlari/'):

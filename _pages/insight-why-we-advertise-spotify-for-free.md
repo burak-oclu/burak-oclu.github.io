@@ -38,6 +38,7 @@ article_date: "2026-12-13"
 <p>Of course, these practices require transparency, meaningful consent and responsible data management. Personalisation loses much of its appeal when customers feel that they are being monitored rather than understood.</p>
 <p>What interests me most about Spotify Wrapped is not simply its popularity. It is the relationship between personal data, consumer identity and voluntary brand promotion.</p>
 <p>Perhaps the most effective marketing campaigns are not always those that tell consumers something about a brand. Sometimes, they are the ones that tell consumers something interesting about themselves.</p>
+<div class="bo-actions"><a class="bo-action secondary" href="https://www.linkedin.com/pulse/why-do-we-advertise-spotify-free-burak-%C3%B6%C3%A7l%C3%BC-meuff/" target="_blank" rel="noopener noreferrer">Read this article on LinkedIn</a></div>
 <h3>References and further reading</h3>
 <ul>
 <li><a href="https://doi.org/10.1177/14614448251391301">Annabell, T., &amp; Rasmussen, N. V. (2026). An algorithmic event: The celebration and critique of Spotify Wrapped. <em>New Media &amp; Society, 28</em>(10), 5620–5643.</a></li>
