@@ -435,8 +435,9 @@ for route in routes:
     footer.append(switch)
     tr = BeautifulSoup(str(english),'html.parser')
     tr.html['lang']='tr'
-    for analytics in tr.select('[data-bo-analytics]'):
-        analytics.decompose()
+    analytics = tr.select_one('[data-bo-analytics]')
+    if analytics:
+        analytics['data-gtm-id'] = 'GTM-MF633TQN'
     for tag in tr.select('title'):
         s=tag.get_text()
         if ' | ' in s:
@@ -499,6 +500,20 @@ for route in routes:
         replacement = BeautifulSoup(localized.read_text(encoding='utf-8'), 'html.parser').select_one('.bo-insight')
         assert replacement is not None and tr.select_one('.bo-insight') is not None
         tr.select_one('.bo-insight').replace_with(replacement)
+    # Localise the analytics notice after the general translation pass.
+    if analytics:
+        banner = analytics.select_one('#bo-cookie-banner')
+        banner['aria-label'] = 'Analiz çerezi tercihleri'
+        banner.select_one('strong').string = 'Analiz çerezleri'
+        paragraph = banner.select('p')[1]
+        google_link = paragraph.select_one('a').extract()
+        google_link.string = 'Google verileri nasıl kullanır?'
+        paragraph.clear()
+        paragraph.append('İzninizle bu site, ziyaretleri anlamak ve içeriği geliştirmek için Google Tag Manager üzerinden Google Analytics kullanır. İzin vermeyebilir veya tercihinizi dilediğiniz zaman Çerez ayarları bölümünden değiştirebilirsiniz. ')
+        paragraph.append(google_link)
+        paragraph.append('.')
+        banner.select_one('#bo-cookie-reject').string = 'Reddet'
+        banner.select_one('#bo-cookie-accept').string = 'Kabul et'
     page_seo(english,route,'en')
     page_seo(tr,route,'tr')
     add_language_picker(english,route,'en')

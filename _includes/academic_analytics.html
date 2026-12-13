@@ -1,4 +1,4 @@
-<div id="bo-analytics-consent" data-bo-analytics>
+<div id="bo-analytics-consent" data-bo-analytics data-gtm-id="GTM-TSTRQ4VH">
 <style>
 #bo-cookie-banner[hidden]{display:none!important}
 #bo-cookie-banner{position:fixed;bottom:16px;right:16px;left:auto;width:min(420px,calc(100% - 32px));box-sizing:border-box;z-index:1000;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 26px #0003;font-size:.88rem;line-height:1.5}
@@ -16,13 +16,18 @@
 </section>
 <script>
 (function(){
-  if(!['burak.ie','www.burak.ie','127.0.0.1','localhost'].includes(location.hostname) || document.documentElement.lang!=='en') return;
-  const key='burak-analytics-consent-v1', ttl=180*24*60*60*1000;
+  const tr=document.documentElement.lang==='tr';
+  const host=location.hostname, local=['127.0.0.1','localhost'].includes(host);
+  const domain=tr?'burak.name.tr':'burak.ie';
+  if(!local && ![domain,'www.'+domain].includes(host))return;
+  const container=document.getElementById('bo-analytics-consent')?.dataset.gtmId;
+  if(!container)return;
+  const key=tr?'burak-tr-analytics-consent-v1':'burak-analytics-consent-v1', ttl=180*24*60*60*1000;
   const banner=document.getElementById('bo-cookie-banner');
   const footer=document.querySelector('.bo-footer-note');
   if(!banner || !footer) return;
   const settings=document.createElement('button');
-  settings.type='button';settings.id='bo-cookie-settings';settings.textContent='Cookie settings';
+  settings.type='button';settings.id='bo-cookie-settings';settings.textContent=tr?'Çerez ayarları':'Cookie settings';
   footer.append(' · ',settings);
   let loaded=false;
   window.dataLayer=window.dataLayer||[];
@@ -34,7 +39,7 @@
     loaded=true;setConsent('granted');
     window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
     const s=document.createElement('script');s.async=true;s.id='bo-gtm-container';
-    s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TSTRQ4VH';document.head.appendChild(s);
+    s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(container);document.head.appendChild(s);
   }
   function save(value){try{localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+ttl}));}catch(e){}}
   function read(){try{const p=JSON.parse(localStorage.getItem(key));return p&&p.expires>Date.now()?p.value:null;}catch(e){return null;}}
@@ -42,7 +47,7 @@
     document.cookie.split(';').forEach(function(c){
       const name=c.split('=')[0].trim();
       if(!/^(_ga(?:_.*)?|_gid|_gat(?:_.*)?)$/.test(name))return;
-      ['', '; domain='+location.hostname,'; domain=.burak.ie'].forEach(function(domain){document.cookie=name+'=; Max-Age=0; path=/'+domain;});
+      ['', '; domain='+location.hostname,'; domain=.'+domain].forEach(function(domain){document.cookie=name+'=; Max-Age=0; path=/'+domain;});
     });
   }
   document.getElementById('bo-cookie-accept').addEventListener('click',function(){save('granted');banner.hidden=true;start();});

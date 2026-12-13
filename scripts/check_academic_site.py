@@ -70,9 +70,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 else:
                     assert page.locator('#bo-navigation').is_visible(), 'Desktop menu hidden'
                 assert page.locator('html').get_attribute('lang') == ('tr' if route.startswith('/tr/') else 'en')
-                assert page.locator('[data-bo-analytics]').count() == (0 if route.startswith('/tr/') else 1)
+                assert page.locator('[data-bo-analytics]').count() == 1
+                assert page.locator('[data-bo-analytics]').get_attribute('data-gtm-id') == ('GTM-MF633TQN' if route.startswith('/tr/') else 'GTM-TSTRQ4VH')
                 assert page.locator('#bo-gtm-container').count() == 0
-                if not route.startswith('/tr/') and page.locator('#bo-cookie-banner').is_visible():
+                if page.locator('#bo-cookie-banner').is_visible():
                     page.locator('#bo-cookie-reject').click()
                 if route.startswith('/tr/'):
                     body_text = page.locator('body').inner_text().casefold()
@@ -146,28 +147,27 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
             assert not errors, f'Browser errors at {width}px: {errors}'
             page.close()
         # Check analytics opt-in, rejection and withdrawal without sending real data.
-        consent_page = browser.new_page()
-        consent_page.route('https://www.googletagmanager.com/**', lambda route: route.fulfill(status=200, content_type='application/javascript', body=''))
-        consent_page.goto(url + '/', wait_until='load')
-        assert consent_page.locator('#bo-cookie-banner').is_visible()
-        assert consent_page.locator('#bo-gtm-container').count() == 0
-        consent_page.locator('#bo-cookie-reject').click()
-        consent_page.reload(wait_until='load')
-        assert not consent_page.locator('#bo-cookie-banner').is_visible()
-        assert consent_page.locator('#bo-gtm-container').count() == 0
-        consent_page.locator('#bo-cookie-settings').click()
-        consent_page.locator('#bo-cookie-accept').click()
-        assert 'GTM-TSTRQ4VH' in consent_page.locator('#bo-gtm-container').get_attribute('src')
-        consent_page.reload(wait_until='load')
-        assert consent_page.locator('#bo-gtm-container').count() == 1
-        consent_page.locator('#bo-cookie-settings').click()
-        consent_page.locator('#bo-cookie-reject').click()
-        consent_page.wait_for_load_state('load')
-        consent_page.reload(wait_until='load')
-        assert consent_page.locator('#bo-gtm-container').count() == 0
-        consent_page.goto(url + '/tr/', wait_until='load')
-        assert consent_page.locator('[data-bo-analytics]').count() == 0
-        consent_page.close()
+        for consent_route, expected_gtm in [('/', 'GTM-TSTRQ4VH'), ('/tr/', 'GTM-MF633TQN')]:
+            consent_page = browser.new_page()
+            consent_page.route('https://www.googletagmanager.com/**', lambda route: route.fulfill(status=200, content_type='application/javascript', body=''))
+            consent_page.goto(url + consent_route, wait_until='load')
+            assert consent_page.locator('#bo-cookie-banner').is_visible()
+            assert consent_page.locator('#bo-gtm-container').count() == 0
+            consent_page.locator('#bo-cookie-reject').click()
+            consent_page.reload(wait_until='load')
+            assert not consent_page.locator('#bo-cookie-banner').is_visible()
+            assert consent_page.locator('#bo-gtm-container').count() == 0
+            consent_page.locator('#bo-cookie-settings').click()
+            consent_page.locator('#bo-cookie-accept').click()
+            assert expected_gtm in consent_page.locator('#bo-gtm-container').get_attribute('src')
+            consent_page.reload(wait_until='load')
+            assert consent_page.locator('#bo-gtm-container').count() == 1
+            consent_page.locator('#bo-cookie-settings').click()
+            consent_page.locator('#bo-cookie-reject').click()
+            consent_page.wait_for_load_state('load')
+            consent_page.reload(wait_until='load')
+            assert consent_page.locator('#bo-gtm-container').count() == 0
+            consent_page.close()
         browser.close()
     server.shutdown()
 (root / 'assets' / 'site-checks.json').write_text(json.dumps({'status':'passed','viewport_widths':[320,390,768,1024,1440],'page_checks':checks,'interactions':['menu','publication filters','theme persistence','portrait','PDF']},indent=2))
