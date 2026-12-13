@@ -22,6 +22,7 @@
 ## Free online tools
 
 - [Free Online Tools](https://www.burak.ie/tools/)
+- [Free APA 7 Citation Generator](https://www.burak.ie/tools/apa7-citation-generator/)
 - [Cohen’s d Calculator](https://www.burak.ie/tools/cohens-d/)
 - [Cronbach’s Alpha Calculator](https://www.burak.ie/tools/cronbach-alpha/)
 - [Deposit Interest Calculator](https://www.burak.ie/tools/deposit-interest/)
@@ -35,6 +36,16 @@
 - [Rent vs Buy Calculator](https://www.burak.ie/tools/rent-vs-buy/)
 - [Sample Size Calculator](https://www.burak.ie/tools/sample-size/)
 - [Statistical Test Selector](https://www.burak.ie/tools/statistical-test/)
+
+## Knowledge Hub guides
+
+- [Knowledge Hub](https://www.burak.ie/knowledge/)
+- [Digital Marketing](https://www.burak.ie/knowledge/digital-marketing/)
+- [Pricing psychology: why €9.99 feels different from €10](https://www.burak.ie/knowledge/digital-marketing/pricing-psychology/)
+- [Digital Wellbeing](https://www.burak.ie/knowledge/digital-wellbeing/)
+- [What is videoconferencing fatigue?](https://www.burak.ie/knowledge/digital-wellbeing/videoconferencing-fatigue/)
+- [Research Methods](https://www.burak.ie/knowledge/research-methods/)
+- [How to calculate sample size for a survey](https://www.burak.ie/knowledge/research-methods/sample-size/)
 
 ## Research notes
 

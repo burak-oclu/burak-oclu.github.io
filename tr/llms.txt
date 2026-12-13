@@ -21,6 +21,7 @@
 ## Ücretsiz çevrimiçi araçlar
 
 - [Ücretsiz Online Araçlar](https://www.burak.name.tr/tools/)
+- [Ücretsiz APA 7 Kaynakça Oluşturucu](https://www.burak.name.tr/tools/apa7-citation-generator/)
 - [Cohen d Hesaplayıcı](https://www.burak.name.tr/tools/cohens-d/)
 - [Cronbach Alfa Hesaplayıcı](https://www.burak.name.tr/tools/cronbach-alpha/)
 - [Mevduat Faizi Hesaplayıcı](https://www.burak.name.tr/tools/deposit-interest/)
@@ -33,6 +34,16 @@
 - [Kira mı Ev Almak mı Hesaplayıcı](https://www.burak.name.tr/tools/rent-vs-buy/)
 - [Örneklem Büyüklüğü Hesaplayıcı](https://www.burak.name.tr/tools/sample-size/)
 - [İstatistiksel Test Seçici](https://www.burak.name.tr/tools/statistical-test/)
+
+## Bilgi Merkezi rehberleri
+
+- [Bilgi Merkezi](https://www.burak.name.tr/bilgi-merkezi/)
+- [Araştırma Yöntemleri](https://www.burak.name.tr/bilgi-merkezi/arastirma-yontemleri/)
+- [Anket araştırmasında örneklem büyüklüğü nasıl hesaplanır?](https://www.burak.name.tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/)
+- [Dijital Pazarlama](https://www.burak.name.tr/bilgi-merkezi/dijital-pazarlama/)
+- [Fiyatlandırma psikolojisi: 99,99 TL neden 100 TL'den farklı gelir?](https://www.burak.name.tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/)
+- [Dijital Yaşam ve Yorgunluk](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/)
+- [Video konferans yorgunluğu nedir?](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/)
 
 ## Araştırma notları
 
