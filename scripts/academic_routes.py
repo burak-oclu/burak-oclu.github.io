@@ -1,0 +1,39 @@
+"""Public Turkish page URLs. Add an explicit Turkish slug here for every new bilingual page."""
+from urllib.parse import urlsplit, urlunsplit
+
+TR_ROUTES = {
+    "/": "/",
+    "/research/": "/arastirma/",
+    "/publications/": "/yayinlar/",
+    "/teaching/": "/dersler/",
+    "/projects/": "/projeler/",
+    "/cv/": "/ozgecmis/",
+    "/updates/": "/guncellemeler/",
+    "/contact/": "/iletisim/",
+    "/media/": "/medya/",
+    "/insights/": "/arastirma-notlari/",
+    "/media-kit/": "/basin-kiti/",
+    "/insights/video-meeting-fatigue/": "/arastirma-notlari/video-toplanti-yorgunlugu/",
+    "/insights/hybrid-working/": "/arastirma-notlari/hibrit-calisma/",
+    "/insights/impulse-buying/": "/arastirma-notlari/plansiz-satin-alma/",
+    "/insights/social-media-purchasing/": "/arastirma-notlari/sosyal-medya-ve-satin-alma/",
+    "/insights/digital-fatigue-at-work/": "/arastirma-notlari/is-yerinde-dijital-yorgunluk/",
+    "/insights/online-discounts/": "/arastirma-notlari/internet-indirimleri/",
+    "/insights/supermarket-shopping-paths/": "/arastirma-notlari/supermarket-alisveris-rotalari/",
+    "/insights/black-friday-consumer-value/": "/arastirma-notlari/black-friday-ve-tuketici-degeri/",
+    "/insights/ai-christmas-shopping/": "/arastirma-notlari/yapay-zeka-ve-yilbasi-alisverisi/",
+    "/insights/january-consumer-behaviour/": "/arastirma-notlari/ocak-ayi-tuketici-davranislari/",
+    "/insights/christmas-instalment-shopping/": "/arastirma-notlari/yilbasi-ve-taksitli-alisveris/",
+    "/insights/christmas-delivery-scam-messages/": "/arastirma-notlari/sahte-kargo-mesajlari/",
+    "/insights/why-we-advertise-spotify-for-free/": "/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/"
+}
+
+def turkish_route(route):
+    return TR_ROUTES[route]
+
+def turkish_target(target):
+    """Translate a known site path, preserving its query and fragment."""
+    parts = urlsplit(target)
+    if parts.scheme or parts.netloc:
+        return target
+    return urlunsplit(('', '', TR_ROUTES.get(parts.path, parts.path), parts.query, parts.fragment))

@@ -12,7 +12,9 @@ root = Path(sys.argv[1]).resolve()
 en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
 en_routes.append('/media/')
 all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/']
-routes = all_routes + ['/tr'+r for r in all_routes]
+from academic_routes import TR_ROUTES, turkish_route
+assert set(all_routes) == set(TR_ROUTES)
+routes = all_routes + ['/tr'+turkish_route(r) for r in all_routes]
 for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
              'assets/bibliography/selected-works.bib'):
@@ -22,6 +24,12 @@ for route in routes:
     html = (root / route.strip('/') / 'index.html').read_text(encoding='utf-8')
     assert 'bo-header' in html and 'bo-navigation' in html, f'Wrong layout: {route}'
     assert 'id="navbar"' not in html, f'Legacy navigation: {route}'
+    if route.startswith('/tr/'):
+        assert f'https://www.burak.name.tr{route[3:]}' in html, f'Missing Turkish canonical: {route}'
+for old, new in TR_ROUTES.items():
+    if old != new:
+        alias = (root / 'tr' / old.strip('/') / 'index.html').read_text(encoding='utf-8')
+        assert 'http-equiv="refresh"' in alias and 'https://www.burak.name.tr'+new in alias, f'Missing redirect: {old}'
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
@@ -35,10 +43,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
         opts = {'executable_path': chrome} if chrome else {}
         browser = pw.chromium.launch(headless=True, args=['--no-sandbox'], **opts)
         pdf_page = browser.new_page()
-        pdf_page.goto(url + '/tr/cv/', wait_until='load')
+        pdf_page.goto(url + '/tr/ozgecmis/', wait_until='load')
         pdf_page.emulate_media(media='print')
         pdf_page.pdf(path=str(root / 'assets/pdf/academic-cv-tr.pdf'), format='A4', print_background=True, margin={'top':'16mm','bottom':'16mm','left':'15mm','right':'15mm'}, display_header_footer=True, header_template='<div style="font-size:10px;width:100%;text-align:center">Dr Dr Burak Öçlü</div>', footer_template='<div style="font-size:9px;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>')
-        for lang, route in [('en','/media-kit/'),('tr','/tr/media-kit/')]:
+        for lang, route in [('en','/media-kit/'),('tr','/tr/basin-kiti/')]:
             pdf_page.goto(url + route, wait_until='load')
             pdf_page.emulate_media(media='print')
             pdf_page.pdf(path=str(root / f'assets/pdf/media-kit-{lang}.pdf'), format='A4', print_background=True, margin={'top':'16mm','bottom':'16mm','left':'15mm','right':'15mm'})
@@ -78,7 +86,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 if route.startswith('/tr/'):
                     body_text = page.locator('body').inner_text().casefold()
                     assert 'öğretim destek personeli' not in body_text and 'akademik öğretim desteği' not in body_text, f'Outdated Turkish title: {route}'
-                if route in ('/', '/cv/', '/teaching/', '/tr/', '/tr/cv/', '/tr/teaching/'):
+                if route in ('/', '/cv/', '/teaching/', '/tr/', '/tr/ozgecmis/', '/tr/dersler/'):
                     galway = page.locator('.bo-event, .bo-card').filter(has_text='University of Galway').filter(has_text=('Öğretim Görevlisi' if route.startswith('/tr/') else 'Teaching Support Staff'))
                     assert galway.count() == 1, f'Missing or duplicate Galway teaching appointment: {route}'
                     assert ('Eylül 2021 – Ocak 2025' if route.startswith('/tr/') else 'Sep 2021 – Jan 2025') in galway.inner_text(), f'Wrong Galway employment period: {route}'
@@ -96,20 +104,23 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert '100+' in page.locator('.bo-metrics').inner_text()
                 if route in ('/', '/tr/'):
                     prefix = '/tr' if route == '/tr/' else ''
-                    assert page.locator(f'.bo-hero a[href="{prefix}/insights/"]').count() == 1
+                    archive = '/insights/' if not prefix else turkish_route('/insights/')
+                    assert page.locator(f'.bo-hero a[href="{prefix}{archive}"]').count() == 1
                     for slug in ('why-we-advertise-spotify-for-free', 'christmas-instalment-shopping'):
-                        assert page.locator(f'.bo-card[href="{prefix}/insights/{slug}/"]').count() == 1
-                if route in ('/insights/', '/tr/insights/'):
+                        article_route = f'/insights/{slug}/'
+                        if prefix: article_route = turkish_route(article_route)
+                        assert page.locator(f'.bo-card[href="{prefix}{article_route}"]').count() == 1
+                if route in ('/insights/', '/tr/arastirma-notlari/'):
                     assert page.locator('.bo-grid .bo-card').count() == 13
-                if route == '/tr/insights/christmas-instalment-shopping/':
+                if route == '/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/':
                     assert '6.000 tl' in body_text and '€120' not in body_text
                     assert page.locator('.bo-insight a[href="https://doi.org/10.33437/ksusbd.739952"]').count() == 1
-                if route == '/tr/insights/christmas-delivery-scam-messages/':
+                if route == '/tr/arastirma-notlari/sahte-kargo-mesajlari/':
                     assert page.locator('.bo-insight a[href="https://gonderitakip.ptt.gov.tr/"]').count() == 1
-                if '/insights/' in route and route not in ('/insights/', '/tr/insights/'):
+                if (route.startswith('/insights/') or route.startswith('/tr/arastirma-notlari/')) and route not in ('/insights/', '/tr/arastirma-notlari/'):
                     assert page.locator('.bo-insight').count() == 1
                     assert page.locator('#bo-research-schema').count() == 1
-                if route in ('/media-kit/', '/tr/media-kit/'):
+                if route in ('/media-kit/', '/tr/basin-kiti/'):
                     lang = 'tr' if route.startswith('/tr/') else 'en'
                     assert page.locator(f'a[href="/assets/pdf/media-kit-{lang}.pdf"]').count() == 1
                 checks.append({'route': route, 'width': width, 'passed': True})
@@ -132,7 +143,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
             page.locator('#bo-theme').click()
             assert page.locator('html').get_attribute('data-theme') == 'dark'
             assert page.locator('a[href="/assets/pdf/academic-cv.pdf"]').count() == 1
-            page.goto(url + '/tr/publications/', wait_until='load')
+            page.goto(url + '/tr/yayinlar/', wait_until='load')
             assert page.locator('html').get_attribute('data-theme') == 'dark'
             page.locator('#bo-theme').click()
             assert page.locator('html').get_attribute('data-theme') == 'light'

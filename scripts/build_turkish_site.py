@@ -4,9 +4,14 @@ import re
 import json
 import sys
 from bs4 import BeautifulSoup, NavigableString, Comment
+from academic_routes import TR_ROUTES, turkish_route, turkish_target
+from html import escape
+from urllib.parse import urlsplit
 
 root = Path(sys.argv[1])
 routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/')
+assert set(TR_ROUTES) == set(routes), 'Every bilingual page needs an explicit Turkish URL'
+assert len(set(TR_ROUTES.values())) == len(routes), 'Duplicate Turkish URLs'
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
 en_host = 'https://www.burak.ie'
 tr_host = 'https://www.burak.name.tr'
@@ -231,7 +236,7 @@ def jsonld(doc, key, data, tag=None):
 def page_seo(doc, route, lang):
     i = 0 if lang == 'en' else 1
     host = en_host if lang == 'en' else tr_host
-    url = host + route
+    url = host + (route if lang == 'en' else turkish_route(route))
     title, description = SEO[route][i], SEO[route][2+i]
     doc.title.string = title
     meta(doc, 'description', description)
@@ -282,7 +287,7 @@ def page_seo(doc, route, lang):
             byline.append(author)
             note.append(byline)
     def local_link(target):
-        return host + target
+        return host + (target if lang == 'en' else turkish_target(target))
     if route in RELATED:
         section=doc.new_tag('section',attrs={'class':'bo-section','aria-label':'Related research' if lang=='en' else 'İlgili araştırmalar'})
         heading=doc.new_tag('h2')
@@ -313,7 +318,7 @@ def page_seo(doc, route, lang):
     # Build-time integrity checks protect both language versions.
     assert len(doc.select('title'))==1 and doc.title.get_text()==title
     assert len(doc.select('link[rel=canonical]'))==1 and doc.select_one('link[rel=canonical]')['href']==url
-    assert {a['hreflang']:a['href'] for a in doc.select('link[hreflang]')}=={'en':en_host+route,'tr':tr_host+route,'x-default':en_host+route}
+    assert {a['hreflang']:a['href'] for a in doc.select('link[hreflang]')}=={'en':en_host+route,'tr':tr_host+turkish_route(route),'x-default':en_host+route}
     assert doc.html['lang']==lang and len(doc.select('h1'))==1
     for script in doc.select('script[type="application/ld+json"]'):json.loads(script.string)
 
@@ -399,7 +404,7 @@ def add_language_picker(doc, route, lang):
     picker.summary['aria-label'] = 'Site language: English' if lang == 'en' else 'Site dili: Türkçe'
     picker.summary.span.string = lang.upper()
     for code, label, host in [('en','English',en_host),('tr','Türkçe',tr_host)]:
-        href = host + route + ('?lang=en' if code == 'en' else '')
+        href = host + (route if code == 'en' else turkish_route(route)) + ('?lang=en' if code == 'en' else '')
         link = doc.new_tag('a', href=href, hreflang=code, lang=code)
         link.string = label
         if lang == code:
@@ -427,11 +432,11 @@ for route in routes:
     path = root / route.strip('/') / 'index.html'
     english = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
     # One shared page structure: language link is inserted in both outputs.
-    for lang, href in [('en',en_host+route),('tr',tr_host+route)]:
+    for lang, href in [('en',en_host+route),('tr',tr_host+turkish_route(route))]:
         link = english.new_tag('link', rel='alternate', hreflang=lang, href=href)
         english.head.append(link)
     footer = english.select_one('.bo-footer-inner > div:last-child')
-    switch = english.new_tag('a', href=tr_host+route, hreflang='tr', lang='tr')
+    switch = english.new_tag('a', href=tr_host+turkish_route(route), hreflang='tr', lang='tr')
     switch.string = 'Türkçe'
     footer.append(' · ')
     footer.append(switch)
@@ -453,12 +458,12 @@ for route in routes:
             label,sep,rest=meta['content'].partition(' | ')
             meta['content']=terms.get(label,label)+sep+rest
         if key=='og:url':
-            meta['content']=tr_host+route
-    tr.select_one('link[rel=canonical]')['href']=tr_host+route
+            meta['content']=tr_host+turkish_route(route)
+    tr.select_one('link[rel=canonical]')['href']=tr_host+turkish_route(route)
     schema = tr.select_one('#bo-research-schema')
     if schema:
         data = json.loads(schema.string)
-        data.update(headline=translate(data['headline']), description=translate(data['description']), inLanguage='tr', url=tr_host+route, mainEntityOfPage=tr_host+route)
+        data.update(headline=translate(data['headline']), description=translate(data['description']), inLanguage='tr', url=tr_host+turkish_route(route), mainEntityOfPage=tr_host+turkish_route(route))
         schema.string = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     # Keep official publication titles, author names and citation strings intact.
     for node in list(tr.body.find_all(string=True)):
@@ -488,8 +493,8 @@ for route in routes:
             link['hreflang']='en'
             link['lang']='en'
             link.string='English'
-        elif href=='/' or any(href.startswith(r) for r in routes if r!='/'):
-            link['href']='/tr'+href
+        elif urlsplit(href).path in TR_ROUTES and not urlsplit(href).netloc and not urlsplit(href).scheme:
+            link['href']='/tr'+turkish_target(href)
         if href=='/assets/pdf/media-kit-en.pdf':
             link['href']='/assets/pdf/media-kit-tr.pdf'
         if href=='/assets/media/burak-media-bio-en.txt':
@@ -521,9 +526,17 @@ for route in routes:
     add_language_picker(english,route,'en')
     add_language_picker(tr,route,'tr')
     path.write_text(str(english),encoding='utf-8')
-    out=root / 'tr' / route.strip('/') / 'index.html'
+    out=root / 'tr' / turkish_route(route).strip('/') / 'index.html'
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(str(tr),encoding='utf-8')
+    # Keep previously shared English-slug Turkish URLs working. Static hosting
+    # cannot issue a server-side 301, so use a canonical immediate redirect.
+    if turkish_route(route) != route:
+        legacy = root / 'tr' / route.strip('/') / 'index.html'
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        target = tr_host + turkish_route(route)
+        escaped = escape(target, quote=True)
+        legacy.write_text(f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Sayfa taşındı</title><link rel="canonical" href="{escaped}"><meta http-equiv="refresh" content="0;url={escaped}"><script>location.replace({json.dumps(target)}+location.search+location.hash)</script></head><body><p>Sayfa taşındı. <a href="{escaped}">Yeni adrese gidin.</a></p></body></html>''', encoding='utf-8')
 # The live Turkish worker may still serve its original static /sitemap.xml.
 # Both XML files contain identical canonical Turkish URLs and are built automatically.
 from xml.etree import ElementTree as ET
@@ -535,9 +548,9 @@ def bilingual_sitemap(host):
     tree=ET.Element('{'+ns+'}urlset')
     for route in routes:
         entry=ET.SubElement(tree,'{'+ns+'}url')
-        ET.SubElement(entry,'{'+ns+'}loc').text=host+route
+        ET.SubElement(entry,'{'+ns+'}loc').text=host+(turkish_route(route) if host==tr_host else route)
         for lang,dest in [('en',en_host),('tr',tr_host),('x-default',en_host)]:
-            ET.SubElement(entry,'{'+xhtml+'}link',rel='alternate',hreflang=lang,href=dest+route)
+            ET.SubElement(entry,'{'+xhtml+'}link',rel='alternate',hreflang=lang,href=dest+(turkish_route(route) if lang=='tr' else route))
     return ET.tostring(tree,encoding='utf-8',xml_declaration=True)
 tr_xml=bilingual_sitemap(tr_host)
 for filename in ('sitemap.xml','sitemap-full.xml'):
@@ -552,7 +565,7 @@ if en_path.exists():
         if route not in SEO:continue
         for old in entry.findall('{'+xhtml+'}link'):entry.remove(old)
         for lang,dest in [('en',en_host),('tr',tr_host),('x-default',en_host)]:
-            ET.SubElement(entry,'{'+xhtml+'}link',rel='alternate',hreflang=lang,href=dest+route)
+            ET.SubElement(entry,'{'+xhtml+'}link',rel='alternate',hreflang=lang,href=dest+(turkish_route(route) if lang=='tr' else route))
     tree.write(en_path,encoding='utf-8',xml_declaration=True)
 assert len(ET.fromstring(tr_xml))==len(routes)
 print(f'Generated {len(routes)} Turkish pages with unique bilingual SEO metadata, profile and article schemas, related links and complete sitemap.')
