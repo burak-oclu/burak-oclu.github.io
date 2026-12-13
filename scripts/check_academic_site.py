@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path(sys.argv[1]).resolve()
 en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
 en_routes.append('/media/')
-all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/']
+all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/']
 routes = all_routes + ['/tr'+r for r in all_routes]
 for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
@@ -97,10 +97,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 if route in ('/', '/tr/'):
                     prefix = '/tr' if route == '/tr/' else ''
                     assert page.locator(f'.bo-hero a[href="{prefix}/insights/"]').count() == 1
-                    for slug in ('christmas-instalment-shopping', 'christmas-delivery-scam-messages'):
+                    for slug in ('why-we-advertise-spotify-for-free', 'christmas-instalment-shopping'):
                         assert page.locator(f'.bo-card[href="{prefix}/insights/{slug}/"]').count() == 1
                 if route in ('/insights/', '/tr/insights/'):
-                    assert page.locator('.bo-grid .bo-card').count() == 12
+                    assert page.locator('.bo-grid .bo-card').count() == 13
                 if route == '/tr/insights/christmas-instalment-shopping/':
                     assert '6.000 tl' in body_text and '€120' not in body_text
                     assert page.locator('.bo-insight a[href="https://doi.org/10.33437/ksusbd.739952"]').count() == 1

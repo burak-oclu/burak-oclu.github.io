@@ -6,7 +6,7 @@ import sys
 from bs4 import BeautifulSoup, NavigableString, Comment
 
 root = Path(sys.argv[1])
-routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/')
+routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/')
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
 en_host = 'https://www.burak.ie'
 tr_host = 'https://www.burak.name.tr'
@@ -189,11 +189,13 @@ SEO.update({
     "Zaman baskısı ve bölünen dikkatin sahte kargo mesajlarına verdiğimiz tepkiler üzerindeki etkisi."
   ]
 })
+SEO.update({"/insights/why-we-advertise-spotify-for-free/": ["Why Do We Advertise Spotify for Free? | Burak Öçlü","Spotify'ın Reklamını Neden Ücretsiz Yapıyoruz? | Burak Öçlü","How Spotify Wrapped 2026 turns personal data, consumer identity and social sharing into a powerful digital marketing campaign.","Spotify Wrapped 2026 üzerinden tüketici kimliğini, kişisel verilerin pazarlamadaki rolünü ve gönüllü marka tanıtımını inceliyoruz."]})
 assert set(SEO) == set(routes), "Every bilingual page must have metadata"
 PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/why-we-advertise-spotify-for-free/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/'),
     '/insights/christmas-instalment-shopping/': ('/research/#behaviour', '/insights/online-discounts/', '/insights/christmas-delivery-scam-messages/'),
     '/insights/christmas-delivery-scam-messages/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/christmas-instalment-shopping/'),
     '/insights/ai-christmas-shopping/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/january-consumer-behaviour/'),
@@ -297,7 +299,7 @@ def page_seo(doc, route, lang):
     if route=='/research/':
         for fragment, targets in {'fatigue':('/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
                                   'behaviour':('/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
-                                  'marketing':('/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/')}.items():
+                                  'marketing':('/insights/why-we-advertise-spotify-for-free/', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/')}.items():
             section=doc.find(id=fragment)
             if not section: continue
             label=doc.new_tag('p',attrs={'class':'bo-note'})
