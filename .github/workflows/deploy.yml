@@ -99,6 +99,13 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - name: Read previous search discovery manifest
+        run: |
+          mkdir -p /tmp/burak-geo-previous
+          if git fetch --depth=1 origin gh-pages; then
+            git show FETCH_HEAD:geo-index.json > /tmp/burak-geo-previous/en.json || rm -f /tmp/burak-geo-previous/en.json
+            git show FETCH_HEAD:tr/geo-index.json > /tmp/burak-geo-previous/tr.json || rm -f /tmp/burak-geo-previous/tr.json
+          fi
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
@@ -110,6 +117,7 @@ jobs:
           python scripts/build_turkish_site.py _site
           node scripts/test_research_tools.cjs
           python scripts/build_research_tools.py _site
+          python scripts/build_geo.py build _site
       - name: Check responsive layout and navigation
         run: |
           if ! command -v google-chrome && ! command -v chromium && ! command -v chromium-browser; then
@@ -121,3 +129,7 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
+      - name: Notify IndexNow of changed canonical pages
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: python scripts/build_geo.py notify _site /tmp/burak-geo-previous

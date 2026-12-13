@@ -5,10 +5,15 @@ export default {
     if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405});
     const origin = new URL('https://www.burak.ie');
     const p = incoming.pathname;
-    if (p === '/robots.txt') return new Response('User-agent: *\nAllow: /\nSitemap: https://www.burak.name.tr/sitemap.xml\n',{headers:{'content-type':'text/plain; charset=utf-8'}});
-    if (p === '/sitemap.xml') {
-      const paths=['/','/research/','/publications/','/teaching/','/projects/','/cv/','/updates/','/contact/','/media/','/insights/','/media-kit/','/insights/video-meeting-fatigue/','/insights/hybrid-working/','/insights/impulse-buying/','/insights/social-media-purchasing/','/insights/digital-fatigue-at-work/','/insights/online-discounts/'];
-      return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(x=>'<url><loc>https://www.burak.name.tr'+x+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml; charset=utf-8'}});
+    // Serve generated discovery files directly; no HTML rewriting or stale hard-coded URLs.
+    if (['/robots.txt','/sitemap.xml','/sitemap-full.xml','/llms.txt','/geo-index.json'].includes(p) || /^\/[a-f0-9]{32}\.txt$/.test(p)) {
+      origin.pathname='/tr'+p;
+      origin.search=incoming.search;
+      const upstream=await fetch(origin.toString(),{method:request.method,redirect:'manual',cf:{cacheTtl:0}});
+      const headers=new Headers(upstream.headers);
+      headers.set('cache-control','no-cache');
+      headers.set('content-language','tr');
+      return new Response(upstream.body,{status:upstream.status,headers});
     }
     const asset=p.startsWith('/assets/');
     if (!asset && p.startsWith('/tr/')) return Response.redirect(new URL(p.slice(3)+incoming.search,incoming.origin),302);
