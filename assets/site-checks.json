@@ -134,117 +134,117 @@
       "passed": true
     },
     {
-      "route": "/tr/research/",
+      "route": "/tr/arastirma/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/publications/",
+      "route": "/tr/yayinlar/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/teaching/",
+      "route": "/tr/dersler/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/projects/",
+      "route": "/tr/projeler/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/cv/",
+      "route": "/tr/ozgecmis/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/updates/",
+      "route": "/tr/guncellemeler/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/contact/",
+      "route": "/tr/iletisim/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/media/",
+      "route": "/tr/medya/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/",
+      "route": "/tr/arastirma-notlari/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/media-kit/",
+      "route": "/tr/basin-kiti/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/video-meeting-fatigue/",
+      "route": "/tr/arastirma-notlari/video-toplanti-yorgunlugu/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/hybrid-working/",
+      "route": "/tr/arastirma-notlari/hibrit-calisma/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/impulse-buying/",
+      "route": "/tr/arastirma-notlari/plansiz-satin-alma/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/social-media-purchasing/",
+      "route": "/tr/arastirma-notlari/sosyal-medya-ve-satin-alma/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/digital-fatigue-at-work/",
+      "route": "/tr/arastirma-notlari/is-yerinde-dijital-yorgunluk/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/online-discounts/",
+      "route": "/tr/arastirma-notlari/internet-indirimleri/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/supermarket-shopping-paths/",
+      "route": "/tr/arastirma-notlari/supermarket-alisveris-rotalari/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/black-friday-consumer-value/",
+      "route": "/tr/arastirma-notlari/kara-cuma-ve-tuketici-degeri/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/ai-christmas-shopping/",
+      "route": "/tr/arastirma-notlari/yapay-zeka-ve-yilbasi-alisverisi/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/january-consumer-behaviour/",
+      "route": "/tr/arastirma-notlari/ocak-ayi-tuketici-davranislari/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-instalment-shopping/",
+      "route": "/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "route": "/tr/arastirma-notlari/sahte-kargo-mesajlari/",
       "width": 320,
       "passed": true
     },
     {
-      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
+      "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
       "width": 320,
       "passed": true
     },
@@ -374,117 +374,117 @@
       "passed": true
     },
     {
-      "route": "/tr/research/",
+      "route": "/tr/arastirma/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/publications/",
+      "route": "/tr/yayinlar/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/teaching/",
+      "route": "/tr/dersler/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/projects/",
+      "route": "/tr/projeler/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/cv/",
+      "route": "/tr/ozgecmis/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/updates/",
+      "route": "/tr/guncellemeler/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/contact/",
+      "route": "/tr/iletisim/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/media/",
+      "route": "/tr/medya/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/",
+      "route": "/tr/arastirma-notlari/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/media-kit/",
+      "route": "/tr/basin-kiti/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/video-meeting-fatigue/",
+      "route": "/tr/arastirma-notlari/video-toplanti-yorgunlugu/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/hybrid-working/",
+      "route": "/tr/arastirma-notlari/hibrit-calisma/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/impulse-buying/",
+      "route": "/tr/arastirma-notlari/plansiz-satin-alma/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/social-media-purchasing/",
+      "route": "/tr/arastirma-notlari/sosyal-medya-ve-satin-alma/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/digital-fatigue-at-work/",
+      "route": "/tr/arastirma-notlari/is-yerinde-dijital-yorgunluk/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/online-discounts/",
+      "route": "/tr/arastirma-notlari/internet-indirimleri/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/supermarket-shopping-paths/",
+      "route": "/tr/arastirma-notlari/supermarket-alisveris-rotalari/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/black-friday-consumer-value/",
+      "route": "/tr/arastirma-notlari/kara-cuma-ve-tuketici-degeri/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/ai-christmas-shopping/",
+      "route": "/tr/arastirma-notlari/yapay-zeka-ve-yilbasi-alisverisi/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/january-consumer-behaviour/",
+      "route": "/tr/arastirma-notlari/ocak-ayi-tuketici-davranislari/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-instalment-shopping/",
+      "route": "/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "route": "/tr/arastirma-notlari/sahte-kargo-mesajlari/",
       "width": 390,
       "passed": true
     },
     {
-      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
+      "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
       "width": 390,
       "passed": true
     },
@@ -614,117 +614,117 @@
       "passed": true
     },
     {
-      "route": "/tr/research/",
+      "route": "/tr/arastirma/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/publications/",
+      "route": "/tr/yayinlar/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/teaching/",
+      "route": "/tr/dersler/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/projects/",
+      "route": "/tr/projeler/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/cv/",
+      "route": "/tr/ozgecmis/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/updates/",
+      "route": "/tr/guncellemeler/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/contact/",
+      "route": "/tr/iletisim/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/media/",
+      "route": "/tr/medya/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/",
+      "route": "/tr/arastirma-notlari/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/media-kit/",
+      "route": "/tr/basin-kiti/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/video-meeting-fatigue/",
+      "route": "/tr/arastirma-notlari/video-toplanti-yorgunlugu/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/hybrid-working/",
+      "route": "/tr/arastirma-notlari/hibrit-calisma/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/impulse-buying/",
+      "route": "/tr/arastirma-notlari/plansiz-satin-alma/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/social-media-purchasing/",
+      "route": "/tr/arastirma-notlari/sosyal-medya-ve-satin-alma/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/digital-fatigue-at-work/",
+      "route": "/tr/arastirma-notlari/is-yerinde-dijital-yorgunluk/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/online-discounts/",
+      "route": "/tr/arastirma-notlari/internet-indirimleri/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/supermarket-shopping-paths/",
+      "route": "/tr/arastirma-notlari/supermarket-alisveris-rotalari/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/black-friday-consumer-value/",
+      "route": "/tr/arastirma-notlari/kara-cuma-ve-tuketici-degeri/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/ai-christmas-shopping/",
+      "route": "/tr/arastirma-notlari/yapay-zeka-ve-yilbasi-alisverisi/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/january-consumer-behaviour/",
+      "route": "/tr/arastirma-notlari/ocak-ayi-tuketici-davranislari/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-instalment-shopping/",
+      "route": "/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "route": "/tr/arastirma-notlari/sahte-kargo-mesajlari/",
       "width": 768,
       "passed": true
     },
     {
-      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
+      "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
       "width": 768,
       "passed": true
     },
@@ -854,117 +854,117 @@
       "passed": true
     },
     {
-      "route": "/tr/research/",
+      "route": "/tr/arastirma/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/publications/",
+      "route": "/tr/yayinlar/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/teaching/",
+      "route": "/tr/dersler/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/projects/",
+      "route": "/tr/projeler/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/cv/",
+      "route": "/tr/ozgecmis/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/updates/",
+      "route": "/tr/guncellemeler/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/contact/",
+      "route": "/tr/iletisim/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/media/",
+      "route": "/tr/medya/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/",
+      "route": "/tr/arastirma-notlari/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/media-kit/",
+      "route": "/tr/basin-kiti/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/video-meeting-fatigue/",
+      "route": "/tr/arastirma-notlari/video-toplanti-yorgunlugu/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/hybrid-working/",
+      "route": "/tr/arastirma-notlari/hibrit-calisma/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/impulse-buying/",
+      "route": "/tr/arastirma-notlari/plansiz-satin-alma/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/social-media-purchasing/",
+      "route": "/tr/arastirma-notlari/sosyal-medya-ve-satin-alma/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/digital-fatigue-at-work/",
+      "route": "/tr/arastirma-notlari/is-yerinde-dijital-yorgunluk/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/online-discounts/",
+      "route": "/tr/arastirma-notlari/internet-indirimleri/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/supermarket-shopping-paths/",
+      "route": "/tr/arastirma-notlari/supermarket-alisveris-rotalari/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/black-friday-consumer-value/",
+      "route": "/tr/arastirma-notlari/kara-cuma-ve-tuketici-degeri/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/ai-christmas-shopping/",
+      "route": "/tr/arastirma-notlari/yapay-zeka-ve-yilbasi-alisverisi/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/january-consumer-behaviour/",
+      "route": "/tr/arastirma-notlari/ocak-ayi-tuketici-davranislari/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-instalment-shopping/",
+      "route": "/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "route": "/tr/arastirma-notlari/sahte-kargo-mesajlari/",
       "width": 1024,
       "passed": true
     },
     {
-      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
+      "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
       "width": 1024,
       "passed": true
     },
@@ -1094,117 +1094,117 @@
       "passed": true
     },
     {
-      "route": "/tr/research/",
+      "route": "/tr/arastirma/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/publications/",
+      "route": "/tr/yayinlar/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/teaching/",
+      "route": "/tr/dersler/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/projects/",
+      "route": "/tr/projeler/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/cv/",
+      "route": "/tr/ozgecmis/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/updates/",
+      "route": "/tr/guncellemeler/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/contact/",
+      "route": "/tr/iletisim/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/media/",
+      "route": "/tr/medya/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/",
+      "route": "/tr/arastirma-notlari/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/media-kit/",
+      "route": "/tr/basin-kiti/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/video-meeting-fatigue/",
+      "route": "/tr/arastirma-notlari/video-toplanti-yorgunlugu/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/hybrid-working/",
+      "route": "/tr/arastirma-notlari/hibrit-calisma/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/impulse-buying/",
+      "route": "/tr/arastirma-notlari/plansiz-satin-alma/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/social-media-purchasing/",
+      "route": "/tr/arastirma-notlari/sosyal-medya-ve-satin-alma/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/digital-fatigue-at-work/",
+      "route": "/tr/arastirma-notlari/is-yerinde-dijital-yorgunluk/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/online-discounts/",
+      "route": "/tr/arastirma-notlari/internet-indirimleri/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/supermarket-shopping-paths/",
+      "route": "/tr/arastirma-notlari/supermarket-alisveris-rotalari/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/black-friday-consumer-value/",
+      "route": "/tr/arastirma-notlari/kara-cuma-ve-tuketici-degeri/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/ai-christmas-shopping/",
+      "route": "/tr/arastirma-notlari/yapay-zeka-ve-yilbasi-alisverisi/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/january-consumer-behaviour/",
+      "route": "/tr/arastirma-notlari/ocak-ayi-tuketici-davranislari/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-instalment-shopping/",
+      "route": "/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "route": "/tr/arastirma-notlari/sahte-kargo-mesajlari/",
       "width": 1440,
       "passed": true
     },
     {
-      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
+      "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
       "width": 1440,
       "passed": true
     }
