@@ -75,6 +75,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert page.locator('.brt').count() == 1
                     if route.endswith('/sample-size/'):
                         assert '385' in page.locator('#brt-result').inner_text()
+                        assert '770' in page.locator('#brt-result').inner_text()
+                        assert page.locator('#response').input_value() == '50'
+                        page.locator('#invitation-method').select_option('cold-email')
+                        assert page.locator('#response').input_value() == '10'
+                        assert '3,850' in page.locator('#brt-result').inner_text() or '3.850' in page.locator('#brt-result').inner_text()
+                        page.locator('#response').fill('70')
+                        assert page.locator('#invitation-method').input_value() == 'custom'
+                        assert '550' in page.locator('#brt-result').inner_text()
+                        page.locator('#response').fill('100')
+                        assert '100%' in page.locator('#brt-result').inner_text()
                     elif route.endswith('/statistical-test/'):
                         assert 'Welch' in page.locator('#brt-result').inner_text()
                     elif route.endswith('/cronbach-alpha/'):
