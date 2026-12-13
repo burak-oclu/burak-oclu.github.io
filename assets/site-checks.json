@@ -284,6 +284,36 @@
       "passed": true
     },
     {
+      "route": "/tools/net-salary/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/mortgage/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/ev-charging/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/deposit-interest/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/electricity-cost/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/rent-vs-buy/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 320,
       "passed": true
@@ -315,6 +345,36 @@
     },
     {
       "route": "/tr/tools/cohens-d/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/net-salary/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/mortgage/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/ev-charging/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/deposit-interest/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/electricity-cost/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/rent-vs-buy/",
       "width": 320,
       "passed": true
     },
@@ -594,6 +654,36 @@
       "passed": true
     },
     {
+      "route": "/tools/net-salary/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/mortgage/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/ev-charging/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/deposit-interest/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/electricity-cost/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/rent-vs-buy/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 390,
       "passed": true
@@ -625,6 +715,36 @@
     },
     {
       "route": "/tr/tools/cohens-d/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/net-salary/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/mortgage/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/ev-charging/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/deposit-interest/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/electricity-cost/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/rent-vs-buy/",
       "width": 390,
       "passed": true
     },
@@ -904,6 +1024,36 @@
       "passed": true
     },
     {
+      "route": "/tools/net-salary/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/mortgage/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/ev-charging/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/deposit-interest/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/electricity-cost/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/rent-vs-buy/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 768,
       "passed": true
@@ -935,6 +1085,36 @@
     },
     {
       "route": "/tr/tools/cohens-d/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/net-salary/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/mortgage/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/ev-charging/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/deposit-interest/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/electricity-cost/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/rent-vs-buy/",
       "width": 768,
       "passed": true
     },
@@ -1214,6 +1394,36 @@
       "passed": true
     },
     {
+      "route": "/tools/net-salary/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/mortgage/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/ev-charging/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/deposit-interest/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/electricity-cost/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/rent-vs-buy/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 1024,
       "passed": true
@@ -1245,6 +1455,36 @@
     },
     {
       "route": "/tr/tools/cohens-d/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/net-salary/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/mortgage/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/ev-charging/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/deposit-interest/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/electricity-cost/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/rent-vs-buy/",
       "width": 1024,
       "passed": true
     },
@@ -1524,6 +1764,36 @@
       "passed": true
     },
     {
+      "route": "/tools/net-salary/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/mortgage/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/ev-charging/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/deposit-interest/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/electricity-cost/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/rent-vs-buy/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 1440,
       "passed": true
@@ -1555,6 +1825,36 @@
     },
     {
       "route": "/tr/tools/cohens-d/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/net-salary/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/mortgage/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/ev-charging/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/deposit-interest/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/electricity-cost/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/rent-vs-buy/",
       "width": 1440,
       "passed": true
     }
