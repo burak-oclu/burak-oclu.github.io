@@ -14,7 +14,7 @@ en_routes.append('/media/')
 all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/']
 from academic_routes import TR_ROUTES, turkish_route
 assert set(all_routes) == set(TR_ROUTES)
-tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/']
+tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/']
 routes = all_routes + ['/tr'+turkish_route(r) for r in all_routes] + tool_routes + ['/tr'+r for r in tool_routes]
 for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
@@ -73,7 +73,19 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 assert page.locator('#bo-navigation a[href="/updates/"], #bo-navigation a[href="/tr/guncellemeler/"]').count() == 0
                 if route in tool_routes or route in ['/tr'+r for r in tool_routes]:
                     assert page.locator('.brt').count() == 1
-                    if route.endswith('/sample-size/'):
+                    if route in ('/tools/', '/tr/tools/'):
+                        assert page.locator('.brt-card').count() == 6
+                    elif route.endswith('/descriptive-statistics/'):
+                        page.locator('#data').fill('1\n2\n3\n4\n5')
+                        page.locator('#brt-calc').evaluate('el => el.requestSubmit()')
+                        assert '3' in page.locator('#brt-result strong').inner_text()
+                    elif route.endswith('/pearson-correlation/'):
+                        page.locator('#data').fill('1,2\n2,4\n3,6')
+                        page.locator('#brt-calc').evaluate('el => el.requestSubmit()')
+                        assert page.locator('#brt-result strong').inner_text() in ('r = 1.000', 'r = 1,000')
+                    elif route.endswith('/cohens-d/'):
+                        assert page.locator('#brt-result strong').inner_text() in ('d = 0.500', 'd = 0,500')
+                    elif route.endswith('/sample-size/'):
                         assert '385' in page.locator('#brt-result').inner_text()
                         assert '770' in page.locator('#brt-result').inner_text()
                         assert page.locator('#response').input_value() == '50'

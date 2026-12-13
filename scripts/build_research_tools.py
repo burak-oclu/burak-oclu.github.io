@@ -8,8 +8,9 @@ import shutil
 
 root = Path(sys.argv[1])
 hosts = {'en':'https://www.burak.ie','tr':'https://www.burak.name.tr'}
-slugs = ['sample-size','statistical-test','cronbach-alpha']
+slugs = ['sample-size','statistical-test','cronbach-alpha','descriptive-statistics','pearson-correlation','cohens-d']
 sources = ['https://ask.ifas.ufl.edu/publication/PD006','https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/','https://library.virginia.edu/data/articles/using-and-interpreting-cronbachs-alpha']
+sources += ['https://www.itl.nist.gov/div898/handbook/','https://www.itl.nist.gov/div898/handbook/','https://doi.org/10.3389/fpsyg.2013.00863']
 routes = ['/tools/'] + ['/tools/'+s+'/' for s in slugs]
 for name in ('js','css'):
     dest=root/'assets'/name/('burak-research-tools.'+name)
@@ -29,6 +30,17 @@ def render(lang):
         ['Hesaplayıcı n₀ = z²p(1−p)/e² formülünü, N biliniyorsa n = n₀/[1+(n₀−1)/N] düzeltmesini kullanır. Tamamlanmış yanıt sayısı yukarı yuvarlanır; davet sayısı beklenen yanıt oranına bölündükten sonra yukarı yuvarlanır. Basit rastgele örnekleme ile evren oranı tahmini içindir; hipotez, regresyon veya kolayda örnekleme için güç analizi değildir. Oran bilinmiyorsa %50 ihtiyatlı bir varsayımdır.',
         'Öneriler basit araştırma desenleri içindir. İlişki için iki kategorik değişkende kategorik, sıralı değişkenlerde sıralı, iki sayısal değişkende sayısal seçin. Kategorik tahminde ikili sonuç varsayılır. Farklı türde değişkenler, kovaryatlar, kümelenme ve karmaşık desenler kapsam dışıdır. Gerçek varsayımları uygun yöntem kaynaklarıyla kontrol edin.',
         'Ham (standartlaştırılmamış) alfa = k/(k−1) × [1 − madde varyansları toplamı / toplam puan varyansı]. Olumsuz ifadeli maddeleri yapıştırmadan önce ters kodlayın. Eksik hücreler kabul edilmez; eksik verileri analizden önce uygun şekilde ele alın. Alfa, geçerlilik veya boyutluluğu kanıtlamaz; evrensel eşik yoktur. İsim veya kimlik bilgisi yapıştırmayın. Hesaplamalar yerel yapılır; araç girdileri iletmez.'])
+    titles += L(['Descriptive Statistics Calculator','Pearson Correlation Calculator',"Cohen’s d Calculator"],['Betimsel İstatistik Hesaplayıcı','Pearson Korelasyon Hesaplayıcı','Cohen d Hesaplayıcı'])
+    descriptions += L(['Summarise numerical data with the mean, median, sample standard deviation, variance and range.','Calculate Pearson’s r from paired numerical observations.','Estimate the standardised mean difference for two independent groups using summary statistics.'],['Sayısal verilerin ortalama, medyan, örneklem standart sapması, varyans ve açıklığını hesaplayın.','Eşleştirilmiş sayısal gözlemlerden Pearson r katsayısını hesaplayın.','İki bağımsız grubun özet istatistiklerinden standartlaştırılmış ortalama farkını hesaplayın.'])
+    notes += L([
+        'Enter one numeric observation per line. The standard deviation and variance use the sample denominator n−1. At least two observations are required. The summary describes the supplied data; it does not test normality or statistical significance. Do not enter identifiers.',
+        'Enter one pair of numerical observations per line. Pearson r measures linear association, ranges from −1 to +1 and is undefined when either variable has zero variance. Inspect outliers and a scatterplot before interpretation. Correlation does not establish causation; no significance test is performed.',
+        'For independent groups, d = (M₁−M₂)/sₚ, where sₚ is the pooled sample standard deviation weighted by group degrees of freedom. Positive values indicate a higher mean in group 1. This is uncorrected Cohen d, not Hedges g, and is not suitable for paired observations. Interpret magnitude in context; no significance test is performed.'
+    ],[
+        'Her satıra bir sayısal gözlem girin. Standart sapma ve varyans için örneklem paydası n−1 kullanılır. En az iki gözlem gerekir. Özet girilen verileri betimler; normallik veya istatistiksel anlamlılık testi yapmaz. Kimlik bilgisi girmeyin.',
+        'Her satıra bir sayısal gözlem çifti girin. Pearson r doğrusal ilişkiyi ölçer, −1 ile +1 arasındadır ve değişkenlerden birinin varyansı sıfırsa tanımsızdır. Yorumlamadan önce uç değerleri ve saçılım grafiğini inceleyin. Korelasyon nedensellik göstermez; anlamlılık testi yapılmaz.',
+        'Bağımsız gruplar için d = (M₁−M₂)/sₚ; sₚ, grup serbestlik dereceleriyle ağırlıklandırılmış birleştirilmiş örneklem standart sapmasıdır. Pozitif değer grup 1 ortalamasının daha yüksek olduğunu gösterir. Bu, düzeltilmemiş Cohen d katsayısıdır; Hedges g değildir ve eşleştirilmiş gözlemlere uygun değildir. Büyüklüğü bağlam içinde yorumlayın; anlamlılık testi yapılmaz.'
+    ])
     hub=L('Research Tools','Araştırma Araçları')
     hubdesc=L('Free online research and statistics tools for students and researchers.','Öğrenciler ve araştırmacılar için ücretsiz çevrimiçi araştırma ve istatistik araçları.')
     def field(label,control): return '<label>'+label+control+'</label>'
@@ -56,7 +68,15 @@ def render(lang):
         return f'<section class="brt-panel"><form id="brt-calc" data-kind="{kind}"><div class="brt-fields">{fields}</div>{extra}<div class="brt-actions"><button type="submit">{L("Find a test","Test öner") if kind=="test" else L("Calculate","Hesapla")}</button><button type="button" id="copy-result">{L("Copy result","Sonucu kopyala")}</button></div></form><div class="brt-result" id="brt-result" aria-live="polite">{L("Your result will appear here.","Sonucunuz burada görünecek.")}</div></section>'
     cards=''.join(f'<a class="brt-card" href="{prefix}/tools/{slug}/"><span class="brt-small">0{i+1} / {L("FREE","ÜCRETSİZ")}</span><h2>{titles[i]}</h2><p>{descriptions[i]}</p><strong>{L("Open tool","Aracı aç")} →</strong></a>' for i,slug in enumerate(slugs))
     hubbody='<p>'+L('Practical, free tools for research design and quantitative analysis. No account needed.','Araştırma tasarımı ve nicel analiz için pratik, ücretsiz araçlar. Üyelik gerekmez.')+'</p><div class="brt-grid">'+cards+'</div><p class="brt-small">'+L('Calculations run locally in your browser. These educational resources do not replace a full methodological review.','Hesaplamalar tarayıcınızda yapılır. Bu eğitim kaynakları kapsamlı yöntem değerlendirmesinin yerini tutmaz.')+'</p>'
-    bodies=[form('sample',sf,sample_help),form('test',tf),form('alpha',af,ae)]
+    numeric_data=field(L('Numerical observations (one per line)','Sayısal gözlemler (her satıra bir değer)'),'<textarea id="data" required placeholder="1&#10;2&#10;3&#10;4&#10;5"></textarea>')+'<button type="button" id="example">'+L('Load example','Örnek veri yükle')+'</button>'
+    paired_data=field(L('Delimiter','Ayırıcı'),sel('delimiter',[(',',L('Comma (decimal point)','Virgül (ondalık nokta)')),(';',L('Semicolon','Noktalı virgül')),('tab',L('Tab (Excel paste)','Sekme (Excel yapıştırma)'))]))+'<label><input id="header" type="checkbox"> '+L('First row contains headers','İlk satır sütun başlıkları')+'</label>'
+    paired_extra=field(L('Numerical pairs — X, Y','Sayısal çiftler — X, Y'),'<textarea id="data" required placeholder="1,2&#10;2,4&#10;3,6"></textarea>')+'<button type="button" id="example">'+L('Load example','Örnek veri yükle')+'</button>'
+    df=''
+    for g,mean,sd,n in [(1,75,10,30),(2,70,10,30)]:
+        df+=field(L(f'Group {g} mean',f'Grup {g} ortalaması'),inp(f'mean{g}',mean,'step="any" required'))
+        df+=field(L(f'Group {g} sample SD',f'Grup {g} örneklem standart sapması'),inp(f'sd{g}',sd,'min="0" step="any" required'))
+        df+=field(L(f'Group {g} sample size',f'Grup {g} örneklem büyüklüğü'),inp(f'n{g}',n,'min="2" step="1" required'))
+    bodies=[form('sample',sf,sample_help),form('test',tf),form('alpha',af,ae),form('desc','',numeric_data),form('pearson',paired_data,paired_extra),form('cohen',df)]
     template=root/('tr/arastirma/index.html' if tr else 'research/index.html')
     original=template.read_text(encoding='utf-8')
     for idx,route in enumerate(routes):
@@ -139,4 +159,4 @@ for lang,files in [('en',[root/'sitemap.xml']),('tr',[root/'tr/sitemap.xml',root
             for code in ('en','tr','x-default'):
                 ET.SubElement(entry,'{'+xh+'}link',rel='alternate',hreflang=code,href=hosts['tr' if code=='tr' else 'en']+route)
         tree.write(path,encoding='utf-8',xml_declaration=True)
-print('Built eight bilingual research-tool pages and updated both sitemaps.')
+print('Built fourteen bilingual research-tool pages and updated both sitemaps.')
