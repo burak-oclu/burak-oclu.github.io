@@ -233,6 +233,45 @@ def jsonld(doc, key, data, tag=None):
         tag['id'] = key
     tag.string = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
 
+# Each article may opt in to a pair of small local cover assets. JPEG is
+# used for social crawlers; modern browsers select WebP without downloading both.
+COVERS = {
+    '/insights/why-we-advertise-spotify-for-free/': {
+        'en': ('spotify-wrapped-2026-en', 'Spotify Wrapped 2026 on a smartphone, with headphones and notes about music, identity and marketing.'),
+        'tr': ('spotify-wrapped-2026-tr', 'Spotify Wrapped 2026 özeti, kulaklık ve müzik, kimlik, pazarlama notları.'),
+    },
+}
+
+def article_cover(doc, route, lang):
+    spec = COVERS.get(route, {}).get(lang)
+    if not spec:
+        return None
+    stem, alt = spec
+    jpg = '/assets/img/research-covers/' + stem + '.jpg'
+    webp = '/assets/img/research-covers/' + stem + '.webp'
+    # Never publish a broken cover or broken OG URL if the asset upload is incomplete.
+    if not (root / jpg.lstrip('/')).is_file():
+        return None
+    host = en_host if lang == 'en' else tr_host
+    full = host + jpg
+    for key, value in {
+        'og:image': full, 'og:image:secure_url': full, 'og:image:type': 'image/jpeg',
+        'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': alt,
+    }.items():
+        meta(doc, key, value, True)
+    meta(doc, 'twitter:card', 'summary_large_image')
+    meta(doc, 'twitter:image', full)
+    meta(doc, 'twitter:image:alt', alt)
+    note = doc.select_one('.bo-insight .bo-note')
+    if note:
+        picture = doc.new_tag('picture', attrs={'class': 'bo-article-cover'})
+        if (root / webp.lstrip('/')).is_file():
+            picture.append(doc.new_tag('source', attrs={'srcset': webp, 'type': 'image/webp'}))
+        picture.append(doc.new_tag('img', attrs={'src': jpg, 'alt': alt, 'width': '1200',
+            'height': '630', 'decoding': 'async', 'loading': 'eager', 'fetchpriority': 'high'}))
+        note.insert_after(picture)
+    return full
+
 def page_seo(doc, route, lang):
     i = 0 if lang == 'en' else 1
     host = en_host if lang == 'en' else tr_host
@@ -251,6 +290,7 @@ def page_seo(doc, route, lang):
     meta(doc, 'twitter:description', description)
     image = doc.select_one('meta[property="og:image"]')
     if image: meta(doc, 'twitter:image', image['content'])
+    cover_url = article_cover(doc, route, lang)
     doc.select_one('link[rel=canonical]')['href'] = url
     default = doc.head.find('link', attrs={'hreflang':'x-default'})
     if not default:
@@ -274,6 +314,7 @@ def page_seo(doc, route, lang):
         d.update(inLanguage=lang,url=url,mainEntityOfPage=url,isPartOf={'@type':'WebSite','@id':host+'/#website','url':host+'/'},
                  author={'@type':'Person','@id':PERSON_ID,'name':PERSON_NAME,'url':en_host+'/'})
         d['description']=description
+        if cover_url: d['image']=cover_url
         citations=[a['href'] for a in doc.select('.bo-insight ul a[href]') if a['href'].startswith('https://')]
         if citations: d['citation']=list(dict.fromkeys(citations))
         jsonld(doc,'bo-research-schema',d,article)

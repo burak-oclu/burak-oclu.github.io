@@ -120,6 +120,19 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert linkedin.count() == 1
                     expected = 'https://www.linkedin.com/pulse/spotify%C4%B1n-reklam%C4%B1n%C4%B1-neden-%C3%BCcretsiz-yap%C4%B1yoruz-burak-%C3%B6%C3%A7l%C3%BC-5kl8f/' if route.startswith('/tr/') else 'https://www.linkedin.com/pulse/why-do-we-advertise-spotify-free-burak-%C3%B6%C3%A7l%C3%BC-meuff/'
                     assert linkedin.get_attribute('href') == expected
+                    lang = 'tr' if route.startswith('/tr/') else 'en'
+                    jpg = f'/assets/img/research-covers/spotify-wrapped-2026-{lang}.jpg'
+                    webp = f'/assets/img/research-covers/spotify-wrapped-2026-{lang}.webp'
+                    if (root / jpg.lstrip('/')).is_file():
+                        cover = page.locator('.bo-article-cover img')
+                        assert cover.count() == 1 and cover.get_attribute('width') == '1200' and cover.get_attribute('height') == '630'
+                        assert cover.evaluate('el => el.complete && el.naturalWidth === 1200 && el.naturalHeight === 630')
+                        assert page.locator('meta[property="og:image"]').get_attribute('content').endswith(jpg)
+                        assert page.locator('meta[name="twitter:card"]').get_attribute('content') == 'summary_large_image'
+                        assert (root / jpg.lstrip('/')).stat().st_size <= 150000
+                        if (root / webp.lstrip('/')).is_file():
+                            assert (root / webp.lstrip('/')).stat().st_size <= 80000
+                            assert cover.evaluate('el => el.currentSrc').endswith(webp)
                 if route == '/tr/arastirma-notlari/sahte-kargo-mesajlari/':
                     assert page.locator('.bo-insight a[href="https://gonderitakip.ptt.gov.tr/"]').count() == 1
                 if (route.startswith('/insights/') or route.startswith('/tr/arastirma-notlari/')) and route not in ('/insights/', '/tr/arastirma-notlari/'):
