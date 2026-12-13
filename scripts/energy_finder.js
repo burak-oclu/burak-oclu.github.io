@@ -36,6 +36,22 @@ async function loadUnitRates(cards,region,fuel){
  }catch{for(const [,line] of cards)line.textContent="VAT-inclusive unit rates unavailable; check supplier price list.";}
  finally{clearTimeout(timeout);}
 }
+function printComparison(snapshot){
+ const previous=document.getElementById("energy-print-report");if(previous)previous.remove();
+ const report=document.createElement("article");report.id="energy-print-report";
+ add(report,"h1","Ireland Energy Supplier Finder");
+ add(report,"p","burak.ie · Energy tariff comparison · "+snapshot.generated);
+ add(report,"h2","Comparison inputs");
+ add(report,"p",snapshot.inputs.join(" · "));
+ const results=out.cloneNode(true);results.removeAttribute("id");results.removeAttribute("aria-live");
+ for(const el of results.querySelectorAll("button,.energy-print-actions"))el.remove();
+ report.append(results);
+ add(report,"p","Estimates only. Check supplier prices, eligibility, discounts and exit fees before switching. Not a CRU-accredited switching service. Published unit rates may exclude separate contractual discounts.");
+ document.body.append(report);document.body.classList.add("energy-print-mode");
+ const cleanup=()=>{document.body.classList.remove("energy-print-mode");report.remove();};
+ window.addEventListener("afterprint",cleanup,{once:true});
+ try{window.print();}catch{cleanup();}
+}
 function sync(){const fuel=$("fuel").value, meter=$("meter").value;
 $("electricity").disabled=fuel==="gas";$("gas").disabled=fuel==="electricity";
 for(const id of ["meter","profile","night-share","peak-share","weekend-share"])$(id).disabled=fuel==="gas"||(id.includes("share")&&meter==="24h")||(id==="peak-share"&&meter==="day_night");}
@@ -49,6 +65,11 @@ const params=new URLSearchParams({market:"roi",fuel,meter,region,payment:$("paym
 if(fuel!=="gas"){params.set("electricity_kwh",String(v("electricity")));if(meter!=="24h"){params.set("night_share",String(night));params.set("peak_share",String(peak));params.set("weekend_share",String(v("weekend-share")/100));}}
 if(fuel!=="electricity")params.set("gas_kwh",String(v("gas")));
 const current=$("current").value===""?null:v("current");
+const selected=id=>$(id).selectedOptions[0].textContent;
+const snapshot={generated:new Date().toLocaleString("en-IE",{timeZone:"Europe/Dublin"}),inputs:["Fuel: "+selected("fuel"),"Region: "+selected("region"),"Payment: "+selected("payment"),"Results: "+selected("one")]};
+if(fuel!=="gas"){snapshot.inputs.push("Meter: "+selected("meter"),"Electricity: "+v("electricity").toLocaleString("en-IE")+" kWh/year","EV: "+selected("profile"));if(meter!=="24h"){snapshot.inputs.push("Night: "+v("night-share")+"%","Weekend: "+v("weekend-share")+"%");if(meter==="smart")snapshot.inputs.push("Peak: "+v("peak-share")+"%");}}
+if(fuel!=="electricity")snapshot.inputs.push("Gas: "+v("gas").toLocaleString("en-IE")+" kWh/year");
+if(current!==null)snapshot.inputs.push("Current annual cost: "+eur(current));
 button.disabled=true;out.textContent="Retrieving current supplier estimates…";
 const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
 try{
@@ -71,8 +92,11 @@ if(typeof r.exit_fee==="number")add(card,"p","Reported exit fee: "+eur(r.exit_fe
 if(Array.isArray(r.flags)&&r.flags.length)add(card,"p","Provider flags this plan for additional checks; confirm eligibility and price.");
 if(typeof r.source_url==="string")link(card,"View supplier price list",r.source_url);
 }
-void loadUnitRates(rateCards,region,fuel);
+
 if(Array.isArray(data.suppliers_without_result)&&data.suppliers_without_result.length)add(out,"p","Some suppliers did not return an eligible tariff for these inputs. The ranking is limited to returned plans.");
+const actions=document.createElement("div");actions.className="brt-actions energy-print-actions";out.prepend(actions);
+const print=add(actions,"button","Print / Save as PDF");print.type="button";print.disabled=true;print.addEventListener("click",()=>printComparison(snapshot));
+await loadUnitRates(rateCards,region,fuel);print.disabled=false;
 }catch{
 out.replaceChildren();add(out,"strong","Live tariff data is unavailable.");add(out,"p","No prices have been substituted. You can compare directly at the data provider or choose a CRU-accredited site.");
 link(out,"Open Alva Compare","https://www.alvacompare.com/energy/compare");add(out,"p","");link(out,"CRU-accredited comparison websites","https://www.cru.ie/en-ie/consumer-information/switch-supplier/price-comparison-websites/");
