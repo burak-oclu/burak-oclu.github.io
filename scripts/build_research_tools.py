@@ -78,8 +78,8 @@ def render(lang):
     ae=field(L('Data — one respondent per row, one item per column','Veri — her satır bir katılımcı, her sütun bir madde'),'<textarea id="data" required placeholder="1,2,3&#10;2,3,4&#10;3,4,5"></textarea>')+'<button type="button" id="example">'+L('Load example','Örnek veri yükle')+'</button>'
     def form(kind,fields,extra=''):
         return f'<section class="brt-panel"><form id="brt-calc" data-kind="{kind}"><div class="brt-fields">{fields}</div>{extra}<div class="brt-actions"><button type="submit">{L("Find a test","Test öner") if kind=="test" else L("Calculate","Hesapla")}</button><button type="button" id="copy-result">{L("Copy result","Sonucu kopyala")}</button></div></form><div class="brt-result" id="brt-result" aria-live="polite">{L("Your result will appear here.","Sonucunuz burada görünecek.")}</div></section>'
-    cards=[(f'<a class="brt-card" href="{prefix}/tools/{slug}/"><span class="brt-small">0{i+1} / {L("FREE","ÜCRETSİZ")}</span><h2>{titles[i]}</h2><p>{descriptions[i]}</p><strong>{L("Open tool","Aracı aç")} →</strong></a>' for i,slug in enumerate(slugs)]
-    hubbody='<h2>'+L('Research Tools','Araştırma Araçları')+'</h2><div class="brt-grid">'+''.join(cards[:research_count])+'</div><h2>'+L('Everyday Tools — Ireland','Günlük Yaşam Araçları — Türkiye')+'</h2><div class="brt-grid">'+''.join(cards[research_count:])+'</div><p class="brt-small">'+L('Free, no account needed. Calculations run locally; financial results are estimates.','Ücretsiz, üyelik gerekmez. Hesaplamalar tarayıcıda yapılır; finansal sonuçlar tahminidir.')+'</p>'
+    cards=[f'<a class="brt-card" href="{prefix}/tools/{slug}/"><span class="brt-small">{i+1:02d} / {L("FREE","ÜCRETSİZ")}</span><h2>{titles[i]}</h2><p>{descriptions[i]}</p><strong>{L("Open tool","Aracı aç")} →</strong></a>' for i,slug in enumerate(slugs)]
+    hubbody='<h2>'+L('Research Tools','Araştırma Araçları')+'</h2><div class="brt-grid">'+''.join(cards[:research_count])+'</div><h2>'+L('Everyday Tools — Ireland','Günlük Yaşam Araçları — Türkiye')+'</h2><div class="brt-grid">'+''.join(cards[research_count:])+'</div><p class="brt-small">'+L('Free, no account needed. Research and household calculators run locally; energy comparison uses an external data source. Financial results are estimates.','Ücretsiz, üyelik gerekmez. Hesaplamalar tarayıcıda yapılır; finansal sonuçlar tahminidir.')+'</p>'
     numeric_data=field(L('Numerical observations (one per line)','Sayısal gözlemler (her satıra bir değer)'),'<textarea id="data" required placeholder="1&#10;2&#10;3&#10;4&#10;5"></textarea>')+'<button type="button" id="example">'+L('Load example','Örnek veri yükle')+'</button>'
     paired_data=field(L('Delimiter','Ayırıcı'),sel('delimiter',[(',',L('Comma (decimal point)','Virgül (ondalık nokta)')),(';',L('Semicolon','Noktalı virgül')),('tab',L('Tab (Excel paste)','Sekme (Excel yapıştırma)'))]))+'<label><input id="header" type="checkbox"> '+L('First row contains headers','İlk satır sütun başlıkları')+'</label>'
     paired_extra=field(L('Numerical pairs — X, Y','Sayısal çiftler — X, Y'),'<textarea id="data" required placeholder="1,2&#10;2,4&#10;3,6"></textarea>')+'<button type="button" id="example">'+L('Load example','Örnek veri yükle')+'</button>'
@@ -177,6 +177,56 @@ def render(lang):
 
 
 for lang in hosts:render(lang)
+
+# Ireland-only comparison, separate from the localized calculator pairs.
+energy_route='/tools/energy-supplier-finder/'
+energy_title='Ireland Energy Supplier Finder'
+energy_desc='Compare estimated electricity, gas and dual fuel prices using your annual consumption and meter type.'
+hub_path=root/'tools/index.html'
+hub_doc=BeautifulSoup(hub_path.read_text(encoding='utf-8'),'html.parser')
+hub_doc.select('.brt-grid')[-1].append(BeautifulSoup('<a class="brt-card" href="'+energy_route+'"><span class="brt-small">13 / FREE</span><h2>'+energy_title+'</h2><p>'+energy_desc+'</p><strong>Compare tariffs →</strong></a>','html.parser'))
+hub_path.write_text(str(hub_doc),encoding='utf-8')
+doc=BeautifulSoup((root/'tools/electricity-cost/index.html').read_text(encoding='utf-8'),'html.parser')
+target=hosts['en']+energy_route
+doc.title.string=energy_title+' | Dr Dr Burak Öçlü'
+for selector,value in [('meta[name="description"]',energy_desc),('meta[property="og:title"]',energy_title),('meta[property="og:description"]',energy_desc),('meta[property="og:url"]',target),('meta[name="twitter:title"]',energy_title),('meta[name="twitter:description"]',energy_desc)]:
+    for tag in doc.select(selector):tag['content']=value
+doc.select_one('link[rel=canonical]')['href']=target
+for tag in doc.select('link[hreflang]'):
+    if tag['hreflang']=='tr':tag.decompose()
+    else:tag['href']=target
+for tag in doc.select('.bo-lang-options a, .bo-footer a[hreflang]'):
+    if tag.get('hreflang')=='tr':tag['href']=hosts['tr']+'/tools/'
+    elif tag.get('hreflang')=='en':tag['href']=target+'?lang=en'
+doc.select_one('h1').string=energy_title
+heading=doc.select_one('.bo-page-title p')
+if heading:heading.string=energy_desc
+article=doc.select_one('main article')
+article.clear()
+article.append(BeautifulSoup("""<div class="brt">
+<p><a href="/tools/">← Free Online Tools</a></p>
+<p>Find an estimated annual cost based on your own consumption in the Republic of Ireland. Enter annual usage from your bill, not a single month's usage. No account, MPRN, address or bill upload is needed.</p>
+<section class="brt-panel"><form id="energy-form"><div class="brt-fields">
+<label>Fuel<select id="fuel"><option value="electricity">Electricity</option><option value="gas">Gas</option><option value="dual">Electricity and gas</option></select></label>
+<label>Meter type<select id="meter"><option value="24h">24-hour</option><option value="day_night">Day/night</option><option value="smart">Smart meter</option></select></label>
+<label>Standing charge region<select id="region"><option value="urban">Urban</option><option value="rural">Rural</option></select></label>
+<label>Annual electricity (kWh)<input id="electricity" type="number" min="0" max="100000" value="4200" required></label>
+<label>Annual gas (kWh)<input id="gas" type="number" min="0" max="100000" value="11000" required></label>
+<label>Night usage (%)<input id="night-share" type="number" min="0" max="100" step="any" value="30" required></label>
+<label>Peak usage (17:00–19:00, %)<input id="peak-share" type="number" min="0" max="100" step="any" value="10" required></label>
+<label>Weekend usage (%)<input id="weekend-share" type="number" min="0" max="100" step="any" value="28.6" required></label>
+<label>Electric vehicle owner?<select id="profile"><option value="standard">No</option><option value="ev">Yes — include EV plans</option></select></label>
+<label>Payment<select id="payment"><option value="direct_debit">Direct debit</option><option value="other">Other</option><option value="payg">Pay as you go</option></select></label>
+<label>Current annual cost including tax (€), optional<input id="current" type="number" min="0" step="any" placeholder="e.g. 1800"></label>
+<label>Results<select id="one"><option value="true">Cheapest per supplier</option><option value="false">All available plans (up to 100)</option></select></label>
+</div><p class="brt-small">Usage and preferences are sent to the third-party Alva Compare API when you click Compare. No personal identifiers are requested. Your IP address may be visible to the API provider. <a href="https://www.alvacompare.com/privacy">Data provider privacy notice</a>.</p><div class="brt-actions"><button type="submit">Compare energy plans</button></div></form><div id="energy-results" class="brt-result" aria-live="polite">Enter your usage and compare.</div></section>
+<section class="brt-panel"><h2>About these comparisons</h2><p>Tariff data and estimates: <a href="https://www.alvacompare.com/">Alva Compare (alvacompare.com)</a>. Published supplier rates are refreshed by the data provider; this site does not independently verify every tariff. First-year estimates include discounts and cashback where applicable; ongoing costs may differ. Check the supplier's terms, eligibility and exit fees before switching. Smart-meter usage shares are estimates; exact time-of-use billing may differ.</p><p>This is an independent informational tool, not a CRU-accredited comparison website or switching service. Coverage may be incomplete. For accredited alternatives see <a href="https://www.cru.ie/en-ie/consumer-information/switch-supplier/price-comparison-websites/">CRU's list</a> or <a href="https://www.alvacompare.com/energy/compare">Alva Compare</a>.</p></section></div>""",'html.parser'))
+for tag in doc.select('script[src="/assets/js/burak-everyday-tools.js"]'):tag.decompose()
+doc.head.append(doc.new_tag('script',src='/assets/js/burak-energy-finder.js',defer='defer'))
+out=root/energy_route.strip('/')/'index.html'
+out.parent.mkdir(parents=True,exist_ok=True)
+out.write_text(str(doc),encoding='utf-8')
+shutil.copyfile(Path('scripts/energy_finder.js'),root/'assets/js/burak-energy-finder.js')
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'
 xh='http://www.w3.org/1999/xhtml'
 ET.register_namespace('',ns);ET.register_namespace('xhtml',xh)
@@ -191,5 +241,8 @@ for lang,files in [('en',[root/'sitemap.xml']),('tr',[root/'tr/sitemap.xml',root
             ET.SubElement(entry,'{'+ns+'}loc').text=loc
             for code in ('en','tr','x-default'):
                 ET.SubElement(entry,'{'+xh+'}link',rel='alternate',hreflang=code,href=hosts['tr' if code=='tr' else 'en']+route)
+        if lang=='en':
+            entry=ET.SubElement(tree.getroot(),'{'+ns+'}url')
+            ET.SubElement(entry,'{'+ns+'}loc').text=hosts['en']+energy_route
         tree.write(path,encoding='utf-8',xml_declaration=True)
-print('Built twenty-six bilingual tool pages and updated both sitemaps.')
+print('Built twenty-six bilingual tool pages and one Ireland-only energy finder and updated both sitemaps.')

@@ -74,7 +74,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 if route in tool_routes or route in ['/tr'+r for r in tool_routes]:
                     assert page.locator('.brt').count() == 1
                     if route in ('/tools/', '/tr/tools/'):
-                        assert page.locator('.brt-card').count() == 12
+                        assert page.locator('.brt-card').count() == (12 if route.startswith('/tr/') else 13)
                     elif any(route.endswith('/'+s+'/') for s in ["net-salary","mortgage","ev-charging","deposit-interest","electricity-cost","rent-vs-buy"]):
                         assert page.locator('#brt-result strong').count() == 1
                         assert 'Check your inputs' not in page.locator('#brt-result').inner_text()
