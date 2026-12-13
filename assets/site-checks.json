@@ -249,6 +249,46 @@
       "passed": true
     },
     {
+      "route": "/tools/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/sample-size/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/statistical-test/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/cronbach-alpha/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/sample-size/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/statistical-test/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/cronbach-alpha/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/",
       "width": 390,
       "passed": true
@@ -489,6 +529,46 @@
       "passed": true
     },
     {
+      "route": "/tools/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/sample-size/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/statistical-test/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/cronbach-alpha/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/sample-size/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/statistical-test/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/cronbach-alpha/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/",
       "width": 768,
       "passed": true
@@ -729,6 +809,46 @@
       "passed": true
     },
     {
+      "route": "/tools/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/sample-size/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/statistical-test/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/cronbach-alpha/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/sample-size/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/statistical-test/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/cronbach-alpha/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/",
       "width": 1024,
       "passed": true
@@ -969,6 +1089,46 @@
       "passed": true
     },
     {
+      "route": "/tools/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/sample-size/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/statistical-test/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/cronbach-alpha/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/sample-size/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/statistical-test/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/cronbach-alpha/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/",
       "width": 1440,
       "passed": true
@@ -1205,6 +1365,46 @@
     },
     {
       "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/sample-size/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/statistical-test/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/cronbach-alpha/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/sample-size/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/statistical-test/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/cronbach-alpha/",
       "width": 1440,
       "passed": true
     }
