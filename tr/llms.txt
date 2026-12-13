@@ -1,0 +1,56 @@
+# Burak Öçlü
+
+> Burak Öçlü'nün kişisel akademik web sitesi. Araştırma alanları dijital pazarlama, tüketici davranışları, işletme bilgi sistemleri ve video konferans yorgunluğudur.
+
+## Akademik profil ve web sitesi
+
+- [Dr Dr Burak Öçlü](https://www.burak.name.tr/)
+- [Basın dosyası](https://www.burak.name.tr/basin-kiti/)
+- [Dersler](https://www.burak.name.tr/dersler/)
+- [Akademik Gelişmeler](https://www.burak.name.tr/guncellemeler/)
+- [İletişim](https://www.burak.name.tr/iletisim/)
+- [Basın ve Medya](https://www.burak.name.tr/medya/)
+- [Özgeçmiş](https://www.burak.name.tr/ozgecmis/)
+- [Projeler](https://www.burak.name.tr/projeler/)
+
+## Araştırma ve yayınlar
+
+- [Araştırma](https://www.burak.name.tr/arastirma/)
+- [Yayınlar](https://www.burak.name.tr/yayinlar/)
+
+## Ücretsiz çevrimiçi araçlar
+
+- [Ücretsiz Online Araçlar](https://www.burak.name.tr/tools/)
+- [Cohen d Hesaplayıcı](https://www.burak.name.tr/tools/cohens-d/)
+- [Cronbach Alfa Hesaplayıcı](https://www.burak.name.tr/tools/cronbach-alpha/)
+- [Mevduat Faizi Hesaplayıcı](https://www.burak.name.tr/tools/deposit-interest/)
+- [Betimsel İstatistik Hesaplayıcı](https://www.burak.name.tr/tools/descriptive-statistics/)
+- [Elektrik Tüketimi ve Fatura Hesaplayıcı](https://www.burak.name.tr/tools/electricity-cost/)
+- [Elektrikli Araç Şarj Hesaplayıcı](https://www.burak.name.tr/tools/ev-charging/)
+- [Konut Kredisi Hesaplayıcı](https://www.burak.name.tr/tools/mortgage/)
+- [2026 Türkiye Net Maaş Hesaplayıcı](https://www.burak.name.tr/tools/net-salary/)
+- [Pearson Korelasyon Hesaplayıcı](https://www.burak.name.tr/tools/pearson-correlation/)
+- [Kira mı Ev Almak mı Hesaplayıcı](https://www.burak.name.tr/tools/rent-vs-buy/)
+- [Örneklem Büyüklüğü Hesaplayıcı](https://www.burak.name.tr/tools/sample-size/)
+- [İstatistiksel Test Seçici](https://www.burak.name.tr/tools/statistical-test/)
+
+## Araştırma notları
+
+- [Araştırma Notları](https://www.burak.name.tr/arastirma-notlari/)
+- [Evden çalışmak iş stresini azaltır mı?](https://www.burak.name.tr/arastirma-notlari/hibrit-calisma/)
+- [İnternet indirimlerine karşı koymak neden zor olabilir?](https://www.burak.name.tr/arastirma-notlari/internet-indirimleri/)
+- [İş yerinde dijital yorgunluk: İşverenler neyi ölçmeli?](https://www.burak.name.tr/arastirma-notlari/is-yerinde-dijital-yorgunluk/)
+- [Black Friday gerçekten tüketicinin yararına mı?](https://www.burak.name.tr/arastirma-notlari/kara-cuma-ve-tuketici-degeri/)
+- [Ocak Ayında Neden Kendimizin Yeni Bir Versiyonunu Satın Alıyoruz?](https://www.burak.name.tr/arastirma-notlari/ocak-ayi-tuketici-davranislari/)
+- [Almayı planlamadığımız şeyleri neden satın alıyoruz?](https://www.burak.name.tr/arastirma-notlari/plansiz-satin-alma/)
+- [Kargo Beklerken Neden Dolandırıcılığa Daha Açık Olabiliriz?](https://www.burak.name.tr/arastirma-notlari/sahte-kargo-mesajlari/)
+- [Sosyal medya alışveriş kararlarını nasıl değiştiriyor?](https://www.burak.name.tr/arastirma-notlari/sosyal-medya-ve-satin-alma/)
+- [Spotify'ın Reklamını Neden Ücretsiz Yapıyoruz?](https://www.burak.name.tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/)
+- [Süpermarketler bizi neden daha fazla yürütüyor?](https://www.burak.name.tr/arastirma-notlari/supermarket-alisveris-rotalari/)
+- [Görüntülü toplantılar bizi neden yoruyor?](https://www.burak.name.tr/arastirma-notlari/video-toplanti-yorgunlugu/)
+- [Yılbaşı Hediyelerinizi Gerçekte Kim Seçiyor?](https://www.burak.name.tr/arastirma-notlari/yapay-zeka-ve-yilbasi-alisverisi/)
+- [Parasının Tamamını Bugün Ödemek Zorunda Olsaydınız Yine Alır mıydınız?](https://www.burak.name.tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/)
+
+## Diğer dil
+
+- [ English ](https://www.burak.ie/)
