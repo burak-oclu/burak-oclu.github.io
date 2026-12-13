@@ -90,19 +90,25 @@ def render(lang):
         wrapper.append(link)
         article.insert(0 if path==template else len(article.contents),wrapper)
         path.write_text(str(doc),encoding='utf-8')
-    # Also make the tools discoverable in all academic page footers.
+    # Replace Updates in the existing navigation, retaining the archived pages.
     for path in (root/'tr' if tr else root).rglob('index.html'):
         if not tr and path.is_relative_to(root/'tr'):continue
         text=path.read_text(encoding='utf-8')
         if 'bo-footer-inner' not in text:continue
         doc=BeautifulSoup(text,'html.parser')
-        footer=doc.select_one('.bo-footer-inner > div:last-child')
-        if not footer:continue
-        anchor=doc.new_tag('a',href=prefix+'/tools/')
-        anchor.string=hub
-        footer.append(' · ')
-        footer.append(anchor)
+        nav=doc.select_one('#bo-navigation')
+        if not nav:continue
+        old=nav.select_one('a[href="/tr/guncellemeler/"]' if tr else 'a[href="/updates/"]')
+        if not old:continue
+        old['href']=prefix+'/tools/'
+        old.string=L('Tools','Araçlar')
+        old.attrs.pop('aria-current',None)
+        current=path.relative_to(root).as_posix()
+        if current.startswith(('tr/' if tr else '')+'tools/'):
+            for a in nav.select('[aria-current]'):a.attrs.pop('aria-current',None)
+            old['aria-current']='page'
         path.write_text(str(doc),encoding='utf-8')
+
 
 for lang in hosts:render(lang)
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'
