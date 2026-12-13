@@ -156,3 +156,6 @@ html[lang="tr"] .bo-metrics>*,html[lang="tr"] .bo-hero>*,html[lang="tr"] .bo-gri
 
 /* Keep printable CVs and media kits in the existing light palette. */
 @media print{html[data-theme="dark"]{color-scheme:light;--nav:#142438;--ink:#142438;--text:#24374a;--muted:#486581;--accent:#705b38;--link:#284e70;--bg:#f6f7f9;--surface:#fff;--line:#dbe2e9;--ring:#28649a;--max:1080px;--button:#142438;--button-text:#fff}}
+
+/* Research covers reserve space before loading; no JavaScript or extra fonts. */
+.bo-article-cover{display:block;margin:16px 0 24px}.bo-article-cover img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px}
