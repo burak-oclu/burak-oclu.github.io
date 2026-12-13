@@ -99,6 +99,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     if route.startswith('/tr/'):
                         assert body_text.count('öğretim görevlisi') == 1, f'Unexpected Turkish title outside Galway appointment: {route}'
                 if route in ('/', '/tr/'):
+                    assert page.locator('.bo-section + .bo-metrics').evaluate("el => getComputedStyle(el).borderTopWidth === '0px' && getComputedStyle(el.previousElementSibling).borderBottomWidth === '1px'"), 'Duplicate separator above homepage metrics'
                     portrait = page.locator('.bo-portrait img')
                     assert portrait.evaluate('el => el.complete && el.naturalWidth > 0 && el.currentSrc.endsWith(".webp")'), 'Optimized portrait did not load'
                     assert portrait.get_attribute('width') == '840' and portrait.get_attribute('height') == '840'
