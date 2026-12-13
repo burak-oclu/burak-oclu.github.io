@@ -20,7 +20,7 @@ TR_ROUTES = {
     "/insights/digital-fatigue-at-work/": "/arastirma-notlari/is-yerinde-dijital-yorgunluk/",
     "/insights/online-discounts/": "/arastirma-notlari/internet-indirimleri/",
     "/insights/supermarket-shopping-paths/": "/arastirma-notlari/supermarket-alisveris-rotalari/",
-    "/insights/black-friday-consumer-value/": "/arastirma-notlari/black-friday-ve-tuketici-degeri/",
+    "/insights/black-friday-consumer-value/": "/arastirma-notlari/kara-cuma-ve-tuketici-degeri/",
     "/insights/ai-christmas-shopping/": "/arastirma-notlari/yapay-zeka-ve-yilbasi-alisverisi/",
     "/insights/january-consumer-behaviour/": "/arastirma-notlari/ocak-ayi-tuketici-davranislari/",
     "/insights/christmas-instalment-shopping/": "/arastirma-notlari/yilbasi-ve-taksitli-alisveris/",
