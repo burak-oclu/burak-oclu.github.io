@@ -99,7 +99,18 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     if route.startswith('/tr/'):
                         assert body_text.count('öğretim görevlisi') == 1, f'Unexpected Turkish title outside Galway appointment: {route}'
                 if route in ('/', '/tr/'):
-                    assert page.locator('.bo-portrait img').evaluate('el => el.complete && el.naturalWidth >= 800'), 'Portrait did not load at expected resolution'
+                    portrait = page.locator('.bo-portrait img')
+                    assert portrait.evaluate('el => el.complete && el.naturalWidth > 0 && el.currentSrc.endsWith(".webp")'), 'Optimized portrait did not load'
+                    assert portrait.get_attribute('width') == '840' and portrait.get_attribute('height') == '840'
+                    from urllib.parse import urlsplit
+                    from PIL import Image
+                    chosen = root / urlsplit(portrait.evaluate('el => el.currentSrc')).path.lstrip('/')
+                    with Image.open(chosen) as im:
+                        assert im.format == 'WEBP' and im.size in ((420,420),(840,840))
+                        assert chosen.stat().st_size <= (40000 if im.width == 420 else 100000)
+                    assert page.locator('#bo-home-css').count() == 1
+                    assert page.locator('link[rel="stylesheet"][href*="academic-style-v8.css"]').count() == 0
+                    assert 'burak-profile-hd.svg' not in portrait.get_attribute('src')
                     assert page.locator('.bo-portrait').evaluate("el => getComputedStyle(el).overflow === 'hidden' && getComputedStyle(el).borderTopLeftRadius === '18px'"), 'Portrait crop or shape incorrect'
                     assert '100+' in page.locator('.bo-metrics').inner_text()
                 if route in ('/', '/tr/'):

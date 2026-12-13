@@ -493,19 +493,38 @@ LANGUAGE_JS = r"""
     });
   });
   if (preference === 'en' || !turkish) return;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1800);
-  fetch('/cdn-cgi/trace', {cache:'no-store', credentials:'omit', signal:controller.signal})
-    .then(response => response.ok ? response.text() : '')
-    .then(trace => {
-      if (!manual && !controller.signal.aborted && /^loc=TR\s*$/m.test(trace)) {
-        const target = new URL(turkish.href);
-        target.hash = location.hash;
-        location.replace(target.href);
-      }
-    })
-    .catch(() => {})
-    .finally(() => clearTimeout(timer));
+  const regionKey = 'burak-region-v1';
+  const redirect = country => {
+    if (!manual && country === 'TR') {
+      const target = new URL(turkish.href);
+      target.hash = location.hash;
+      location.replace(target.href);
+    }
+  };
+  let region;
+  try { region = sessionStorage.getItem(regionKey); } catch {}
+  if (region) { redirect(region); return; }
+  const lookup = () => {
+    if (manual) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    fetch('/cdn-cgi/trace', {cache:'no-store', credentials:'omit', signal:controller.signal})
+      .then(response => response.ok ? response.text() : '')
+      .then(trace => {
+        const country = trace.match(/^loc=([A-Z]{2})\s*$/m)?.[1];
+        if (!country || controller.signal.aborted) return;
+        try { sessionStorage.setItem(regionKey, country); } catch {}
+        redirect(country);
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  };
+  const afterLoad = () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(lookup, {timeout: 1000});
+    else setTimeout(lookup, 0);
+  };
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, {once:true});
 })();
 """
 def add_language_picker(doc, route, lang):
@@ -542,6 +561,85 @@ def add_language_picker(doc, route, lang):
     assert len(doc.select('.bo-lang-options a')) == 2
     assert len(doc.select('.bo-footer a[hreflang]')) == 1
 
+
+# Preserve the original portrait's square SVG viewBox, but deliver real raster
+# images at the resolution needed by the screen. Keep the original SVG for
+# media downloads and other existing references.
+from PIL import Image, features
+from io import BytesIO
+from base64 import b64decode
+from xml.etree import ElementTree as PortraitET
+from hashlib import sha256
+
+def prepare_portrait():
+    assert features.check('webp'), 'Pillow WebP encoder is required'
+    source = root / 'assets/img/burak-profile-hd.svg'
+    raw = source.read_bytes()
+    svg = PortraitET.fromstring(raw)
+    embedded = svg.find('{http://www.w3.org/2000/svg}image')
+    assert embedded is not None
+    data = embedded.attrib['{http://www.w3.org/1999/xlink}href']
+    assert data.startswith('data:image/jpeg;base64,')
+    x, y, w, h = map(int, svg.attrib['viewBox'].split())
+    with Image.open(BytesIO(b64decode(data.split(',', 1)[1]))) as original:
+        assert original.size == (int(embedded.attrib['width']), int(embedded.attrib['height']))
+        assert w == h and x >= 0 and y >= 0 and x+w <= original.width and y+h <= original.height
+        crop = original.convert('RGB').crop((x, y, x+w, y+h))
+    token = sha256(raw + b'portrait-webp-v1').hexdigest()[:12]
+    prefix = 'assets/img/burak-portrait-' + token
+    files = {}
+    for size, limit in ((420, 40000), (840, 100000)):
+        image = crop.resize((size, size), Image.Resampling.LANCZOS)
+        webp = root / f'{prefix}-{size}.webp'
+        for quality in (84, 80, 76, 72, 68):
+            image.save(webp, 'WEBP', quality=quality, method=6)
+            if webp.stat().st_size <= limit:
+                break
+        assert webp.stat().st_size <= limit, f'Portrait exceeds transfer budget: {webp}'
+        files[size] = '/' + f'{prefix}-{size}.webp'
+        print(f'Portrait {size}px: {webp.stat().st_size} bytes')
+    jpeg = root / f'{prefix}-840.jpg'
+    crop.resize((840,840), Image.Resampling.LANCZOS).save(jpeg, 'JPEG', quality=84, optimize=True, progressive=True)
+    files['jpeg'] = '/' + f'{prefix}-840.jpg'
+    return files
+
+PORTRAIT = prepare_portrait()
+HOME_CSS = (root / 'assets/css/academic-style-v8.css').read_text(encoding='utf-8')
+assert '</style' not in HOME_CSS.lower() and 'url(' not in HOME_CSS.lower(), 'Homepage CSS must not contain external dependencies'
+
+def optimize_home(doc, route, lang):
+    # Use a supported raster format for the generic social preview, while
+    # article-specific covers take precedence and keep their original URLs.
+    host = en_host if lang == 'en' else tr_host
+    if route not in COVERS:
+        image = host + PORTRAIT['jpeg']
+        meta(doc, 'og:image', image, True)
+        meta(doc, 'twitter:image', image)
+        meta(doc, 'og:image:type', 'image/jpeg', True)
+        meta(doc, 'og:image:width', '840', True)
+        meta(doc, 'og:image:height', '840', True)
+    if route != '/':
+        return
+    img = doc.select_one('.bo-portrait img')
+    assert img is not None
+    img['src'] = PORTRAIT[840]
+    img['srcset'] = f"{PORTRAIT[420]} 420w, {PORTRAIT[840]} 840w"
+    img['sizes'] = '(max-width: 680px) 234px, 292px'
+    img['decoding'] = 'async'
+    img['fetchpriority'] = 'high'
+    # Inline this small, dependency-free stylesheet on the landing page only.
+    # Keeping it in its existing position preserves the cascade, both themes,
+    # print styles, and the no-JavaScript appearance.
+    stylesheet = next((tag for tag in doc.select('link[rel="stylesheet"]') if '/assets/css/academic-style-v8.css' in tag.get('href','')), None)
+    assert stylesheet is not None
+    style = doc.new_tag('style', id='bo-home-css')
+    style.string = HOME_CSS
+    stylesheet.replace_with(style)
+    schema = doc.select_one('#bo-profile-schema')
+    if schema:
+        data = json.loads(schema.string)
+        data['mainEntity']['image'] = en_host + PORTRAIT['jpeg']
+        schema.string = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
 
 for route in routes:
     path = root / route.strip('/') / 'index.html'
@@ -640,6 +738,8 @@ for route in routes:
     page_seo(tr,route,'tr')
     add_language_picker(english,route,'en')
     add_language_picker(tr,route,'tr')
+    optimize_home(english,route,'en')
+    optimize_home(tr,route,'tr')
     finalize_cover_metadata(english,route,'en')
     finalize_cover_metadata(tr,route,'tr')
     path.write_text(str(english),encoding='utf-8')
