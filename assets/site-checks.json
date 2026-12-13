@@ -124,6 +124,11 @@
       "passed": true
     },
     {
+      "route": "/insights/why-we-advertise-spotify-for-free/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 320,
       "passed": true
@@ -235,6 +240,11 @@
     },
     {
       "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
       "width": 320,
       "passed": true
     },
@@ -354,6 +364,11 @@
       "passed": true
     },
     {
+      "route": "/insights/why-we-advertise-spotify-for-free/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 390,
       "passed": true
@@ -465,6 +480,11 @@
     },
     {
       "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
       "width": 390,
       "passed": true
     },
@@ -584,6 +604,11 @@
       "passed": true
     },
     {
+      "route": "/insights/why-we-advertise-spotify-for-free/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 768,
       "passed": true
@@ -695,6 +720,11 @@
     },
     {
       "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
       "width": 768,
       "passed": true
     },
@@ -814,6 +844,11 @@
       "passed": true
     },
     {
+      "route": "/insights/why-we-advertise-spotify-for-free/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1024,
       "passed": true
@@ -925,6 +960,11 @@
     },
     {
       "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
       "width": 1024,
       "passed": true
     },
@@ -1044,6 +1084,11 @@
       "passed": true
     },
     {
+      "route": "/insights/why-we-advertise-spotify-for-free/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1440,
       "passed": true
@@ -1155,6 +1200,11 @@
     },
     {
       "route": "/tr/insights/christmas-delivery-scam-messages/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/insights/why-we-advertise-spotify-for-free/",
       "width": 1440,
       "passed": true
     }
