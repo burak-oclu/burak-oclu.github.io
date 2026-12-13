@@ -117,18 +117,37 @@
     });
   });
   if (preference === 'en' || !turkish) return;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1800);
-  fetch('/cdn-cgi/trace', {cache:'no-store', credentials:'omit', signal:controller.signal})
-    .then(response => response.ok ? response.text() : '')
-    .then(trace => {
-      if (!manual && !controller.signal.aborted && /^loc=TR\s*$/m.test(trace)) {
-        const target = new URL(turkish.href);
-        target.hash = location.hash;
-        location.replace(target.href);
-      }
-    })
-    .catch(() => {})
-    .finally(() => clearTimeout(timer));
+  const regionKey = 'burak-region-v1';
+  const redirect = country => {
+    if (!manual && country === 'TR') {
+      const target = new URL(turkish.href);
+      target.hash = location.hash;
+      location.replace(target.href);
+    }
+  };
+  let region;
+  try { region = sessionStorage.getItem(regionKey); } catch {}
+  if (region) { redirect(region); return; }
+  const lookup = () => {
+    if (manual) return;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    fetch('/cdn-cgi/trace', {cache:'no-store', credentials:'omit', signal:controller.signal})
+      .then(response => response.ok ? response.text() : '')
+      .then(trace => {
+        const country = trace.match(/^loc=([A-Z]{2})\s*$/m)?.[1];
+        if (!country || controller.signal.aborted) return;
+        try { sessionStorage.setItem(regionKey, country); } catch {}
+        redirect(country);
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  };
+  const afterLoad = () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(lookup, {timeout: 1000});
+    else setTimeout(lookup, 0);
+  };
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, {once:true});
 })();
 </script></body> </html>
