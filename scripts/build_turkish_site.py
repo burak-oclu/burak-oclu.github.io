@@ -290,6 +290,32 @@ COVERS = {
     },
 }
 
+def finalize_cover_metadata(doc, route, lang):
+    """Emit one authoritative social cover after all localization and SEO work."""
+    spec = COVERS.get(route, {}).get(lang)
+    if not spec:
+        return
+    stem, alt = spec
+    path = '/assets/img/research-covers/' + stem + '.jpg'
+    if not (root / path.lstrip('/')).is_file():
+        return
+    full = (en_host if lang == 'en' else tr_host) + path
+    properties = {
+        'og:image': full, 'og:image:secure_url': full, 'og:image:type': 'image/jpeg',
+        'og:image:width': '1200', 'og:image:height': '630', 'og:image:alt': alt,
+    }
+    names = {'twitter:card': 'summary_large_image', 'twitter:image': full,
+             'twitter:image:alt': alt}
+    for key, value in {**properties, **names}.items():
+        for tag in list(doc.find_all('meta')):
+            if tag.get('property') == key or tag.get('name') == key:
+                tag.decompose()
+        attr = 'property' if key in properties else 'name'
+        doc.head.append(doc.new_tag('meta', attrs={attr: key, 'content': value}))
+    serialized = BeautifulSoup(str(doc), 'html.parser')
+    assert [tag.get('content') for tag in serialized.select('meta[property="og:image"]')] == [full], f'Invalid final cover metadata: {route} {lang}'
+    print(f'Cover SEO: {lang} {route} -> {full}')
+
 def article_cover(doc, route, lang):
     spec = COVERS.get(route, {}).get(lang)
     if not spec:
@@ -614,6 +640,8 @@ for route in routes:
     page_seo(tr,route,'tr')
     add_language_picker(english,route,'en')
     add_language_picker(tr,route,'tr')
+    finalize_cover_metadata(english,route,'en')
+    finalize_cover_metadata(tr,route,'tr')
     path.write_text(str(english),encoding='utf-8')
     out=root / 'tr' / turkish_route(route).strip('/') / 'index.html'
     out.parent.mkdir(parents=True,exist_ok=True)

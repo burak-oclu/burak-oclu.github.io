@@ -127,7 +127,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         cover = page.locator('.bo-article-cover img')
                         assert cover.count() == 1 and cover.get_attribute('width') == '1200' and cover.get_attribute('height') == '630'
                         assert cover.evaluate('el => el.complete && el.naturalWidth === 1200 && el.naturalHeight === 630')
-                        assert page.locator('meta[property="og:image"]').get_attribute('content').endswith(jpg)
+                        actual_og = page.locator('meta[property="og:image"]').evaluate_all("els => els.map(el => el.getAttribute('content'))")
+                        assert actual_og == [('https://www.burak.name.tr' if lang == 'tr' else 'https://www.burak.ie') + jpg], f'OG image mismatch on {route}: {actual_og!r}; expected {jpg}'
                         assert page.locator('meta[name="twitter:card"]').get_attribute('content') == 'summary_large_image'
                         assert (root / jpg.lstrip('/')).stat().st_size <= 150000
                         if (root / webp.lstrip('/')).is_file():
@@ -148,7 +149,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                             cover = page.locator('.bo-article-cover img')
                             assert cover.count() == 1 and cover.get_attribute('width') == '1200' and cover.get_attribute('height') == '630'
                             assert cover.evaluate('el => el.complete && el.naturalWidth === 1200 && el.naturalHeight === 630')
-                            assert page.locator('meta[property="og:image"]').get_attribute('content').endswith(jpg)
+                            actual_og = page.locator('meta[property="og:image"]').evaluate_all("els => els.map(el => el.getAttribute('content'))")
+                            assert actual_og == [('https://www.burak.name.tr' if lang == 'tr' else 'https://www.burak.ie') + jpg], f'OG image mismatch on {route}: {actual_og!r}; expected {jpg}'
                             assert (root / jpg.lstrip('/')).stat().st_size <= 150000
                             if (root / webp.lstrip('/')).is_file():
                                 assert (root / webp.lstrip('/')).stat().st_size <= 80000
