@@ -31,9 +31,11 @@
 - [Konut Kredisi Hesaplayıcı](https://www.burak.name.tr/tools/mortgage/)
 - [2026 Türkiye Net Maaş Hesaplayıcı](https://www.burak.name.tr/tools/net-salary/)
 - [Pearson Korelasyon Hesaplayıcı](https://www.burak.name.tr/tools/pearson-correlation/)
+- [Ücretsiz Atıf ve Kaynakça Tutarlılık Kontrolü](https://www.burak.name.tr/tools/reference-consistency-checker/)
 - [Kira mı Ev Almak mı Hesaplayıcı](https://www.burak.name.tr/tools/rent-vs-buy/)
 - [Örneklem Büyüklüğü Hesaplayıcı](https://www.burak.name.tr/tools/sample-size/)
 - [İstatistiksel Test Seçici](https://www.burak.name.tr/tools/statistical-test/)
+- [Ücretsiz Ödev Kelime Dağılımı Planlayıcı](https://www.burak.name.tr/tools/word-count-planner/)
 
 ## Bilgi Merkezi rehberleri
 

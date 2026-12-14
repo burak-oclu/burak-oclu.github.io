@@ -319,6 +319,16 @@
       "passed": true
     },
     {
+      "route": "/tools/reference-consistency-checker/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tools/word-count-planner/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 320,
       "passed": true
@@ -385,6 +395,16 @@
     },
     {
       "route": "/tr/tools/apa7-citation-generator/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/reference-consistency-checker/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/word-count-planner/",
       "width": 320,
       "passed": true
     },
@@ -769,6 +789,16 @@
       "passed": true
     },
     {
+      "route": "/tools/reference-consistency-checker/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tools/word-count-planner/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 390,
       "passed": true
@@ -835,6 +865,16 @@
     },
     {
       "route": "/tr/tools/apa7-citation-generator/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/reference-consistency-checker/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/word-count-planner/",
       "width": 390,
       "passed": true
     },
@@ -1219,6 +1259,16 @@
       "passed": true
     },
     {
+      "route": "/tools/reference-consistency-checker/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tools/word-count-planner/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 768,
       "passed": true
@@ -1285,6 +1335,16 @@
     },
     {
       "route": "/tr/tools/apa7-citation-generator/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/reference-consistency-checker/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/word-count-planner/",
       "width": 768,
       "passed": true
     },
@@ -1669,6 +1729,16 @@
       "passed": true
     },
     {
+      "route": "/tools/reference-consistency-checker/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tools/word-count-planner/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 1024,
       "passed": true
@@ -1735,6 +1805,16 @@
     },
     {
       "route": "/tr/tools/apa7-citation-generator/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/reference-consistency-checker/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/word-count-planner/",
       "width": 1024,
       "passed": true
     },
@@ -2119,6 +2199,16 @@
       "passed": true
     },
     {
+      "route": "/tools/reference-consistency-checker/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tools/word-count-planner/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/tools/",
       "width": 1440,
       "passed": true
@@ -2185,6 +2275,16 @@
     },
     {
       "route": "/tr/tools/apa7-citation-generator/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/reference-consistency-checker/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/tools/word-count-planner/",
       "width": 1440,
       "passed": true
     },

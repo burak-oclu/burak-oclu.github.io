@@ -33,9 +33,11 @@
 - [Mortgage Calculator](https://www.burak.ie/tools/mortgage/)
 - [Ireland Net Salary Calculator 2026](https://www.burak.ie/tools/net-salary/)
 - [Pearson Correlation Calculator](https://www.burak.ie/tools/pearson-correlation/)
+- [Free Reference Consistency Checker](https://www.burak.ie/tools/reference-consistency-checker/)
 - [Rent vs Buy Calculator](https://www.burak.ie/tools/rent-vs-buy/)
 - [Sample Size Calculator](https://www.burak.ie/tools/sample-size/)
 - [Statistical Test Selector](https://www.burak.ie/tools/statistical-test/)
+- [Free Assignment Word Count Planner](https://www.burak.ie/tools/word-count-planner/)
 
 ## Knowledge Hub guides
 
