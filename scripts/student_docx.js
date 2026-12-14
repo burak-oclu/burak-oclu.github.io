@@ -46,9 +46,9 @@ const direct=(root,tag)=>root&&Array.from(root.children).find(x=>x.namespaceURI=
 const val=(node,key="val")=>node?.getAttributeNS(W,key)||"";
 function xml(text){if(!text||/<!DOCTYPE|<!ENTITY/i.test(text))fail();const d=new DOMParser().parseFromString(text,"application/xml");if(d.getElementsByTagName("parsererror").length)fail();return d;}
 function normalizeHeading(s){return String(s).normalize("NFC").trim().replace(/^(?:(?:chapter|bölüm)\s+)?\d+(?:\.\d+)*[.)\-:]?\s+/iu,"").replace(/[:.]\s*$/,"").trim().toLowerCase().replace(/i\u0307/g,"i").replace(/ı/g,"i");}
-const refHead=s=>/^(references|reference list|bibliography|works cited|kaynakça|kaynaklar|referanslar|referans listesi|kullanılan kaynaklar)$/iu.test(normalizeHeading(s));
+const refHead=s=>/^(references|reference list|bibliography|works cited|kaynakça|kaynaklar|referanslar|referans listesi|kullanilan kaynaklar)$/iu.test(normalizeHeading(s));
 const appendixHead=s=>/^(appendix|appendices|appendix\s+[a-z0-9]+|ekler|ek\s+[a-z0-9]+)(?:\s*[:.\-–].*)?$/iu.test(normalizeHeading(s));
-const commonHead=s=>/^(introduction|background|literature review|methodology|methods|results|findings|discussion|conclusion|conclusions|abstract|executive summary|recommendations|giriş|özet|literatür taraması|yöntem|metodoloji|bulgular|tartışma|sonuç|öneriler|analiz|analysis)$/iu.test(normalizeHeading(s));
+const commonHead=s=>/^(introduction|background|literature review|methodology|methods|results|findings|discussion|conclusion|conclusions|abstract|executive summary|recommendations|giriş|özet|literatür taramasi|yöntem|metodoloji|bulgular|tartişma|sonuç|öneriler|analiz|analysis)$/iu.test(normalizeHeading(s));
 function paragraphs(doc,styles){
  const styleMap=new Map();
  if(styles)for(const st of nodes(xml(styles),"style")){
