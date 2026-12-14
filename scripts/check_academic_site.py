@@ -271,6 +271,43 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
             assert page.locator('#pub-list .bo-paper:visible').count() >= 14
             assert not errors, f'Browser errors at {width}px: {errors}'
             page.close()
+        # Exercise real DOCX import (deflated XML), local-only, on both languages.
+        import io, zipfile
+        from playwright.sync_api import expect
+        def docx_fixture():
+            data=io.BytesIO()
+            ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+            def p(text,heading=False):
+                return '<w:p>'+('<w:pPr><w:pStyle w:val="Heading1"/></w:pPr>' if heading else '')+'<w:r><w:t>'+text+'</w:t></w:r></w:p>'
+            body=p('Introduction',True)+p('Research (Smith, 2022).')+p('Discussion',True)+p('More evidence today.')+p('References',True)+p('Smith, J. (2022). Example.')+p('Appendix A',True)+p('Extra material.')
+            with zipfile.ZipFile(data,'w',zipfile.ZIP_DEFLATED) as z:
+                z.writestr('word/document.xml',f'<w:document xmlns:w="{ns}"><w:body>{body}</w:body></w:document>')
+            return {'name':'fixture.docx','mimeType':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','buffer':data.getvalue()}
+        for prefix in ('','/tr'):
+            for slug,kind in [('reference-consistency-checker','rcc'),('word-count-planner','wcp')]:
+                p=browser.new_page(viewport={'width':390,'height':844})
+                p.goto(url+prefix+'/tools/'+slug+'/',wait_until='load')
+                p.context.set_offline(True)
+                p.locator('#'+kind+'-file').set_input_files(docx_fixture())
+                if kind=='rcc':
+                    expect(p.locator('#rcc-text')).to_have_value('Introduction\nResearch (Smith, 2022).\nDiscussion\nMore evidence today.\nAppendix A\nExtra material.')
+                    expect(p.locator('#rcc-refs')).to_have_value('Smith, J. (2022). Example.')
+                    p.locator('#rcc-form').evaluate('el => el.requestSubmit()')
+                    expect(p.locator('#rcc-n0')).to_have_text('1')
+                else:
+                    expect(p.locator('#wcp-document')).to_be_visible()
+                    expect(p.locator('#wcp-doc-total')).to_contain_text('8')
+                    expect(p.locator('#wcp-doc-sections .stu-doc-row')).to_have_count(3)
+                    p.locator('#wcp-exclude-refs').uncheck()
+                    expect(p.locator('#wcp-doc-sections .stu-doc-row')).to_have_count(4)
+                    p.locator('#wcp-exclude-refs').check()
+                    p.locator('#wcp-use-sections').evaluate('el => el.click()')
+                    expect(p.locator('#wcp-sections .stu-actual')).to_have_count(3)
+                    assert p.locator('#wcp-sum').inner_text()=='100%'
+                    p.locator('#wcp-clear-file').evaluate('el => el.click()')
+                    expect(p.locator('#wcp-document')).to_be_hidden()
+                p.context.set_offline(False)
+                p.close()
         # Check analytics opt-in, rejection and withdrawal without sending real data.
         for consent_route, expected_gtm in [('/', 'GTM-TSTRQ4VH'), ('/tr/', 'GTM-MF633TQN')]:
             consent_page = browser.new_page()

@@ -100,10 +100,32 @@ const $=id=>document.getElementById(id),tr=document.documentElement.lang==="tr",
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const download=(text,name)=>{const u=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"})),a=el("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 async function copy(text,status){try{await navigator.clipboard.writeText(text);status.textContent=L("Copied.","Kopyalandı.");}catch{status.textContent=L("Clipboard unavailable; use Download.","Pano kullanılamıyor; İndir seçeneğini kullanın.");}}
+function bindDocx(inputId,statusId,onLoad,onRemove){
+ const input=$(inputId),state=$(statusId);let generation=0;
+ const cancel=()=>{generation++;input.value="";state.textContent="";};
+ input.addEventListener("change",async()=>{
+  const file=input.files?.[0],g=++generation;if(!file)return;
+  state.textContent=L("Reading document locally…","Dosya yerel olarak okunuyor…");
+  try{
+   if(file.size>20*1024*1024)throw Error("TOO_LARGE");
+   const ps=await window.BurakDocx.read(file);
+   if(g!==generation)return;
+   const msg=onLoad(ps);
+   state.textContent=msg||L("Document read. Review the extracted text.","Dosya okundu. Çıkarılan metni inceleyin.");
+  }catch(e){if(g!==generation)return;input.value="";state.textContent=e.message==="TOO_LARGE"?L("Choose a DOCX no larger than 20 MB.","20 MB veya daha küçük bir DOCX seçin."):e.message==="UNSUPPORTED_BROWSER"?L("Update your browser or paste the text manually.","Tarayıcınızı güncelleyin veya metni elle yapıştırın."):L("This file could not be read. Use an unencrypted .docx with editable text.","Dosya okunamadı. Şifrelenmemiş, düzenlenebilir metin içeren bir .docx kullanın.");}
+ });
+ return ()=>{cancel();if(onRemove)onRemove();};
+}
 if($("rcc-form")){
  const status=$("rcc-status"),labels={matched:L("Matching author and year","Yazar ve yıl eşleşiyor"),ambiguous:L("Multiple possible references","Birden fazla olası kaynak"),year:L("Possible year mismatch","Olası yıl uyuşmazlığı"),authors:L("Review author names / et al.","Yazar adları / et al. kontrolü"),missing:L("No matching reference detected","Eşleşen kaynak bulunamadı")};
  let report="";
  function reset(){report="";$("rcc-output").hidden=true;status.textContent="";}
+ const removeDoc=bindDocx("rcc-file","rcc-file-status",ps=>{
+  const parts=window.BurakDocx.splitReferences(ps);
+  if(parts.body.length>300000||parts.refs.length>150000) return L("Document exceeds the checker text limits; paste a smaller section. Existing text was kept.","Belge kontrol sınırlarını aşıyor; daha küçük bir bölüm yapıştırın. Mevcut metin korundu.");
+  $("rcc-text").value=parts.body;$("rcc-refs").value=parts.refs;reset();
+  return parts.found?L("Text and references separated. Check both fields before running the review.","Metin ve kaynakça ayrıldı. Kontrolden önce iki alanı da inceleyin."):L("No reference heading found. Move the reference list into the second field manually.","Kaynakça başlığı bulunamadı. Kaynakçayı ikinci alana elle taşıyın.");
+ });
  const name=r=>r.author+" ("+r.year+")";
  function show(r){
   const dest=$("rcc-detail");dest.replaceChildren();
@@ -125,29 +147,43 @@ if($("rcc-form")){
  }
  $("rcc-form").addEventListener("submit",e=>{e.preventDefault();const a=$("rcc-text").value,b=$("rcc-refs").value;reset();if(!a.trim()||!b.trim()){status.textContent=L("Enter both texts.","Her iki metni de girin.");return;}if(a.length>300000||b.length>150000){status.textContent=L("Review a smaller section.","Daha küçük bölümleri kontrol edin.");return;}show(audit(a,b));});
  for(const id of ["rcc-text","rcc-refs"])$(id).addEventListener("input",reset);
- $("rcc-example").addEventListener("click",()=>{$("rcc-text").value=L("Digital marketing affects behaviour (Smith, 2022). Jones (2021) highlights trust. Related research (Brown, 2023) supports this.","Dijital pazarlama davranışı etkiler (Smith, 2022). Jones (2021) güveni vurgular. İlgili araştırma (Brown, 2023) bu görüşü destekler.");$("rcc-refs").value="Smith, J. (2022). Digital marketing strategies.\nJones, M. (2020). Consumer trust.\nWilson, A. (2019). Consumer psychology.";reset();status.textContent=L("Fictional example loaded.","Kurgusal örnek yüklendi.");});
- $("rcc-clear").addEventListener("click",()=>{$("rcc-form").reset();reset();$("rcc-text").focus();});
+ $("rcc-example").addEventListener("click",()=>{removeDoc();$("rcc-text").value=L("Digital marketing affects behaviour (Smith, 2022). Jones (2021) highlights trust. Related research (Brown, 2023) supports this.","Dijital pazarlama davranışı etkiler (Smith, 2022). Jones (2021) güveni vurgular. İlgili araştırma (Brown, 2023) bu görüşü destekler.");$("rcc-refs").value="Smith, J. (2022). Digital marketing strategies.\nJones, M. (2020). Consumer trust.\nWilson, A. (2019). Consumer psychology.";reset();status.textContent=L("Fictional example loaded.","Kurgusal örnek yüklendi.");});
+ $("rcc-clear").addEventListener("click",()=>{removeDoc();$("rcc-form").reset();reset();$("rcc-text").focus();});
  $("rcc-copy").addEventListener("click",()=>copy(report,status));$("rcc-download").addEventListener("click",()=>download(report,"reference-review.txt"));
 }
 if($("wcp-form")){
- const status=$("wcp-status"),list=$("wcp-sections");let report="";
+ const status=$("wcp-status"),list=$("wcp-sections");let report="",documentParagraphs=null,imported=false;
+ const nfDoc=new Intl.NumberFormat(tr?"tr-TR":"en-IE");
+ function docSections(){return window.BurakDocx.sections(documentParagraphs||[],$("wcp-exclude-refs").checked,L("Unheaded text","Başlıksız metin"));}
+ function preview(){
+  const ss=docSections(),dest=$("wcp-doc-sections");dest.replaceChildren();
+  $("wcp-doc-total").textContent=L("Current document word count (estimate): ","Belgenin mevcut kelime sayısı (tahmini): ")+nfDoc.format(ss.reduce((a,s)=>a+s.count,0));
+  for(const s of ss){const row=el("div",undefined,"stu-doc-row");row.append(el("span",s.name),el("strong",nfDoc.format(s.count)));dest.append(row);}
+  $("wcp-use-sections").disabled=!ss.length||ss.length>100;
+ }
+ const clearDoc=bindDocx("wcp-file","wcp-file-status",ps=>{documentParagraphs=ps;$("wcp-document").hidden=false;if(imported)load();preview();return L("Document read locally. Review the detected sections below.","Dosya yerel olarak okundu. Aşağıdaki tespit edilen bölümleri inceleyin.");},()=>{documentParagraphs=null;$("wcp-document").hidden=true;if(imported)load();});
+ $("wcp-clear-file").addEventListener("click",clearDoc);
+ $("wcp-exclude-refs").addEventListener("change",()=>{if(imported)load();preview();});
+ $("wcp-use-sections").addEventListener("click",()=>{const ss=docSections();if(!ss.length||ss.length>100)return;imported=true;list.replaceChildren();const weights=allocate(100,ss.map(()=>100/ss.length));ss.forEach((s,i)=>addRow(s.name,weights[i],i,s.count));update();});
  function update(){
   report="";$("wcp-copy").disabled=true;$("wcp-download").disabled=true;$("wcp-result").hidden=true;status.textContent="";
   const rows=[...list.querySelectorAll(".stu-word-row")],total=Number($("wcp-total").value),weights=rows.map(r=>r.querySelector(".stu-weight").value.trim()===""?NaN:Number(r.querySelector(".stu-weight").value));
   const sum=weights.reduce((a,b)=>a+b,0);$("wcp-sum").textContent=Number.isFinite(sum)?sum.toLocaleString(tr?"tr-TR":"en-IE",{maximumFractionDigits:2})+"%":"—";
   let words;try{words=allocate(total,weights);}catch{status.textContent=L("Enter a whole word limit and make the section percentages add up to 100%.","Tam sayı kelime sınırı girin ve bölüm oranlarını toplam %100 yapın.");rows.forEach(r=>{r.querySelector("output").textContent="—";r.querySelector("progress").value=0;});return;}
   const nf=new Intl.NumberFormat(tr?"tr-TR":"en-IE");const lines=[];
-  rows.forEach((r,i)=>{const label=r.querySelector(".stu-name").value.trim()||L("Section ","Bölüm ")+(i+1);r.querySelector("output").textContent=nf.format(words[i]);r.querySelector("progress").value=weights[i];lines.push(label+": "+nf.format(words[i])+" "+L("words","kelime")+" ("+weights[i]+"%)");});
+  rows.forEach((r,i)=>{const label=r.querySelector(".stu-name").value.trim()||L("Section ","Bölüm ")+(i+1);r.querySelector("output").textContent=nf.format(words[i]);r.querySelector("progress").value=weights[i];let line=label+": "+nf.format(words[i])+" "+L("words","kelime")+" ("+weights[i]+"%)";
+   if(r.dataset.actual!==undefined){const actual=Number(r.dataset.actual),diff=actual-words[i],node=r.querySelector(".stu-actual");const result=diff<0?L("Below target by ","Hedefin altında: ")+nf.format(-diff):diff>0?L("Above target by ","Hedefin üzerinde: ")+nf.format(diff):L("On target","Hedefe eşit");node.textContent=L("Current: ","Mevcut: ")+nf.format(actual)+" · "+result;node.className="stu-actual "+(diff<0?"stu-short":diff>0?"stu-over":"stu-equal");line+=" — "+node.textContent;}lines.push(line);});
   const tol=Number($("wcp-tolerance").value),summary=nf.format(total)+" "+L("words","kelime");$("wcp-target").textContent=summary;
   $("wcp-range").textContent=tol?L("Illustrative permitted range (only if your brief allows it): ","Örnek izin verilen aralık (yalnızca yönerge izin veriyorsa): ")+nf.format(Math.ceil(total*(1-tol/100)))+" – "+nf.format(Math.floor(total*(1+tol/100))):L("No tolerance assumed.","Tolerans varsayılmadı.");
   $("wcp-result").hidden=false;report=summary+"\n"+lines.join("\n")+"\n"+$("wcp-range").textContent;
   $("wcp-copy").disabled=false;$("wcp-download").disabled=false;
  }
- function load(){list.replaceChildren();presets[$("wcp-type").value].forEach((p,i)=>{
+ function addRow(label,share,i,actual){
   const row=el("div",undefined,"stu-word-row"),name=el("input",undefined,"stu-name"),weight=el("input",undefined,"stu-weight"),out=el("output","—"),bar=el("progress");
-  name.value=p[tr?1:0];name.setAttribute("aria-label",L("Section name ","Bölüm adı ")+(i+1));weight.type="number";weight.min="0";weight.max="100";weight.step="0.5";weight.value=p[2];weight.setAttribute("aria-label",L("Percentage for section ","Bölüm yüzdesi ")+(i+1));bar.max=100;bar.setAttribute("aria-label",L("Section share","Bölüm payı"));
-  row.append(name,weight,out,bar);list.append(row);
- });update();}
+  name.value=label;name.setAttribute("aria-label",L("Section name ","Bölüm adı ")+(i+1));weight.type="number";weight.min="0";weight.max="100";weight.step="0.5";weight.value=share;weight.setAttribute("aria-label",L("Percentage for section ","Bölüm yüzdesi ")+(i+1));bar.max=100;bar.setAttribute("aria-label",L("Section share","Bölüm payı"));
+  row.append(name,weight,out,bar);if(actual!==undefined){row.dataset.actual=String(actual);row.append(el("span","","stu-actual"));}list.append(row);
+ }
+ function load(){imported=false;list.replaceChildren();presets[$("wcp-type").value].forEach((p,i)=>addRow(p[tr?1:0],p[2],i));update();}
  list.addEventListener("input",update);$("wcp-total").addEventListener("input",update);$("wcp-type").addEventListener("change",load);$("wcp-tolerance").addEventListener("change",update);$("wcp-reset").addEventListener("click",load);
  $("wcp-form").addEventListener("submit",e=>{e.preventDefault();update();});$("wcp-copy").addEventListener("click",()=>copy(report,status));$("wcp-download").addEventListener("click",()=>download(report,"word-count-plan.txt"));load();
 }
