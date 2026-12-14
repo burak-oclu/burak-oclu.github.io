@@ -14,9 +14,9 @@ function parseRef(raw){
   if(!t||/^(references|reference list|bibliography|kaynakça|kaynaklar)$/iu.test(t))continue;
   const m=new RegExp("\\(("+yp+")(?:,\\s*[^()]*)?\\)","iu").exec(t);
   if(m&&m.index>0&&m.index<300){
-   const author=t.slice(0,m.index).trim().replace(/\.$/,"");
+   const author=t.slice(0,m.index).trim();
    const names=[...author.matchAll(new RegExp("(?:^|,\\s*|&\\s*|…\\s*)("+surname+"),\\s*\\p{Lu}\\.","gu"))].map(x=>norm(x[1]));
-   const person=names.length>0,org=norm(author.replace(/\s*\[[^\]]+\]$/,""));
+   const person=names.length>0,org=norm(author.replace(/\s*\[[^\]]+\]$/,"").replace(/\.$/,""));
    const explicit=/\[([^\]]+)\]$/.exec(author);
    const acronym=org.split(/\s+/).filter(w=>!/^(of|the|and|for|in|ve|ile)$/i.test(w)).map(w=>w[0]).join("");
    current={line:i+1,text:t,author,names:person?names:[org],person,year:yn(m[1]),aliases:person?[]:[explicit?norm(explicit[1]):"",acronym].filter(v=>v.length>=2),etal:author.includes("…")};
