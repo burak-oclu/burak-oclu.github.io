@@ -14,7 +14,7 @@ en_routes.append('/media/')
 all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/']
 from academic_routes import TR_ROUTES, turkish_route
 assert set(all_routes) == set(TR_ROUTES)
-tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/', '/tools/net-salary/', '/tools/mortgage/', '/tools/ev-charging/', '/tools/deposit-interest/', '/tools/electricity-cost/', '/tools/rent-vs-buy/', '/tools/apa7-citation-generator/']
+tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/', '/tools/net-salary/', '/tools/mortgage/', '/tools/ev-charging/', '/tools/deposit-interest/', '/tools/electricity-cost/', '/tools/rent-vs-buy/', '/tools/apa7-citation-generator/', '/tools/reference-consistency-checker/', '/tools/word-count-planner/']
 routes = all_routes + ['/tr'+turkish_route(r) for r in all_routes] + tool_routes + ['/tr'+r for r in tool_routes]
 knowledge_routes = ['/knowledge/', '/knowledge/research-methods/', '/knowledge/research-methods/sample-size/', '/knowledge/digital-marketing/', '/knowledge/digital-marketing/pricing-psychology/', '/knowledge/digital-wellbeing/', '/knowledge/digital-wellbeing/videoconferencing-fatigue/', '/tr/bilgi-merkezi/', '/tr/bilgi-merkezi/arastirma-yontemleri/', '/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/', '/tr/bilgi-merkezi/dijital-pazarlama/', '/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/', '/tr/bilgi-merkezi/dijital-yorgunluk/', '/tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/']
 routes += knowledge_routes
@@ -76,7 +76,22 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 if route in tool_routes or route in ['/tr'+r for r in tool_routes]:
                     assert page.locator('.brt').count() == 1
                     if route in ('/tools/', '/tr/tools/'):
-                        assert page.locator('.brt-card').count() == (13 if route.startswith('/tr/') else 14)
+                        assert page.locator('.brt-card').count() == (15 if route.startswith('/tr/') else 16)
+                    elif route.endswith('/reference-consistency-checker/'):
+                        page.locator('#rcc-example').evaluate('el => el.click()')
+                        page.locator('#rcc-form').evaluate('el => el.requestSubmit()')
+                        assert page.locator('#rcc-n0').inner_text() == '1'
+                        assert page.locator('#rcc-n1').inner_text() == '1'
+                        assert page.locator('#rcc-n2').inner_text() == '1'
+                        assert page.locator('#rcc-n3').inner_text() == '1'
+                    elif route.endswith('/word-count-planner/'):
+                        page.locator('#wcp-type').select_option('report')
+                        assert page.locator('#wcp-sum').inner_text() == '100%'
+                        assert page.locator('.stu-word-row output').first.inner_text() == '250'
+                        page.locator('.stu-weight').first.fill('15')
+                        assert not page.locator('#wcp-result').is_visible()
+                        page.locator('#wcp-reset').evaluate('el => el.click()')
+                        assert page.locator('#wcp-result').is_visible()
                     elif route.endswith('/apa7-citation-generator/'):
                         page.locator('#apa-example').evaluate('el => el.click()')
                         page.locator('#apa-output').wait_for(state='visible')

@@ -119,6 +119,8 @@ jobs:
           python scripts/build_research_tools.py _site
           node scripts/test_apa7.cjs
           python scripts/build_apa7.py _site
+          node scripts/test_student_tools.cjs
+          python scripts/build_student_tools.py _site
           python scripts/build_knowledge.py _site
           python scripts/build_geo.py build _site
       - name: Check responsive layout and navigation
