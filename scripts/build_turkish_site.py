@@ -9,7 +9,7 @@ from html import escape
 from urllib.parse import urlsplit
 
 root = Path(sys.argv[1])
-routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/')
+routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/')
 assert set(TR_ROUTES) == set(routes), 'Every bilingual page needs an explicit Turkish URL'
 assert len(set(TR_ROUTES.values())) == len(routes), 'Duplicate Turkish URLs'
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
@@ -195,19 +195,35 @@ SEO.update({
   ]
 })
 SEO.update({"/insights/why-we-advertise-spotify-for-free/": ["Why Do We Advertise Spotify for Free? | Burak Öçlü","Spotify'ın Reklamını Neden Ücretsiz Yapıyoruz? | Burak Öçlü","How Spotify Wrapped 2026 turns personal data, consumer identity and social sharing into a powerful digital marketing campaign.","Spotify Wrapped 2026 üzerinden tüketici kimliğini, kişisel verilerin pazarlamadaki rolünü ve gönüllü marka tanıtımını inceliyoruz."]})
+SEO.update({
+  "/insights/free-returns-and-consumer-behaviour/": [
+    "Why Free Returns Make Us Buy More | Burak Öçlü",
+    "Ücretsiz İade Neden Daha Fazla Alışveriş Yapmamıza Yol Açıyor? | Burak Öçlü",
+    "How generous return policies influence online purchasing decisions and the environmental cost of clothing returns.",
+    "Ücretsiz iadenin internetten satın alma kararlarımıza etkisi ve giyim ürünlerinin iadesinin çevresel sonuçları."
+  ],
+  "/insights/is-zoom-fatigue-still-a-thing/": [
+    "Is Zoom Fatigue Still a Thing? | Burak Öçlü",
+    "Zoom Yorgunluğu Hâlâ Var mı? | Burak Öçlü",
+    "What recent research tells us about videoconferencing fatigue, camera use and the design of online meetings.",
+    "Video konferans yorgunluğu, kamera kullanımı ve çevrim içi toplantıların düzenlenmesine ilişkin güncel araştırmalar."
+  ]
+})
 assert set(SEO) == set(routes), "Every bilingual page must have metadata"
 PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/free-returns-and-consumer-behaviour/': ('/research/#behaviour', '/insights/christmas-instalment-shopping/', '/insights/online-discounts/'),
+    '/insights/is-zoom-fatigue-still-a-thing/': ('/research/#fatigue', '/insights/video-meeting-fatigue/', '/insights/digital-fatigue-at-work/'),
     '/insights/why-we-advertise-spotify-for-free/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/'),
-    '/insights/christmas-instalment-shopping/': ('/research/#behaviour', '/insights/online-discounts/', '/insights/christmas-delivery-scam-messages/'),
+    '/insights/christmas-instalment-shopping/': ('/research/#behaviour', '/insights/free-returns-and-consumer-behaviour/', '/insights/online-discounts/', '/insights/christmas-delivery-scam-messages/'),
     '/insights/christmas-delivery-scam-messages/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/christmas-instalment-shopping/'),
     '/insights/ai-christmas-shopping/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/january-consumer-behaviour/'),
     '/insights/january-consumer-behaviour/': ('/research/#behaviour', '/insights/impulse-buying/', '/insights/ai-christmas-shopping/'),
     '/insights/supermarket-shopping-paths/': ('/research/#behaviour', '/insights/impulse-buying/', '/insights/black-friday-consumer-value/'),
     '/insights/black-friday-consumer-value/': ('/research/#behaviour', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/'),
-    '/insights/video-meeting-fatigue/': ('/research/#fatigue', '/insights/digital-fatigue-at-work/', '/insights/hybrid-working/'),
+    '/insights/video-meeting-fatigue/': ('/research/#fatigue', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/digital-fatigue-at-work/', '/insights/hybrid-working/'),
     '/insights/digital-fatigue-at-work/': ('/research/#fatigue', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/'),
     '/insights/hybrid-working/': ('/research/#fatigue', '/insights/video-meeting-fatigue/', '/insights/digital-fatigue-at-work/'),
     '/insights/impulse-buying/': ('/research/#behaviour', '/insights/online-discounts/', '/insights/social-media-purchasing/'),
@@ -236,6 +252,14 @@ def jsonld(doc, key, data, tag=None):
 # Each article may opt in to a pair of small local cover assets. JPEG is
 # used for social crawlers; modern browsers select WebP without downloading both.
 COVERS = {
+    '/insights/free-returns-and-consumer-behaviour/': {
+        'en': ('free-returns-and-consumer-behaviour-en', "An open parcel containing a folded sweater, illustrating online shopping and free returns."),
+        'tr': ('free-returns-and-consumer-behaviour-tr', "İnternetten alışveriş ve ücretsiz iadeyi anlatan, içinde katlanmış kazak bulunan açık kargo kutusu."),
+    },
+    '/insights/is-zoom-fatigue-still-a-thing/': {
+        'en': ('is-zoom-fatigue-still-a-thing-en', "A person at a dimly lit desk attending a video meeting on a laptop."),
+        'tr': ('is-zoom-fatigue-still-a-thing-tr', "Loş ışıklı bir çalışma masasında dizüstü bilgisayardan video konferansa katılan kişi."),
+    },
     '/insights/video-meeting-fatigue/': {
         'en': ('video-meeting-fatigue-en', "Laptop showing a video meeting; why do video meetings leave us tired?"),
         'tr': ('video-meeting-fatigue-tr', "Video konferans ekranı; video konferanslar neden bizi yoruyor?"),
@@ -417,8 +441,8 @@ def page_seo(doc, route, lang):
         section.append(items)
         doc.select_one('main > article').append(section)
     if route=='/research/':
-        for fragment, targets in {'fatigue':('/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
-                                  'behaviour':('/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
+        for fragment, targets in {'fatigue':('/insights/is-zoom-fatigue-still-a-thing/','/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
+                                  'behaviour':('/insights/free-returns-and-consumer-behaviour/','/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
                                   'marketing':('/insights/why-we-advertise-spotify-for-free/', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/')}.items():
             section=doc.find(id=fragment)
             if not section: continue

@@ -25,7 +25,9 @@ TR_ROUTES = {
     "/insights/january-consumer-behaviour/": "/arastirma-notlari/ocak-ayi-tuketici-davranislari/",
     "/insights/christmas-instalment-shopping/": "/arastirma-notlari/yilbasi-ve-taksitli-alisveris/",
     "/insights/christmas-delivery-scam-messages/": "/arastirma-notlari/sahte-kargo-mesajlari/",
-    "/insights/why-we-advertise-spotify-for-free/": "/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/"
+    "/insights/why-we-advertise-spotify-for-free/": "/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
+    "/insights/free-returns-and-consumer-behaviour/": "/arastirma-notlari/ucretsiz-iade-ve-tuketici-davranislari/",
+    "/insights/is-zoom-fatigue-still-a-thing/": "/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
 }
 
 def turkish_route(route):
