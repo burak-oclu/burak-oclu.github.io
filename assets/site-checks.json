@@ -129,6 +129,16 @@
       "passed": true
     },
     {
+      "route": "/insights/free-returns-and-consumer-behaviour/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/is-zoom-fatigue-still-a-thing/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 320,
       "passed": true
@@ -245,6 +255,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/ucretsiz-iade-ve-tuketici-davranislari/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
       "width": 320,
       "passed": true
     },
@@ -599,6 +619,16 @@
       "passed": true
     },
     {
+      "route": "/insights/free-returns-and-consumer-behaviour/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/is-zoom-fatigue-still-a-thing/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 390,
       "passed": true
@@ -715,6 +745,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/ucretsiz-iade-ve-tuketici-davranislari/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
       "width": 390,
       "passed": true
     },
@@ -1069,6 +1109,16 @@
       "passed": true
     },
     {
+      "route": "/insights/free-returns-and-consumer-behaviour/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/is-zoom-fatigue-still-a-thing/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 768,
       "passed": true
@@ -1185,6 +1235,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/ucretsiz-iade-ve-tuketici-davranislari/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
       "width": 768,
       "passed": true
     },
@@ -1539,6 +1599,16 @@
       "passed": true
     },
     {
+      "route": "/insights/free-returns-and-consumer-behaviour/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/is-zoom-fatigue-still-a-thing/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1024,
       "passed": true
@@ -1655,6 +1725,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/ucretsiz-iade-ve-tuketici-davranislari/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
       "width": 1024,
       "passed": true
     },
@@ -2009,6 +2089,16 @@
       "passed": true
     },
     {
+      "route": "/insights/free-returns-and-consumer-behaviour/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/is-zoom-fatigue-still-a-thing/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1440,
       "passed": true
@@ -2125,6 +2215,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/ucretsiz-iade-ve-tuketici-davranislari/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
       "width": 1440,
       "passed": true
     },
