@@ -139,6 +139,16 @@
       "passed": true
     },
     {
+      "route": "/insights/subscription-cancellation/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/after-hours-work-messages/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 320,
       "passed": true
@@ -265,6 +275,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/abonelik-iptali/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
       "width": 320,
       "passed": true
     },
@@ -629,6 +649,16 @@
       "passed": true
     },
     {
+      "route": "/insights/subscription-cancellation/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/after-hours-work-messages/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 390,
       "passed": true
@@ -755,6 +785,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/abonelik-iptali/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
       "width": 390,
       "passed": true
     },
@@ -1119,6 +1159,16 @@
       "passed": true
     },
     {
+      "route": "/insights/subscription-cancellation/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/after-hours-work-messages/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 768,
       "passed": true
@@ -1245,6 +1295,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/abonelik-iptali/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
       "width": 768,
       "passed": true
     },
@@ -1609,6 +1669,16 @@
       "passed": true
     },
     {
+      "route": "/insights/subscription-cancellation/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/after-hours-work-messages/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1024,
       "passed": true
@@ -1735,6 +1805,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/abonelik-iptali/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
       "width": 1024,
       "passed": true
     },
@@ -2099,6 +2179,16 @@
       "passed": true
     },
     {
+      "route": "/insights/subscription-cancellation/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/after-hours-work-messages/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1440,
       "passed": true
@@ -2225,6 +2315,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/abonelik-iptali/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
       "width": 1440,
       "passed": true
     },

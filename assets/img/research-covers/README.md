@@ -17,3 +17,5 @@ Each bilingual research note has one cover per language, with a WebP for modern 
 - `january-consumer-behaviour-{en,tr}.{jpg,webp}`
 - `christmas-instalment-shopping-{en,tr}.{jpg,webp}`
 - `christmas-delivery-scam-messages-{en,tr}.{jpg,webp}`
+- `subscription-cancellation-{en,tr}.{jpg,webp}`
+- `after-hours-work-messages-{en,tr}.{jpg,webp}`
