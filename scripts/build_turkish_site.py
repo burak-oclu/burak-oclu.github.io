@@ -9,7 +9,7 @@ from html import escape
 from urllib.parse import urlsplit
 
 root = Path(sys.argv[1])
-routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/')
+routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/')
 assert set(TR_ROUTES) == set(routes), 'Every bilingual page needs an explicit Turkish URL'
 assert len(set(TR_ROUTES.values())) == len(routes), 'Duplicate Turkish URLs'
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
@@ -209,11 +209,27 @@ SEO.update({
     "Video konferans yorgunluğu, kamera kullanımı ve çevrim içi toplantıların düzenlenmesine ilişkin güncel araştırmalar."
   ]
 })
+SEO.update({
+  "/insights/subscription-cancellation/": [
+    "Why Is Cancelling a Subscription Harder Than Joining? | Burak Öçlü",
+    "Abone Olmak Bir Dakika, İptal Etmek Neden Bu Kadar Zor? | Burak Öçlü",
+    "How deceptive digital design influences subscription decisions, customer retention and the EU’s proposed Digital Fairness Act.",
+    "Dijital tasarımın abonelik kararları, müşteri sadakati ve Avrupa Birliği'nin yeni dijital adalet düzenlemesi teklifi üzerindeki etkisi."
+  ],
+  "/insights/after-hours-work-messages/": [
+    "When the Working Day Ends, Why Are We Still Working? | Burak Öçlü",
+    "Mesai Bitiyor, Peki İş Neden Bitmiyor? | Burak Öçlü",
+    "Research on workplace telepressure, after-hours messages, employee expectations and the right to disconnect.",
+    "Mesai dışında iş mesajlarına cevap verme baskısı, kurum kültürü ve işle bağlantıyı kesebilme üzerine araştırmalar."
+  ]
+})
 assert set(SEO) == set(routes), "Every bilingual page must have metadata"
 PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/subscription-cancellation/': ('/research/#marketing', '/insights/online-discounts/', '/insights/free-returns-and-consumer-behaviour/'),
+    '/insights/after-hours-work-messages/': ('/research/#fatigue', '/insights/digital-fatigue-at-work/', '/insights/hybrid-working/'),
     '/insights/free-returns-and-consumer-behaviour/': ('/research/#behaviour', '/insights/christmas-instalment-shopping/', '/insights/online-discounts/'),
     '/insights/is-zoom-fatigue-still-a-thing/': ('/research/#fatigue', '/insights/video-meeting-fatigue/', '/insights/digital-fatigue-at-work/'),
     '/insights/why-we-advertise-spotify-for-free/': ('/research/#marketing', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/'),
@@ -252,6 +268,14 @@ def jsonld(doc, key, data, tag=None):
 # Each article may opt in to a pair of small local cover assets. JPEG is
 # used for social crawlers; modern browsers select WebP without downloading both.
 COVERS = {
+    '/insights/subscription-cancellation/': {
+        'en': ('subscription-cancellation-en', "A smartphone showing account settings, illustrating the difficulty of cancelling digital subscriptions."),
+        'tr': ('subscription-cancellation-tr', "Dijital abonelik iptallerinin zorluğunu anlatan, hesap ayarları açık bir akıllı telefon."),
+    },
+    '/insights/after-hours-work-messages/': {
+        'en': ('after-hours-work-messages-en', "A lit smartphone beside a closed laptop at a dining table in the evening, illustrating after-hours work messages."),
+        'tr': ('after-hours-work-messages-tr', "Akşam yemek masasında kapalı dizüstü bilgisayarın yanında ekranı aydınlanan telefon; mesai sonrası iş mesajları."),
+    },
     '/insights/free-returns-and-consumer-behaviour/': {
         'en': ('free-returns-and-consumer-behaviour-en', "An open parcel containing a folded sweater, illustrating online shopping and free returns."),
         'tr': ('free-returns-and-consumer-behaviour-tr', "İnternetten alışveriş ve ücretsiz iadeyi anlatan, içinde katlanmış kazak bulunan açık kargo kutusu."),
@@ -441,9 +465,9 @@ def page_seo(doc, route, lang):
         section.append(items)
         doc.select_one('main > article').append(section)
     if route=='/research/':
-        for fragment, targets in {'fatigue':('/insights/is-zoom-fatigue-still-a-thing/','/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
+        for fragment, targets in {'fatigue':('/insights/after-hours-work-messages/','/insights/is-zoom-fatigue-still-a-thing/','/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
                                   'behaviour':('/insights/free-returns-and-consumer-behaviour/','/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
-                                  'marketing':('/insights/why-we-advertise-spotify-for-free/', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/')}.items():
+                                  'marketing':('/insights/subscription-cancellation/', '/insights/why-we-advertise-spotify-for-free/', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/')}.items():
             section=doc.find(id=fragment)
             if not section: continue
             label=doc.new_tag('p',attrs={'class':'bo-note'})

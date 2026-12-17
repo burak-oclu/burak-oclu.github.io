@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path(sys.argv[1]).resolve()
 en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
 en_routes.append('/media/')
-all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/']
+all_routes = en_routes + ['/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/']
 from academic_routes import TR_ROUTES, turkish_route
 assert set(all_routes) == set(TR_ROUTES)
 tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/', '/tools/net-salary/', '/tools/mortgage/', '/tools/ev-charging/', '/tools/deposit-interest/', '/tools/electricity-cost/', '/tools/rent-vs-buy/', '/tools/apa7-citation-generator/', '/tools/reference-consistency-checker/', '/tools/word-count-planner/']
@@ -182,12 +182,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     prefix = '/tr' if route == '/tr/' else ''
                     archive = '/insights/' if not prefix else turkish_route('/insights/')
                     assert page.locator(f'.bo-hero a[href="{prefix}{archive}"]').count() == 1
-                    for slug in ('free-returns-and-consumer-behaviour', 'is-zoom-fatigue-still-a-thing'):
+                    for slug in ('subscription-cancellation', 'after-hours-work-messages'):
                         article_route = f'/insights/{slug}/'
                         if prefix: article_route = turkish_route(article_route)
                         assert page.locator(f'.bo-card[href="{prefix}{article_route}"]').count() == 1
                 if route in ('/insights/', '/tr/arastirma-notlari/'):
-                    assert page.locator('.bo-grid .bo-card').count() == 15
+                    assert page.locator('.bo-grid .bo-card').count() == 17
+                    for slug in ('subscription-cancellation', 'after-hours-work-messages'):
+                        target = f'/insights/{slug}/'
+                        if route.startswith('/tr/'): target = '/tr' + turkish_route(target)
+                        assert page.locator(f'.bo-grid .bo-card[href="{target}"]').count() == 1
                 if route == '/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/':
                     assert '6.000 tl' in body_text and '€120' not in body_text
                     assert page.locator('.bo-insight a[href="https://doi.org/10.33437/ksusbd.739952"]').count() == 1
@@ -221,7 +225,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         stem = 'spotify-wrapped-2026' if slug == 'why-we-advertise-spotify-for-free' else slug
                         jpg = f'/assets/img/research-covers/{stem}-{lang}.jpg'
                         webp = f'/assets/img/research-covers/{stem}-{lang}.webp'
-                        if slug in ('free-returns-and-consumer-behaviour', 'is-zoom-fatigue-still-a-thing'):
+                        if slug in ('free-returns-and-consumer-behaviour', 'is-zoom-fatigue-still-a-thing', 'subscription-cancellation', 'after-hours-work-messages'):
                             assert (root / jpg.lstrip('/')).is_file() and (root / webp.lstrip('/')).is_file(), f'Missing new localized cover: {route}'
                         if (root / jpg.lstrip('/')).is_file():
                             cover = page.locator('.bo-article-cover img')

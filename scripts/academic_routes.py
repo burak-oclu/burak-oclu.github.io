@@ -28,6 +28,8 @@ TR_ROUTES = {
     "/insights/why-we-advertise-spotify-for-free/": "/arastirma-notlari/spotify-reklamini-neden-ucretsiz-yapiyoruz/",
     "/insights/free-returns-and-consumer-behaviour/": "/arastirma-notlari/ucretsiz-iade-ve-tuketici-davranislari/",
     "/insights/is-zoom-fatigue-still-a-thing/": "/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
+    "/insights/subscription-cancellation/": "/arastirma-notlari/abonelik-iptali/",
+    "/insights/after-hours-work-messages/": "/arastirma-notlari/mesai-disinda-is-mesajlari/",
 }
 
 def turkish_route(route):

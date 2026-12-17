@@ -382,3 +382,10 @@ Is Zoom Fatigue Still a Thing?|Zoom Yorgunluğu Hâlâ Var mı?
 What recent research tells us about videoconferencing fatigue, camera use and the design of online meetings.|Video konferans yorgunluğu, kamera kullanımı ve çevrim içi toplantıların düzenlenmesine ilişkin güncel araştırmalar.
 What studies from 2025 and 2026 tell us about exhaustion, adaptation and online meeting practices.|2025 ve 2026 araştırmaları ışığında video toplantılar, yorgunluk ve teknolojiye uyum.
 Research note · 15 December 2026|Araştırma yazısı · 15 Aralık 2026
+Why Is Cancelling a Subscription Harder Than Joining?|Abone Olmak Bir Dakika, İptal Etmek Neden Bu Kadar Zor?
+How deceptive digital design influences subscription decisions, customer retention and the EU’s proposed Digital Fairness Act.|Dijital tasarımın abonelik kararları, müşteri sadakati ve Avrupa Birliği'nin yeni dijital adalet düzenlemesi teklifi üzerindeki etkisi.
+How subscription design can shape consumer choices, and what the EU’s Digital Fairness Act proposal could change.|Abonelik tasarımlarının tüketici kararları üzerindeki etkisi ve AB'nin yeni düzenleme teklifinin getirebileceği değişiklikler.
+When the Working Day Ends, Why Are We Still Working?|Mesai Bitiyor, Peki İş Neden Bitmiyor?
+Research on workplace telepressure, after-hours messages, employee expectations and the right to disconnect.|Mesai dışında iş mesajlarına cevap verme baskısı, kurum kültürü ve işle bağlantıyı kesebilme üzerine araştırmalar.
+Why employees feel pressure to respond to work messages after hours, and what organisations can learn from recent research.|Çalışanlar mesai dışında iş mesajlarına neden cevap verme baskısı hissediyor? Güncel araştırmalar kurumlara ne söylüyor?
+Research note · 17 December 2026|Araştırma yazısı · 17 Aralık 2026
