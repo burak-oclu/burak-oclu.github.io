@@ -30,6 +30,8 @@ TR_ROUTES = {
     "/insights/is-zoom-fatigue-still-a-thing/": "/arastirma-notlari/zoom-yorgunlugu-hala-var-mi/",
     "/insights/subscription-cancellation/": "/arastirma-notlari/abonelik-iptali/",
     "/insights/after-hours-work-messages/": "/arastirma-notlari/mesai-disinda-is-mesajlari/",
+    "/insights/buy-now-pay-later-consumer-behaviour/": "/arastirma-notlari/taksitli-alisveris-tuketici-davranisi/",
+    "/insights/discount-psychology-reference-prices/": "/arastirma-notlari/indirim-psikolojisi/",
 }
 
 def turkish_route(route):

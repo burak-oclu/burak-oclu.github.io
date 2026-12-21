@@ -9,7 +9,7 @@ from html import escape
 from urllib.parse import urlsplit
 
 root = Path(sys.argv[1])
-routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/')
+routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/')
 assert set(TR_ROUTES) == set(routes), 'Every bilingual page needs an explicit Turkish URL'
 assert len(set(TR_ROUTES.values())) == len(routes), 'Duplicate Turkish URLs'
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
@@ -223,11 +223,27 @@ SEO.update({
     "Mesai dışında iş mesajlarına cevap verme baskısı, kurum kültürü ve işle bağlantıyı kesebilme üzerine araştırmalar."
   ]
 })
+SEO.update({
+  "/insights/buy-now-pay-later-consumer-behaviour/": [
+    "Buy now, pay later: When the payment becomes part of the purchase decision | Burak Öçlü",
+    "Taksitli alışveriş satın alma kararlarımızı nasıl etkiliyor? | Burak Öçlü",
+    "How the presentation of instalments influences perceived prices, product choices and consumer behaviour at checkout.",
+    "Ödeme ekranında taksitlerin sunuluş biçimi, fiyat algımızı ve alışveriş tercihlerimizi nasıl etkiliyor?"
+  ],
+  "/insights/discount-psychology-reference-prices/": [
+    "What does a 50% discount actually tell us? | Burak Öçlü",
+    "Yüzde 50 indirim gerçekten avantajlı bir alışveriş yaptığımız anlamına mı geliyor? | Burak Öçlü",
+    "Why reference prices and personalised promotions can influence perceived value, even when the final price is not the best offer.",
+    "Referans fiyatlar ve kişiye özel kampanyalar, ödediğimiz tutarı ve avantaj algımızı nasıl farklılaştırıyor?"
+  ]
+})
 assert set(SEO) == set(routes), "Every bilingual page must have metadata"
 PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/buy-now-pay-later-consumer-behaviour/': ('/research/#behaviour', '/insights/christmas-instalment-shopping/', '/insights/free-returns-and-consumer-behaviour/'),
+    '/insights/discount-psychology-reference-prices/': ('/research/#behaviour', '/insights/black-friday-consumer-value/', '/insights/online-discounts/'),
     '/insights/subscription-cancellation/': ('/research/#marketing', '/insights/online-discounts/', '/insights/free-returns-and-consumer-behaviour/'),
     '/insights/after-hours-work-messages/': ('/research/#fatigue', '/insights/digital-fatigue-at-work/', '/insights/hybrid-working/'),
     '/insights/free-returns-and-consumer-behaviour/': ('/research/#behaviour', '/insights/christmas-instalment-shopping/', '/insights/online-discounts/'),
@@ -466,7 +482,7 @@ def page_seo(doc, route, lang):
         doc.select_one('main > article').append(section)
     if route=='/research/':
         for fragment, targets in {'fatigue':('/insights/after-hours-work-messages/','/insights/is-zoom-fatigue-still-a-thing/','/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
-                                  'behaviour':('/insights/free-returns-and-consumer-behaviour/','/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
+                                  'behaviour':('/insights/discount-psychology-reference-prices/','/insights/buy-now-pay-later-consumer-behaviour/','/insights/free-returns-and-consumer-behaviour/','/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
                                   'marketing':('/insights/subscription-cancellation/', '/insights/why-we-advertise-spotify-for-free/', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/')}.items():
             section=doc.find(id=fragment)
             if not section: continue
