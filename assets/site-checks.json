@@ -149,6 +149,16 @@
       "passed": true
     },
     {
+      "route": "/insights/buy-now-pay-later-consumer-behaviour/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/discount-psychology-reference-prices/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 320,
       "passed": true
@@ -285,6 +295,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/taksitli-alisveris-tuketici-davranisi/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/indirim-psikolojisi/",
       "width": 320,
       "passed": true
     },
@@ -659,6 +679,16 @@
       "passed": true
     },
     {
+      "route": "/insights/buy-now-pay-later-consumer-behaviour/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/discount-psychology-reference-prices/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 390,
       "passed": true
@@ -795,6 +825,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/taksitli-alisveris-tuketici-davranisi/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/indirim-psikolojisi/",
       "width": 390,
       "passed": true
     },
@@ -1169,6 +1209,16 @@
       "passed": true
     },
     {
+      "route": "/insights/buy-now-pay-later-consumer-behaviour/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/discount-psychology-reference-prices/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 768,
       "passed": true
@@ -1305,6 +1355,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/taksitli-alisveris-tuketici-davranisi/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/indirim-psikolojisi/",
       "width": 768,
       "passed": true
     },
@@ -1679,6 +1739,16 @@
       "passed": true
     },
     {
+      "route": "/insights/buy-now-pay-later-consumer-behaviour/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/discount-psychology-reference-prices/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1024,
       "passed": true
@@ -1815,6 +1885,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/taksitli-alisveris-tuketici-davranisi/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/indirim-psikolojisi/",
       "width": 1024,
       "passed": true
     },
@@ -2189,6 +2269,16 @@
       "passed": true
     },
     {
+      "route": "/insights/buy-now-pay-later-consumer-behaviour/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/discount-psychology-reference-prices/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/tr/",
       "width": 1440,
       "passed": true
@@ -2325,6 +2415,16 @@
     },
     {
       "route": "/tr/arastirma-notlari/mesai-disinda-is-mesajlari/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/taksitli-alisveris-tuketici-davranisi/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/indirim-psikolojisi/",
       "width": 1440,
       "passed": true
     },
