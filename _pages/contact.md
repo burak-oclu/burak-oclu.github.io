@@ -7,7 +7,6 @@ nav_order: 7
 description: Academic enquiries, research collaboration and professional connections.
 ---
 
-
 <section class="bo-section"><h2>Dr Dr Burak Öçlü</h2><p>Lecturer in Business and Digital Marketing<br>School of Marketing and Entrepreneurship<br>Technological University Dublin, Ireland</p><div class="bo-actions"><a class="bo-action" href="mailto:burak.oclu@tudublin.ie">Email me</a></div><p>For academic enquiries and research collaboration, please use my university email address.</p></section>
 <section class="bo-section"><h2>Connect with me</h2><div class="bo-grid"><a class="bo-card" href="https://www.linkedin.com/in/burakoclu/"><strong><svg class="bo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 6H5v10h2V9Zm-1-4a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 6 5Zm5 4H9v10h2v-5c0-3 5-3 5 0v5h2v-6c0-5-5-5-7-3Z"/></svg>LinkedIn</strong><span>Professional activity and academic updates</span></a>
 <a class="bo-card" href="https://scholar.google.com/citations?user=jV6o02EAAAAJ&amp;hl=en"><strong><svg class="bo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5-10-5Zm4 2v7c4 3 8 3 12 0v-7M22 8v8"/></svg>Google Scholar</strong><span>Publications and citations</span></a>

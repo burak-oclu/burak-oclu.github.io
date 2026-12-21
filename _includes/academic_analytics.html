@@ -1,60 +1,155 @@
 <div id="bo-analytics-consent" data-bo-analytics data-gtm-id="GTM-TSTRQ4VH">
-<style>
-#bo-cookie-banner[hidden]{display:none!important}
-#bo-cookie-banner{position:fixed;bottom:16px;right:16px;left:auto;width:min(420px,calc(100% - 32px));box-sizing:border-box;z-index:1000;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 26px #0003;font-size:.88rem;line-height:1.5}
-#bo-cookie-banner p{margin:0 0 10px}
-#bo-cookie-banner .bo-cookie-actions{display:flex;flex-wrap:wrap;gap:8px}
-#bo-cookie-banner button{flex:1;min-width:120px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;color:var(--text);background:var(--surface);font:inherit;cursor:pointer}
-#bo-cookie-banner a{color:var(--link);text-decoration:underline}
-#bo-cookie-settings{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
-@media print{#bo-cookie-banner,#bo-cookie-settings{display:none!important}}
-</style>
-<section id="bo-cookie-banner" aria-label="Analytics cookie preferences" hidden>
-<p><strong>Analytics cookies</strong></p>
-<p>With your permission, this site uses Google Analytics via Google Tag Manager to understand visits and improve its content. You can decline or change your choice at any time using Cookie settings. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a>.</p>
-<div class="bo-cookie-actions"><button type="button" id="bo-cookie-reject">Reject analytics</button><button type="button" id="bo-cookie-accept">Accept analytics</button></div>
-</section>
-<script>
-(function(){
-  const tr=document.documentElement.lang==='tr';
-  const host=location.hostname, local=['127.0.0.1','localhost'].includes(host);
-  const domain=tr?'burak.name.tr':'burak.ie';
-  if(!local && ![domain,'www.'+domain].includes(host))return;
-  const container=document.getElementById('bo-analytics-consent')?.dataset.gtmId;
-  if(!container)return;
-  const key=tr?'burak-tr-analytics-consent-v1':'burak-analytics-consent-v1', ttl=180*24*60*60*1000;
-  const banner=document.getElementById('bo-cookie-banner');
-  const footer=document.querySelector('.bo-footer-note');
-  if(!banner || !footer) return;
-  const settings=document.createElement('button');
-  settings.type='button';settings.id='bo-cookie-settings';settings.textContent=tr?'Çerez ayarları':'Cookie settings';
-  footer.append(' · ',settings);
-  let loaded=false;
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){window.dataLayer.push(arguments);}
-  function setConsent(value){gtag('consent','update',{analytics_storage:value,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}
-  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  function start(){
-    if(loaded)return;
-    loaded=true;setConsent('granted');
-    window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-    const s=document.createElement('script');s.async=true;s.id='bo-gtm-container';
-    s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(container);document.head.appendChild(s);
-  }
-  function save(value){try{localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+ttl}));}catch(e){}}
-  function read(){try{const p=JSON.parse(localStorage.getItem(key));return p&&p.expires>Date.now()?p.value:null;}catch(e){return null;}}
-  function clearAnalyticsCookies(){
-    document.cookie.split(';').forEach(function(c){
-      const name=c.split('=')[0].trim();
-      if(!/^(_ga(?:_.*)?|_gid|_gat(?:_.*)?)$/.test(name))return;
-      ['', '; domain='+location.hostname,'; domain=.'+domain].forEach(function(domain){document.cookie=name+'=; Max-Age=0; path=/'+domain;});
-    });
-  }
-  document.getElementById('bo-cookie-accept').addEventListener('click',function(){save('granted');banner.hidden=true;start();});
-  document.getElementById('bo-cookie-reject').addEventListener('click',function(){save('denied');setConsent('denied');clearAnalyticsCookies();banner.hidden=true;if(loaded)location.reload();});
-  settings.addEventListener('click',function(){banner.hidden=false;document.getElementById('bo-cookie-reject').focus();});
-  const pref=read();
-  if(pref==='granted')start();else if(pref!=='denied')banner.hidden=false;
-})();
-</script>
+  <style>
+    #bo-cookie-banner[hidden] {
+      display: none !important;
+    }
+    #bo-cookie-banner {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: auto;
+      width: min(420px, calc(100% - 32px));
+      box-sizing: border-box;
+      z-index: 1000;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 6px 26px #0003;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    #bo-cookie-banner p {
+      margin: 0 0 10px;
+    }
+    #bo-cookie-banner .bo-cookie-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #bo-cookie-banner button {
+      flex: 1;
+      min-width: 120px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      background: var(--surface);
+      font: inherit;
+      cursor: pointer;
+    }
+    #bo-cookie-banner a {
+      color: var(--link);
+      text-decoration: underline;
+    }
+    #bo-cookie-settings {
+      background: none;
+      border: 0;
+      color: inherit;
+      text-decoration: underline;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    @media print {
+      #bo-cookie-banner,
+      #bo-cookie-settings {
+        display: none !important;
+      }
+    }
+  </style>
+  <section id="bo-cookie-banner" aria-label="Analytics cookie preferences" hidden>
+    <p><strong>Analytics cookies</strong></p>
+    <p>
+      With your permission, this site uses Google Analytics via Google Tag Manager to understand visits and improve its content. You can decline or
+      change your choice at any time using Cookie settings.
+      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a>.
+    </p>
+    <div class="bo-cookie-actions">
+      <button type="button" id="bo-cookie-reject">Reject analytics</button><button type="button" id="bo-cookie-accept">Accept analytics</button>
+    </div>
+  </section>
+  <script>
+    (function () {
+      const tr = document.documentElement.lang === "tr";
+      const host = location.hostname,
+        local = ["127.0.0.1", "localhost"].includes(host);
+      const domain = tr ? "burak.name.tr" : "burak.ie";
+      if (!local && ![domain, "www." + domain].includes(host)) return;
+      const container = document.getElementById("bo-analytics-consent")?.dataset.gtmId;
+      if (!container) return;
+      const key = tr ? "burak-tr-analytics-consent-v1" : "burak-analytics-consent-v1",
+        ttl = 180 * 24 * 60 * 60 * 1000;
+      const banner = document.getElementById("bo-cookie-banner");
+      const footer = document.querySelector(".bo-footer-note");
+      if (!banner || !footer) return;
+      const settings = document.createElement("button");
+      settings.type = "button";
+      settings.id = "bo-cookie-settings";
+      settings.textContent = tr ? "Çerez ayarları" : "Cookie settings";
+      footer.append(" · ", settings);
+      let loaded = false;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      function setConsent(value) {
+        gtag("consent", "update", { analytics_storage: value, ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      }
+      gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      function start() {
+        if (loaded) return;
+        loaded = true;
+        setConsent("granted");
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        const s = document.createElement("script");
+        s.async = true;
+        s.id = "bo-gtm-container";
+        s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(container);
+        document.head.appendChild(s);
+      }
+      function save(value) {
+        try {
+          localStorage.setItem(key, JSON.stringify({ value, expires: Date.now() + ttl }));
+        } catch (e) {}
+      }
+      function read() {
+        try {
+          const p = JSON.parse(localStorage.getItem(key));
+          return p && p.expires > Date.now() ? p.value : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function clearAnalyticsCookies() {
+        document.cookie.split(";").forEach(function (c) {
+          const name = c.split("=")[0].trim();
+          if (!/^(_ga(?:_.*)?|_gid|_gat(?:_.*)?)$/.test(name)) return;
+          ["", "; domain=" + location.hostname, "; domain=." + domain].forEach(function (domain) {
+            document.cookie = name + "=; Max-Age=0; path=/" + domain;
+          });
+        });
+      }
+      document.getElementById("bo-cookie-accept").addEventListener("click", function () {
+        save("granted");
+        banner.hidden = true;
+        start();
+      });
+      document.getElementById("bo-cookie-reject").addEventListener("click", function () {
+        save("denied");
+        setConsent("denied");
+        clearAnalyticsCookies();
+        banner.hidden = true;
+        if (loaded) location.reload();
+      });
+      settings.addEventListener("click", function () {
+        banner.hidden = false;
+        document.getElementById("bo-cookie-reject").focus();
+      });
+      const pref = read();
+      if (pref === "granted") start();
+      else if (pref !== "denied") banner.hidden = false;
+    })();
+  </script>
 </div>

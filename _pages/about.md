@@ -13,7 +13,6 @@ latest_posts:
   enabled: false
 ---
 
-
 <section class="bo-hero">
 <div>
 <p class="bo-kicker">Academic · Researcher · Educator</p>

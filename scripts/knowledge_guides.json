@@ -1,25 +1,13 @@
 [
   {
-    "category": [
-      "research-methods",
-      "arastirma-yontemleri"
-    ],
-    "categoryTitle": [
-      "Research Methods",
-      "Araştırma Yöntemleri"
-    ],
+    "category": ["research-methods", "arastirma-yontemleri"],
+    "categoryTitle": ["Research Methods", "Araştırma Yöntemleri"],
     "categoryDesc": [
       "Practical guides for designing studies, analysing data and writing research.",
       "Araştırma tasarımı, veri analizi ve akademik yazım için uygulamalı rehberler."
     ],
-    "slug": [
-      "sample-size",
-      "orneklem-buyuklugu"
-    ],
-    "title": [
-      "How to calculate sample size for a survey",
-      "Anket araştırmasında örneklem büyüklüğü nasıl hesaplanır?"
-    ],
+    "slug": ["sample-size", "orneklem-buyuklugu"],
+    "title": ["How to calculate sample size for a survey", "Anket araştırmasında örneklem büyüklüğü nasıl hesaplanır?"],
     "description": [
       "A worked example of sample size, finite populations, response rates and when power analysis is needed.",
       "Güven düzeyi, hata payı, evren büyüklüğü ve yanıt oranı üzerinden uygulamalı örneklem hesabı."
@@ -77,47 +65,22 @@
       ]
     ],
     "references": [
-      [
-        "Israel, G. D. (1992). Determining sample size. University of Florida IFAS Extension.",
-        "https://doi.org/10.32473/EDIS-PD006-1992"
-      ]
+      ["Israel, G. D. (1992). Determining sample size. University of Florida IFAS Extension.", "https://doi.org/10.32473/EDIS-PD006-1992"]
     ],
     "related": [
-      [
-        "Free sample size calculator",
-        "Ücretsiz örneklem hesaplayıcı",
-        "/tools/sample-size/",
-        "/tools/sample-size/"
-      ],
-      [
-        "Statistical test selector",
-        "İstatistiksel test seçici",
-        "/tools/statistical-test/",
-        "/tools/statistical-test/"
-      ]
+      ["Free sample size calculator", "Ücretsiz örneklem hesaplayıcı", "/tools/sample-size/", "/tools/sample-size/"],
+      ["Statistical test selector", "İstatistiksel test seçici", "/tools/statistical-test/", "/tools/statistical-test/"]
     ]
   },
   {
-    "category": [
-      "digital-marketing",
-      "dijital-pazarlama"
-    ],
-    "categoryTitle": [
-      "Digital Marketing",
-      "Dijital Pazarlama"
-    ],
+    "category": ["digital-marketing", "dijital-pazarlama"],
+    "categoryTitle": ["Digital Marketing", "Dijital Pazarlama"],
     "categoryDesc": [
       "Consumer decisions, pricing and online marketing explained through research.",
       "Tüketici kararları, fiyatlandırma ve çevrimiçi pazarlamaya araştırma temelli bakış."
     ],
-    "slug": [
-      "pricing-psychology",
-      "fiyatlandirma-psikolojisi"
-    ],
-    "title": [
-      "Pricing psychology: why €9.99 feels different from €10",
-      "Fiyatlandırma psikolojisi: 99,99 TL neden 100 TL'den farklı gelir?"
-    ],
+    "slug": ["pricing-psychology", "fiyatlandirma-psikolojisi"],
+    "title": ["Pricing psychology: why €9.99 feels different from €10", "Fiyatlandırma psikolojisi: 99,99 TL neden 100 TL'den farklı gelir?"],
     "description": [
       "The left-digit effect, reference prices and practical ways to compare a genuine offer.",
       "Sol basamak etkisi, referans fiyatlar ve gerçek indirimleri değerlendirmenin yolları."
@@ -191,41 +154,19 @@
       ]
     ],
     "related": [
-      [
-        "Research note: online discounts",
-        "Araştırma notu: çevrimiçi indirimler",
-        "/insights/online-discounts/",
-        "/arastirma-notlari/"
-      ],
-      [
-        "Research notes",
-        "Araştırma notları",
-        "/insights/",
-        "/arastirma-notlari/"
-      ]
+      ["Research note: online discounts", "Araştırma notu: çevrimiçi indirimler", "/insights/online-discounts/", "/arastirma-notlari/"],
+      ["Research notes", "Araştırma notları", "/insights/", "/arastirma-notlari/"]
     ]
   },
   {
-    "category": [
-      "digital-wellbeing",
-      "dijital-yorgunluk"
-    ],
-    "categoryTitle": [
-      "Digital Wellbeing",
-      "Dijital Yaşam ve Yorgunluk"
-    ],
+    "category": ["digital-wellbeing", "dijital-yorgunluk"],
+    "categoryTitle": ["Digital Wellbeing", "Dijital Yaşam ve Yorgunluk"],
     "categoryDesc": [
       "Evidence-based explanations of video meeting fatigue, digital strain and working practices.",
       "Video toplantı yorgunluğu, dijital zorlanma ve çalışma alışkanlıklarına bilimsel yaklaşım."
     ],
-    "slug": [
-      "videoconferencing-fatigue",
-      "video-konferans-yorgunlugu"
-    ],
-    "title": [
-      "What is videoconferencing fatigue?",
-      "Video konferans yorgunluğu nedir?"
-    ],
+    "slug": ["videoconferencing-fatigue", "video-konferans-yorgunlugu"],
+    "title": ["What is videoconferencing fatigue?", "Video konferans yorgunluğu nedir?"],
     "description": [
       "Why video meetings may feel exhausting, how researchers measure fatigue and what teams can change.",
       "Video toplantıların neden yorucu olabildiği, yorgunluğun ölçümü ve iş yerinde uygulanabilecek değişiklikler."
@@ -299,12 +240,7 @@
         "/insights/video-meeting-fatigue/",
         "/arastirma-notlari/video-toplanti-yorgunlugu/"
       ],
-      [
-        "Research interests",
-        "Araştırma alanları",
-        "/research/",
-        "/arastirma/"
-      ]
+      ["Research interests", "Araştırma alanları", "/research/", "/arastirma/"]
     ]
   }
 ]
