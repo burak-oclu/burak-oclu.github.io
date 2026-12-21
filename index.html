@@ -1,180 +1,1063 @@
 <!DOCTYPE html>
 
-<html data-theme="dark" lang="en"> <head> <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/> <meta charset="utf-8"/> <meta content="width=device-width, initial-scale=1" name="viewport"/> <title>Burak Öçlü | Digital Marketing &amp; Consumer Behaviour</title> <meta content="Academic website of Dr Dr Burak Öçlü, Lecturer at TU Dublin." name="description"/> <link href="https://www.burak.ie/" rel="canonical"/> <meta content="website" property="og:type"/> <meta content="About | Dr Dr Burak Öçlü" property="og:title"/> <meta content="Academic website of Dr Dr Burak Öçlü, Lecturer at TU Dublin." property="og:description"/> <meta content="https://www.burak.ie/" property="og:url"/> <meta content="https://www.burak.ie/assets/img/burak-profile-hd.svg" property="og:image"/> <meta content="#142438" name="theme-color"/> <link href="/assets/img/academic-icon.svg" rel="icon" type="image/svg+xml"/> <script>try{if(localStorage.getItem("burak-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script> <style id="bo-home-css">
-/* Academic portfolio — shared, independent of legacy theme layout. */
-:root{color-scheme:light;--nav:#142438;--ink:#142438;--text:#24374a;--muted:#486581;--accent:#705b38;--link:#284e70;--bg:#f6f7f9;--surface:#fff;--line:#dbe2e9;--ring:#28649a;--max:1080px;--button:#142438;--button-text:#fff}
-html[data-theme="dark"]{color-scheme:dark;--ink:#edf3fa;--text:#dce7f1;--muted:#b7c8da;--accent:#d9bd87;--link:#b4d2ec;--bg:#111d2b;--surface:#1b2b3d;--line:#374a5f;--ring:#b4d2ec;--button:#d6e5f4;--button-text:#142438}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:90px}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:400 16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
-a{color:var(--link);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
-[hidden]{display:none!important}
-img{max-width:100%;height:auto}
-.bo-skip{position:fixed;left:12px;top:-100px;z-index:100;background:var(--surface);padding:10px 15px;border-radius:4px}
-.bo-skip:focus{top:12px}
-.bo-header{position:sticky;top:0;z-index:20;background:#142438;color:#f6f7f9;border-bottom:1px solid #334e68}
-.bo-nav-shell{max-width:var(--max);margin:auto;min-height:64px;display:flex;align-items:center;gap:14px;padding:8px 26px}
-.bo-brand{flex-shrink:0;white-space:nowrap;color:#fff;text-decoration:none;font-size:.98rem;font-weight:650;letter-spacing:-.02em}
-#bo-navigation{margin-left:auto;display:flex;align-items:center;gap:2px}
-#bo-navigation a{display:block;white-space:nowrap;text-decoration:none;color:#d9e2ec;padding:9px 9px;border-radius:5px;font-size:.85rem;font-weight:500;line-height:1.4}
-#bo-navigation a[aria-current="page"]{color:#fff;background:#2c4158;font-weight:650}
-#bo-navigation a:hover{color:#fff;background:#334e68}
-.bo-nav-controls{display:flex;align-items:center;gap:8px;order:3}
-.bo-theme,.bo-menu-toggle{background:transparent;color:#e7edf4;border:1px solid #52677e;border-radius:5px;min-width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px}
-.bo-theme svg,.bo-menu-toggle svg{width:20px;height:20px}
-.bo-menu-toggle{display:none}
-.bo-main{width:100%;max-width:var(--max);margin:0 auto;padding:32px 28px 56px;flex:1;min-width:0}
-.bo-home{padding-top:22px}
-.bo-page-title{padding:10px 0 25px;margin-bottom:24px;border-bottom:1px solid var(--line)}
-.bo-page-title h1{font-size:clamp(2rem,4vw,2.9rem);font-weight:680;letter-spacing:-.045em;line-height:1.2;color:var(--ink);margin:0 0 10px}
-.bo-page-title p{color:var(--muted);max-width:740px;margin:0;font-size:1.03rem}
-article{min-width:0}
-article p{margin:0 0 14px}
-article h2{color:var(--ink);font-size:1.45rem;font-weight:650;letter-spacing:-.025em;line-height:1.4;margin:0 0 16px}
-.bo-hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:44px;align-items:center;padding:24px 0 30px}
-.bo-hero h1{font-size:clamp(2.15rem,4.4vw,3.35rem);font-weight:680;letter-spacing:-.055em;line-height:1.12;margin:10px 0 14px;color:var(--ink)}
-.bo-kicker{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 10px}
-.bo-role{font-size:1.13rem;font-weight:620;color:var(--ink);margin:0 0 5px}
-.bo-affil{color:var(--muted);font-size:.94rem;margin:0 0 20px}
-.bo-intro{font-size:1.05rem;color:var(--muted);max-width:580px}
-.bo-portrait{position:relative;margin:0;width:100%;max-width:250px;justify-self:end;aspect-ratio:18/19;overflow:hidden;border-radius:18px;border:1px solid var(--line);box-shadow:0 5px 16px #14243812;background:var(--surface)}
-.bo-portrait img{position:absolute;display:block;width:116.6667%;max-width:none;height:auto;aspect-ratio:1;object-fit:contain;left:-11.1111%;top:-10%;border:0;border-radius:0;box-shadow:none}
-.bo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-.bo-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;padding:10px 18px;border:1px solid var(--button);border-radius:5px;color:var(--button-text);background:var(--button);text-decoration:none;font-size:.88rem;font-weight:600;line-height:1.4}
-.bo-action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
-.bo-action:hover{filter:brightness(.92)}
-.bo-icons{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
-.bo-icons a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
-.bo-icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}
-.bo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:23px 0;margin:6px 0 0;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.bo-section + .bo-metrics{border-top:0;margin-top:0}
-.bo-metrics strong{display:block;color:var(--ink);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;font-weight:650;letter-spacing:-.04em}
-.bo-metrics span{display:block;color:var(--muted);font-size:.85rem;line-height:1.5;margin:5px 0 0}
-.bo-metrics small{font-size:.67rem;color:var(--muted);display:block}
-.bo-section{padding:27px 0;border-bottom:1px solid var(--line);min-width:0;scroll-margin-top:12px}
-.bo-section:first-child{padding-top:0}
-.bo-section:last-child{border-bottom:0}
-.bo-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:15px}
-.bo-section-head h2{margin:0}
-.bo-section-head a{font-size:.85rem;font-weight:600;text-align:right;flex-shrink:0}
-.bo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
-.bo-card{display:block;min-width:0;padding:19px;background:var(--surface);border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--text);transition:box-shadow .15s,transform .15s}
-a.bo-card:hover{box-shadow:0 4px 16px #14243815;transform:translateY(-2px);border-color:var(--muted)}
-.bo-card strong{display:block;color:var(--ink);font-size:1.03rem;font-weight:650;margin-bottom:5px;line-height:1.5}
-.bo-card strong .bo-icon{margin-right:8px;color:var(--muted)}
-.bo-card span{display:block;color:var(--muted);font-size:.88rem;line-height:1.6}
-.bo-card .bo-tag,.bo-paper .bo-tag{display:block;color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.055em;text-transform:uppercase;margin-bottom:6px}
-.bo-timeline{border-left:2px solid var(--line);margin:18px 0 8px 8px;padding-left:23px}
-.bo-event{position:relative;padding:0 0 22px}
-.bo-event:last-child{padding-bottom:0}
-.bo-event:before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border:2px solid var(--bg);background:#8c7855;border-radius:50%}
-.bo-event time{display:block;font-size:.76rem;letter-spacing:.035em;font-weight:650;color:var(--accent)}
-.bo-event strong{display:block;font-size:1.03rem;color:var(--ink)}
-.bo-event p{margin:2px 0 0;font-size:.91rem;color:var(--muted)}
-.bo-paper{padding:18px 0;border-bottom:1px solid var(--line);min-width:0}
-.bo-paper:last-child{border-bottom:0}
-.bo-paper h3{font-size:1.06rem;font-weight:650;color:var(--ink);margin:5px 0;line-height:1.5}
-.bo-paper p{margin:5px 0;color:var(--muted);font-size:.91rem}
-.bo-paper-links{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;margin-top:8px}
-.bo-paper details{font-size:.87rem;margin-top:9px}
-.bo-paper summary{cursor:pointer;color:var(--link)}
-.bo-paper pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;padding:10px;background:var(--surface)}
-.bo-filter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin:20px 0 10px}
-.bo-filter input,.bo-filter select,.bo-filter button{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:5px;padding:8px 11px;font-size:.9rem}
-.bo-filter button{font-weight:600}
-.bo-lead{font-size:1.06rem;color:var(--muted);max-width:780px}
-.bo-note{font-size:.84rem;color:var(--muted)}
-.bo-footer{background:#142438;color:#e4e9ef;padding:24px 28px;font-size:.83rem}
-.bo-footer-inner{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;gap:20px}
-.bo-footer strong{color:#fff}
-.bo-footer a{color:#e4e9ef}
-.bo-footer p{margin:4px 0 0}
-@media(max-width:980px){
- .bo-nav-shell{flex-wrap:wrap;justify-content:space-between;gap:8px;min-height:60px;padding:9px 22px}
- .bo-nav-controls{order:0}
- .bo-menu-toggle{display:inline-flex}
- #bo-navigation{width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px 0 10px}
- #bo-navigation:not(.bo-open){display:none}
- #bo-navigation a{padding:12px 10px;font-size:.92rem}
- .bo-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .bo-filter input{grid-column:1/-1}
+<html data-theme="dark" lang="en"> <head> <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/> <meta charset="utf-8"/> <meta content="width=device-width, initial-scale=1" name="viewport"/> <title>Burak Öçlü | Digital Marketing &amp; Consumer Behaviour</title> <meta content="Academic website of Dr Dr Burak Öçlü, Lecturer at TU Dublin." name="description"/> <link href="https://www.burak.ie/" rel="canonical"/> <meta content="website" property="og:type"/> <meta content="About | Dr Dr Burak Öçlü" property="og:title"/> <meta content="Academic website of Dr Dr Burak Öçlü, Lecturer at TU Dublin." property="og:description"/> <meta content="https://www.burak.ie/" property="og:url"/> <meta content="https://www.burak.ie/assets/img/burak-profile-hd.svg" property="og:image"/> <meta content="#142438" name="theme-color"/> <link href="/assets/img/academic-icon.svg" rel="icon" type="image/svg+xml"/> <script>
+      try {
+        if (localStorage.getItem("burak-theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script> <style id="bo-home-css">/* Academic portfolio — shared, independent of legacy theme layout. */
+:root {
+  color-scheme: light;
+  --nav: #142438;
+  --ink: #142438;
+  --text: #24374a;
+  --muted: #486581;
+  --accent: #705b38;
+  --link: #284e70;
+  --bg: #f6f7f9;
+  --surface: #fff;
+  --line: #dbe2e9;
+  --ring: #28649a;
+  --max: 1080px;
+  --button: #142438;
+  --button-text: #fff;
 }
-@media(max-width:680px){
- .bo-main{padding:24px 20px 42px}
- .bo-home{padding-top:15px}
- .bo-hero{grid-template-columns:1fr;gap:24px;padding:12px 0 25px}
- .bo-portrait{grid-row:1;justify-self:center;max-width:200px}
- .bo-hero h1{font-size:clamp(2rem,8vw,2.6rem)}
- .bo-role{font-size:1.05rem}
- .bo-section{padding:24px 0}
- .bo-grid{grid-template-columns:1fr;gap:11px}
- .bo-card{padding:17px}
- .bo-section-head{align-items:flex-start}
- .bo-metrics span{font-size:.72rem}
- .bo-metrics small{font-size:.6rem}
- .bo-footer-inner{flex-direction:column;gap:12px}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf3fa;
+  --text: #dce7f1;
+  --muted: #b7c8da;
+  --accent: #d9bd87;
+  --link: #b4d2ec;
+  --bg: #111d2b;
+  --surface: #1b2b3d;
+  --line: #374a5f;
+  --ring: #b4d2ec;
+  --button: #d6e5f4;
+  --button-text: #142438;
 }
-@media(max-width:360px){.bo-nav-shell{padding:8px 13px}.bo-brand{font-size:.83rem}.bo-menu-toggle{padding:0 7px}.bo-menu-toggle span{display:none}.bo-main{padding-left:15px;padding-right:15px}.bo-section-head a{font-size:.76rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-@media print{.bo-header,.bo-footer,.bo-filter,.bo-actions,.bo-icons,.bo-skip{display:none!important}body,.bo-main{background:#fff!important;color:#111!important;margin:0;padding:0;max-width:none}.bo-section,.bo-event{break-inside:avoid}.bo-page-title{padding:0}.bo-card{border:0}.bo-portrait{max-width:120px}a{color:#111!important}}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 90px;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    400 16px/1.7 system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.bo-skip {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  background: var(--surface);
+  padding: 10px 15px;
+  border-radius: 4px;
+}
+.bo-skip:focus {
+  top: 12px;
+}
+.bo-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #142438;
+  color: #f6f7f9;
+  border-bottom: 1px solid #334e68;
+}
+.bo-nav-shell {
+  max-width: var(--max);
+  margin: auto;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 26px;
+}
+.bo-brand {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+#bo-navigation {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+#bo-navigation a {
+  display: block;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #d9e2ec;
+  padding: 9px 9px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+#bo-navigation a[aria-current="page"] {
+  color: #fff;
+  background: #2c4158;
+  font-weight: 650;
+}
+#bo-navigation a:hover {
+  color: #fff;
+  background: #334e68;
+}
+.bo-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  order: 3;
+}
+.bo-theme,
+.bo-menu-toggle {
+  background: transparent;
+  color: #e7edf4;
+  border: 1px solid #52677e;
+  border-radius: 5px;
+  min-width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+}
+.bo-theme svg,
+.bo-menu-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+.bo-menu-toggle {
+  display: none;
+}
+.bo-main {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 32px 28px 56px;
+  flex: 1;
+  min-width: 0;
+}
+.bo-home {
+  padding-top: 22px;
+}
+.bo-page-title {
+  padding: 10px 0 25px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.bo-page-title h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.bo-page-title p {
+  color: var(--muted);
+  max-width: 740px;
+  margin: 0;
+  font-size: 1.03rem;
+}
+article {
+  min-width: 0;
+}
+article p {
+  margin: 0 0 14px;
+}
+article h2 {
+  color: var(--ink);
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  margin: 0 0 16px;
+}
+.bo-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 44px;
+  align-items: center;
+  padding: 24px 0 30px;
+}
+.bo-hero h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 680;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  margin: 10px 0 14px;
+  color: var(--ink);
+}
+.bo-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+.bo-role {
+  font-size: 1.13rem;
+  font-weight: 620;
+  color: var(--ink);
+  margin: 0 0 5px;
+}
+.bo-affil {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin: 0 0 20px;
+}
+.bo-intro {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 580px;
+}
+.bo-portrait {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 250px;
+  justify-self: end;
+  aspect-ratio: 18/19;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 16px #14243812;
+  background: var(--surface);
+}
+.bo-portrait img {
+  position: absolute;
+  display: block;
+  width: 116.6667%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  left: -11.1111%;
+  top: -10%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.bo-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--button);
+  border-radius: 5px;
+  color: var(--button-text);
+  background: var(--button);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.bo-action.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.bo-action:hover {
+  filter: brightness(0.92);
+}
+.bo-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.bo-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.bo-icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.bo-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 23px 0;
+  margin: 6px 0 0;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.bo-section + .bo-metrics {
+  border-top: 0;
+  margin-top: 0;
+}
+.bo-metrics strong {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.bo-metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+.bo-metrics small {
+  font-size: 0.67rem;
+  color: var(--muted);
+  display: block;
+}
+.bo-section {
+  padding: 27px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+  scroll-margin-top: 12px;
+}
+.bo-section:first-child {
+  padding-top: 0;
+}
+.bo-section:last-child {
+  border-bottom: 0;
+}
+.bo-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.bo-section-head h2 {
+  margin: 0;
+}
+.bo-section-head a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: right;
+  flex-shrink: 0;
+}
+.bo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.bo-card {
+  display: block;
+  min-width: 0;
+  padding: 19px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--text);
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+a.bo-card:hover {
+  box-shadow: 0 4px 16px #14243815;
+  transform: translateY(-2px);
+  border-color: var(--muted);
+}
+.bo-card strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.03rem;
+  font-weight: 650;
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+.bo-card strong .bo-icon {
+  margin-right: 8px;
+  color: var(--muted);
+}
+.bo-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.bo-card .bo-tag,
+.bo-paper .bo-tag {
+  display: block;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.bo-timeline {
+  border-left: 2px solid var(--line);
+  margin: 18px 0 8px 8px;
+  padding-left: 23px;
+}
+.bo-event {
+  position: relative;
+  padding: 0 0 22px;
+}
+.bo-event:last-child {
+  padding-bottom: 0;
+}
+.bo-event:before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--bg);
+  background: #8c7855;
+  border-radius: 50%;
+}
+.bo-event time {
+  display: block;
+  font-size: 0.76rem;
+  letter-spacing: 0.035em;
+  font-weight: 650;
+  color: var(--accent);
+}
+.bo-event strong {
+  display: block;
+  font-size: 1.03rem;
+  color: var(--ink);
+}
+.bo-event p {
+  margin: 2px 0 0;
+  font-size: 0.91rem;
+  color: var(--muted);
+}
+.bo-paper {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.bo-paper:last-child {
+  border-bottom: 0;
+}
+.bo-paper h3 {
+  font-size: 1.06rem;
+  font-weight: 650;
+  color: var(--ink);
+  margin: 5px 0;
+  line-height: 1.5;
+}
+.bo-paper p {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 0.91rem;
+}
+.bo-paper-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+.bo-paper details {
+  font-size: 0.87rem;
+  margin-top: 9px;
+}
+.bo-paper summary {
+  cursor: pointer;
+  color: var(--link);
+}
+.bo-paper pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  padding: 10px;
+  background: var(--surface);
+}
+.bo-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  margin: 20px 0 10px;
+}
+.bo-filter input,
+.bo-filter select,
+.bo-filter button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 5px;
+  padding: 8px 11px;
+  font-size: 0.9rem;
+}
+.bo-filter button {
+  font-weight: 600;
+}
+.bo-lead {
+  font-size: 1.06rem;
+  color: var(--muted);
+  max-width: 780px;
+}
+.bo-note {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.bo-footer {
+  background: #142438;
+  color: #e4e9ef;
+  padding: 24px 28px;
+  font-size: 0.83rem;
+}
+.bo-footer-inner {
+  max-width: var(--max);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.bo-footer strong {
+  color: #fff;
+}
+.bo-footer a {
+  color: #e4e9ef;
+}
+.bo-footer p {
+  margin: 4px 0 0;
+}
+@media (max-width: 980px) {
+  .bo-nav-shell {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 60px;
+    padding: 9px 22px;
+  }
+  .bo-nav-controls {
+    order: 0;
+  }
+  .bo-menu-toggle {
+    display: inline-flex;
+  }
+  #bo-navigation {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px 0 10px;
+  }
+  #bo-navigation:not(.bo-open) {
+    display: none;
+  }
+  #bo-navigation a {
+    padding: 12px 10px;
+    font-size: 0.92rem;
+  }
+  .bo-filter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .bo-filter input {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 680px) {
+  .bo-main {
+    padding: 24px 20px 42px;
+  }
+  .bo-home {
+    padding-top: 15px;
+  }
+  .bo-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 12px 0 25px;
+  }
+  .bo-portrait {
+    grid-row: 1;
+    justify-self: center;
+    max-width: 200px;
+  }
+  .bo-hero h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+  .bo-role {
+    font-size: 1.05rem;
+  }
+  .bo-section {
+    padding: 24px 0;
+  }
+  .bo-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .bo-card {
+    padding: 17px;
+  }
+  .bo-section-head {
+    align-items: flex-start;
+  }
+  .bo-metrics span {
+    font-size: 0.72rem;
+  }
+  .bo-metrics small {
+    font-size: 0.6rem;
+  }
+  .bo-footer-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .bo-nav-shell {
+    padding: 8px 13px;
+  }
+  .bo-brand {
+    font-size: 0.83rem;
+  }
+  .bo-menu-toggle {
+    padding: 0 7px;
+  }
+  .bo-menu-toggle span {
+    display: none;
+  }
+  .bo-main {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .bo-section-head a {
+    font-size: 0.76rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .bo-header,
+  .bo-footer,
+  .bo-filter,
+  .bo-actions,
+  .bo-icons,
+  .bo-skip {
+    display: none !important;
+  }
+  body,
+  .bo-main {
+    background: #fff !important;
+    color: #111 !important;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .bo-section,
+  .bo-event {
+    break-inside: avoid;
+  }
+  .bo-page-title {
+    padding: 0;
+  }
+  .bo-card {
+    border: 0;
+  }
+  .bo-portrait {
+    max-width: 120px;
+  }
+  a {
+    color: #111 !important;
+  }
+}
 
 /* Compact mobile navigation: one slim row; menu overlays the page only when opened. */
-@media(max-width:980px){
-  html{scroll-padding-top:62px}
-  .bo-nav-shell{position:relative;min-height:48px;padding:2px 16px;gap:6px;flex-wrap:wrap}
-  .bo-brand{font-size:.91rem;line-height:1.2;font-weight:600;letter-spacing:-.025em}
-  .bo-nav-controls{gap:0;flex-shrink:0}
-  .bo-theme,.bo-menu-toggle{border:0;border-radius:4px;width:44px;min-width:44px;height:44px;padding:0;background:transparent}
-  .bo-theme svg{width:17px;height:17px}
-  .bo-menu-toggle svg{width:21px;height:21px}
-  .bo-menu-toggle span{display:none}
-  #bo-navigation.bo-open{position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 50px);overflow-y:auto;overscroll-behavior:contain;background:#142438;padding:8px 16px 14px;box-shadow:0 12px 20px #0003;border-top:1px solid #334e68;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-  #bo-navigation a{min-height:44px;display:flex;align-items:center;font-size:.88rem;padding:10px 12px}
+@media (max-width: 980px) {
+  html {
+    scroll-padding-top: 62px;
+  }
+  .bo-nav-shell {
+    position: relative;
+    min-height: 48px;
+    padding: 2px 16px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bo-brand {
+    font-size: 0.91rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .bo-nav-controls {
+    gap: 0;
+    flex-shrink: 0;
+  }
+  .bo-theme,
+  .bo-menu-toggle {
+    border: 0;
+    border-radius: 4px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+  }
+  .bo-theme svg {
+    width: 17px;
+    height: 17px;
+  }
+  .bo-menu-toggle svg {
+    width: 21px;
+    height: 21px;
+  }
+  .bo-menu-toggle span {
+    display: none;
+  }
+  #bo-navigation.bo-open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: calc(100dvh - 50px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #142438;
+    padding: 8px 16px 14px;
+    box-shadow: 0 12px 20px #0003;
+    border-top: 1px solid #334e68;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  #bo-navigation a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 0.88rem;
+    padding: 10px 12px;
+  }
 }
-@media(max-width:360px){.bo-nav-shell{padding:2px 12px}.bo-brand{font-size:.85rem}}
-.bo-journey-subtitle{font-size:1.05rem;font-weight:650;color:var(--ink);margin:24px 0 12px}
+@media (max-width: 360px) {
+  .bo-nav-shell {
+    padding: 2px 12px;
+  }
+  .bo-brand {
+    font-size: 0.85rem;
+  }
+}
+.bo-journey-subtitle {
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--ink);
+  margin: 24px 0 12px;
+}
 
 /* Visible mobile menu label without increasing header height. */
-@media(max-width:980px){.bo-menu-toggle{width:auto;min-width:44px;padding:0 6px;gap:5px;flex-shrink:0}.bo-menu-toggle span{display:inline;font-size:.78rem;font-weight:500;line-height:1;white-space:nowrap}.bo-menu-toggle svg{flex-shrink:0;width:19px;height:19px}}
-@media(max-width:360px){.bo-menu-toggle{padding:0 3px;gap:4px}.bo-menu-toggle span{font-size:.73rem}}
+@media (max-width: 980px) {
+  .bo-menu-toggle {
+    width: auto;
+    min-width: 44px;
+    padding: 0 6px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .bo-menu-toggle span {
+    display: inline;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .bo-menu-toggle svg {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-width: 360px) {
+  .bo-menu-toggle {
+    padding: 0 3px;
+    gap: 4px;
+  }
+  .bo-menu-toggle span {
+    font-size: 0.73rem;
+  }
+}
 
-.bo-language{display:inline-block;margin-left:10px;font-size:.83rem}.bo-footer-inner a[hreflang]{font-weight:600}.bo-print-name{display:none}@media print{.bo-print-name{display:block;font-size:1.6rem;font-weight:650;margin-bottom:12px}.bo-portrait img{border:0;box-shadow:none}}
+.bo-language {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 0.83rem;
+}
+.bo-footer-inner a[hreflang] {
+  font-weight: 600;
+}
+.bo-print-name {
+  display: none;
+}
+@media print {
+  .bo-print-name {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 650;
+    margin-bottom: 12px;
+  }
+  .bo-portrait img {
+    border: 0;
+    box-shadow: none;
+  }
+}
 
 /* Allow longer Turkish headings and labels to wrap without horizontal overflow. */
-html[lang="tr"] .bo-section-head{flex-wrap:wrap}
-html[lang="tr"] .bo-section-head h2,html[lang="tr"] .bo-section-head a{min-width:0;max-width:100%;overflow-wrap:anywhere}
-html[lang="tr"] .bo-section-head a{flex-shrink:1;text-align:left}
-html[lang="tr"] .bo-metrics>*,html[lang="tr"] .bo-hero>*,html[lang="tr"] .bo-grid>*{min-width:0;overflow-wrap:anywhere}
-@media(max-width:680px){html[lang="tr"] .bo-hero,html[lang="tr"] .bo-grid{grid-template-columns:minmax(0,1fr)}html[lang="tr"] .bo-section-head{gap:6px 12px}html[lang="tr"] .bo-action{max-width:100%;min-width:0;overflow-wrap:anywhere}}
-@media(max-width:980px){html[lang="tr"] #bo-navigation a{white-space:normal;overflow-wrap:anywhere;min-width:0}}
+html[lang="tr"] .bo-section-head {
+  flex-wrap: wrap;
+}
+html[lang="tr"] .bo-section-head h2,
+html[lang="tr"] .bo-section-head a {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+html[lang="tr"] .bo-section-head a {
+  flex-shrink: 1;
+  text-align: left;
+}
+html[lang="tr"] .bo-metrics > *,
+html[lang="tr"] .bo-hero > *,
+html[lang="tr"] .bo-grid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  html[lang="tr"] .bo-hero,
+  html[lang="tr"] .bo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[lang="tr"] .bo-section-head {
+    gap: 6px 12px;
+  }
+  html[lang="tr"] .bo-action {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 980px) {
+  html[lang="tr"] #bo-navigation a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
 
 /* Media resources */
-.bo-insight{max-width:76ch}.bo-insight p{font-size:1.04rem;line-height:1.8}.bo-press-portrait{max-width:260px;margin:12px 0}.bo-press-portrait img{display:block;width:100%;height:auto;border-radius:12px}.bo-press-portrait figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}.bo-research-figure{display:grid;gap:12px;margin:24px 0}.bo-stat-track{height:16px;border:1px solid var(--line);border-radius:4px;overflow:hidden}.bo-stat-track>div{height:100%;background:#4478a3}.bo-research-figure small{color:var(--muted)}
-@media(min-width:981px){#bo-navigation a{padding-left:6px;padding-right:6px;font-size:.81rem}html[lang="tr"] #bo-navigation a{white-space:normal;text-align:center}.bo-nav-shell{gap:10px}}
-@media print{.bo-press-portrait{max-width:135px}}
+.bo-insight {
+  max-width: 76ch;
+}
+.bo-insight p {
+  font-size: 1.04rem;
+  line-height: 1.8;
+}
+.bo-press-portrait {
+  max-width: 260px;
+  margin: 12px 0;
+}
+.bo-press-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.bo-press-portrait figcaption {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.bo-research-figure {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+.bo-stat-track {
+  height: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bo-stat-track > div {
+  height: 100%;
+  background: #4478a3;
+}
+.bo-research-figure small {
+  color: var(--muted);
+}
+@media (min-width: 981px) {
+  #bo-navigation a {
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 0.81rem;
+  }
+  html[lang="tr"] #bo-navigation a {
+    white-space: normal;
+    text-align: center;
+  }
+  .bo-nav-shell {
+    gap: 10px;
+  }
+}
+@media print {
+  .bo-press-portrait {
+    max-width: 135px;
+  }
+}
 
 /* Keep printable CVs and media kits in the existing light palette. */
-@media print{html[data-theme="dark"]{color-scheme:light;--nav:#142438;--ink:#142438;--text:#24374a;--muted:#486581;--accent:#705b38;--link:#284e70;--bg:#f6f7f9;--surface:#fff;--line:#dbe2e9;--ring:#28649a;--max:1080px;--button:#142438;--button-text:#fff}}
+@media print {
+  html[data-theme="dark"] {
+    color-scheme: light;
+    --nav: #142438;
+    --ink: #142438;
+    --text: #24374a;
+    --muted: #486581;
+    --accent: #705b38;
+    --link: #284e70;
+    --bg: #f6f7f9;
+    --surface: #fff;
+    --line: #dbe2e9;
+    --ring: #28649a;
+    --max: 1080px;
+    --button: #142438;
+    --button-text: #fff;
+  }
+}
 
 /* Research covers reserve space before loading; no JavaScript or extra fonts. */
-.bo-article-cover{display:block;margin:16px 0 24px}.bo-article-cover img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px}
-</style> <script defer="" src="/assets/js/academic-site-v7.js?v=2"></script> <script id="bo-profile-schema" type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://www.burak.ie/#profile", "url": "https://www.burak.ie/", "name": "Burak Öçlü | Digital Marketing & Consumer Behaviour", "description": "Academic at TU Dublin researching digital marketing, consumer behaviour, videoconferencing fatigue and business information systems.", "inLanguage": "en", "mainEntity": {"@type": "Person", "@id": "https://www.burak.ie/#person", "name": "Burak Öçlü", "honorificPrefix": "Dr Dr", "url": "https://www.burak.ie/", "image": "https://www.burak.ie/assets/img/burak-portrait-dcd334743cbe-840.jpg", "jobTitle": "Lecturer in Business and Digital Marketing", "knowsAbout": ["Digital marketing", "Consumer behaviour", "Videoconferencing fatigue", "Business information systems", "Sharing economy", "Digital wellbeing"], "worksFor": {"@type": "CollegeOrUniversity", "name": "Technological University Dublin", "url": "https://www.tudublin.ie/"}, "sameAs": ["https://www.linkedin.com/in/burakoclu/", "https://orcid.org/0000-0001-6010-1442", "https://scholar.google.com/citations?user=jV6o02EAAAAJ&hl=en", "https://github.com/burak-oclu", "https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php", "https://www.researchgate.net/profile/Burak_Oeclue"], "alternateName": "Burak Oclu", "knowsLanguage": ["en", "tr"]}}</script> <style>
-@media(max-width:980px){#bo-navigation:not(.bo-open){display:none!important}}
-.bo-footer{padding:14px 28px 11px}
-.bo-footer-inner{align-items:center;gap:14px}
-.bo-footer-inner>div:last-child{text-align:right}
-.bo-footer .bo-footer-note{max-width:var(--max);margin:7px auto 0;padding:0;text-align:center;font-size:.73rem;font-weight:400;line-height:1.4;color:#bdc9d6}
-@media(max-width:680px){
-  .bo-footer{padding:13px 20px 11px}
-  .bo-footer-inner{gap:7px;text-align:center}
-  .bo-footer-inner>div:last-child{text-align:center}
-  .bo-footer .bo-footer-note{margin-top:7px;font-size:.72rem;max-width:440px}
+.bo-article-cover {
+  display: block;
+  margin: 16px 0 24px;
 }
-</style> <link href="https://www.burak.ie/" hreflang="en" rel="alternate"/><link href="https://www.burak.name.tr/" hreflang="tr" rel="alternate"/><link href="https://www.burak.ie/" hreflang="x-default" rel="alternate"/><script id="bo-website-schema" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.burak.ie/#website", "url": "https://www.burak.ie/", "name": "Burak Öçlü", "inLanguage": "en", "about": {"@id": "https://www.burak.ie/#person"}}</script><style id="bo-language-style">
+.bo-article-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200/630;
+  border-radius: 12px;
+}
+</style> <script defer="" src="/assets/js/academic-site-v7.js?v=2"></script> <script id="bo-profile-schema" type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://www.burak.ie/#profile", "url": "https://www.burak.ie/", "name": "Burak Öçlü | Digital Marketing & Consumer Behaviour", "description": "Academic at TU Dublin researching digital marketing, consumer behaviour, videoconferencing fatigue and business information systems.", "inLanguage": "en", "mainEntity": {"@type": "Person", "@id": "https://www.burak.ie/#person", "name": "Burak Öçlü", "honorificPrefix": "Dr Dr", "url": "https://www.burak.ie/", "image": "https://www.burak.ie/assets/img/burak-portrait-dcd334743cbe-840.jpg", "jobTitle": "Lecturer in Business and Digital Marketing", "knowsAbout": ["Digital marketing", "Consumer behaviour", "Videoconferencing fatigue", "Business information systems", "Sharing economy", "Digital wellbeing"], "worksFor": {"@type": "CollegeOrUniversity", "name": "Technological University Dublin", "url": "https://www.tudublin.ie/"}, "sameAs": ["https://www.linkedin.com/in/burakoclu/", "https://orcid.org/0000-0001-6010-1442", "https://scholar.google.com/citations?user=jV6o02EAAAAJ&hl=en", "https://github.com/burak-oclu", "https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php", "https://www.researchgate.net/profile/Burak_Oeclue"], "alternateName": "Burak Oclu", "knowsLanguage": ["en", "tr"]}}</script> <style>
+      @media (max-width: 980px) {
+        #bo-navigation:not(.bo-open) {
+          display: none !important;
+        }
+      }
+      .bo-footer {
+        padding: 14px 28px 11px;
+      }
+      .bo-footer-inner {
+        align-items: center;
+        gap: 14px;
+      }
+      .bo-footer-inner > div:last-child {
+        text-align: right;
+      }
+      .bo-footer .bo-footer-note {
+        max-width: var(--max);
+        margin: 7px auto 0;
+        padding: 0;
+        text-align: center;
+        font-size: 0.73rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: #bdc9d6;
+      }
+      @media (max-width: 680px) {
+        .bo-footer {
+          padding: 13px 20px 11px;
+        }
+        .bo-footer-inner {
+          gap: 7px;
+          text-align: center;
+        }
+        .bo-footer-inner > div:last-child {
+          text-align: center;
+        }
+        .bo-footer .bo-footer-note {
+          margin-top: 7px;
+          font-size: 0.72rem;
+          max-width: 440px;
+        }
+      }
+    </style> <link href="https://www.burak.ie/" hreflang="en" rel="alternate"/><link href="https://www.burak.name.tr/" hreflang="tr" rel="alternate"/><link href="https://www.burak.ie/" hreflang="x-default" rel="alternate"/><script id="bo-website-schema" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.burak.ie/#website", "url": "https://www.burak.ie/", "name": "Burak Öçlü", "inLanguage": "en", "about": {"@id": "https://www.burak.ie/#person"}}</script><style id="bo-language-style">
 .bo-lang-picker{position:relative;flex:0 0 auto;color:#e7edf4}
 .bo-lang-picker summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;height:40px;padding:0 7px;border:1px solid #52677e;border-radius:5px;font-size:.78rem;font-weight:650;white-space:nowrap}
 .bo-lang-picker summary::-webkit-details-marker{display:none}
@@ -187,58 +1070,147 @@ html[lang="tr"] .bo-metrics>*,html[lang="tr"] .bo-hero>*,html[lang="tr"] .bo-gri
 @media(max-width:360px){.bo-lang-picker summary{padding:0 3px}.bo-lang-picker summary svg{width:13px;height:13px}.bo-nav-shell{gap:4px}.bo-brand{font-size:.82rem}}
 </style></head> <body> <a class="bo-skip" href="#main-content">Skip to content</a> <header class="bo-header"> <div class="bo-nav-shell"> <a class="bo-brand" href="/">Dr Dr Burak Öçlü</a> <div class="bo-nav-controls"><details class="bo-lang-picker">
 <summary aria-label="Site language: English"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span>EN</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" style="width:10px;height:10px" viewbox="0 0 16 16"><path d="m4 6 4 4 4-4"></path></svg></summary>
-<div class="bo-lang-options"><a aria-current="true" href="https://www.burak.ie/?lang=en" hreflang="en" lang="en">English<span aria-hidden="true">✓</span></a><a href="https://www.burak.name.tr/" hreflang="tr" lang="tr">Türkçe</a></div></details> <button aria-label="Switch to light theme" class="bo-theme" id="bo-theme" title="Change colour theme" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path></svg></button> <button aria-controls="bo-navigation" aria-expanded="false" aria-label="Open navigation" class="bo-menu-toggle" id="bo-menu-toggle" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>Menu</span></button> </div> <nav aria-label="Main navigation" id="bo-navigation"> <a aria-current="page" href="/">About</a> <a href="/research/">Research</a> <a href="/publications/">Publications</a> <a href="/teaching/">Teaching</a> <a href="/projects/">Projects</a> <a href="/cv/">CV</a> <a href="/tools/">Tools</a> <a href="/media/">Media &amp; Press</a> <a href="/contact/">Contact</a> </nav> </div> </header> <main class="bo-main bo-home" id="main-content"> <article><section class="bo-hero"> <div> <p class="bo-kicker">Academic · Researcher · Educator</p> <h1>Dr Dr Burak Öçlü</h1> <p class="bo-role">Lecturer in Business and Digital Marketing</p> <p class="bo-affil">Technological University Dublin, Ireland</p> <p class="bo-intro">Exploring the intersection of marketing, technology and human behaviour.</p> <div class="bo-actions"> <a class="bo-action" href="/cv/">Academic CV</a><a class="bo-action secondary" href="/publications/">Publications</a><a class="bo-action secondary" href="/insights/">Expert Insights</a> </div> <div class="bo-icons"> <a aria-label="LinkedIn" href="https://www.linkedin.com/in/burakoclu/" rel="external nofollow noopener" target="_blank" title="LinkedIn"><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 6H5v10h2V9Zm-1-4a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 6 5Zm5 4H9v10h2v-5c0-3 5-3 5 0v5h2v-6c0-5-5-5-7-3Z" fill="currentColor" stroke="none"></path></svg></a><a aria-label="Google Scholar" href="https://scholar.google.com/citations?user=jV6o02EAAAAJ&amp;hl=en" rel="external nofollow noopener" target="_blank" title="Google Scholar"><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5-10-5Zm4 2v7c4 3 8 3 12 0v-7M22 8v8"></path></svg></a><a aria-label="ORCID" href="https://orcid.org/0000-0001-6010-1442" rel="external nofollow noopener" target="_blank" title="ORCID"><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 10v7m0-10v.5M11 8v9h2a4.5 4.5 0 0 0 0-9Z"></path></svg></a><a aria-label="Email" href="mailto:burak.oclu@tudublin.ie" title="Email"><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg></a> </div> </div> <figure class="bo-portrait"><img alt="Burak Öçlü" decoding="async" fetchpriority="high" height="840" sizes="(max-width: 680px) 234px, 292px" src="/assets/img/burak-portrait-dcd334743cbe-840.webp" srcset="/assets/img/burak-portrait-dcd334743cbe-420.webp 420w, /assets/img/burak-portrait-dcd334743cbe-840.webp 840w" width="840"/></figure> </section> <section class="bo-section"><div class="bo-section-head"> <h2>Latest research notes</h2> <a href="/insights/">All research notes</a> </div> <div class="bo-grid"> <a class="bo-card" href="/insights/discount-psychology-reference-prices/"><strong>What does a 50% discount actually tell us?</strong><span>Why reference prices and personalised promotions can influence perceived value, even when the final price is not the best offer.</span></a><a class="bo-card" href="/insights/buy-now-pay-later-consumer-behaviour/"><strong>Buy now, pay later: When the payment becomes part of the purchase decision</strong><span>How the presentation of instalments influences perceived prices, product choices and consumer behaviour at checkout.</span></a> </div></section> <div class="bo-metrics"> <div> <strong>2</strong><span>Doctoral Degrees</span> </div> <div> <strong>100+</strong><span>Academic Citations</span><small>December 2026</small> </div> <div> <strong>3</strong><span>Countries of Study</span> </div> </div> <section class="bo-section"><h2>Research interests</h2> <div class="bo-grid"> <a class="bo-card" href="/research/#marketing"><strong>Digital Marketing</strong><span>Digital platforms, social media and the sharing economy.</span></a> <a class="bo-card" href="/research/#bis"><strong>Business Information Systems</strong><span>Technology use, user experience and digital interaction.</span></a> <a class="bo-card" href="/research/#fatigue"><strong>Videoconferencing Fatigue</strong><span>Digital wellbeing, stress and engagement.</span></a> <a class="bo-card" href="/research/#behaviour"><strong>Consumer Behaviour</strong><span>Decision-making, neuromarketing and cognitive engagement.</span></a> </div></section> <section class="bo-section"><h2>For journalists</h2> <p>Research-based explanations of digital marketing, consumer behaviour and video meeting fatigue, with information for media enquiries.</p> <div class="bo-actions"> <a class="bo-action secondary" href="/media/">Media &amp; Press</a><a class="bo-action secondary" href="/insights/">Expert Insights</a> </div></section> <section class="bo-section"><h2>About me</h2> <p>I teach business and digital marketing at Technological University Dublin. My academic work combines marketing and information systems to investigate how people engage with digital environments. My research spans videoconferencing fatigue, consumer decision-making, the sharing economy and user experience.</p> <p>My international academic background includes doctoral research in Ireland and Türkiye, a master's degree in supply chain management, undergraduate studies in business administration and an Erasmus exchange in Germany.</p></section> <section class="bo-section"><div class="bo-section-head"> <h2>Academic journey</h2> <a href="/cv/">Full CV →</a> </div> <h3 class="bo-journey-subtitle">Academic appointments</h3> <div class="bo-timeline"> <div class="bo-event"> <time>Jan 2025 – Present</time><strong>Technological University Dublin · Ireland</strong><p>Lecturer in Business and Digital Marketing</p> </div> <div class="bo-event"> <time>Sep 2024 – Jan 2025</time><strong>Technological University of the Shannon · Ireland</strong><p>Lecturer in Marketing</p> </div> <div class="bo-event"> <time>Sep 2024 – Jan 2025</time><strong>Atlantic Technological University · Ireland</strong><p>Lecturer in BIS</p> </div> <div class="bo-event"> <time>Sep 2021 – Jan 2025</time><strong>University of Galway · Ireland</strong><p>Teaching Support Staff</p> </div> <div class="bo-event"> <time>Apr 2019 – Sep 2021</time><strong>İstanbul Kültür University · Türkiye</strong><p>Lecturer · <a href="https://myo.iku.edu.tr/tr/haberler/ogr-gor-burak-oclu-uluslararasi-katilimli-wurzburg-international-business-forum" rel="external nofollow noopener" target="_blank">Institutional academic activity (2020)</a></p> </div> <div class="bo-event"> <time>Sep 2013 – Aug 2016</time><strong>İzmir University · Türkiye</strong><p>Research Assistant, Business Administration</p> </div> </div> <h3 class="bo-journey-subtitle">Education</h3> <div class="bo-timeline"> <div class="bo-event"> <time>Sep 2021 – Oct 2026</time><strong>University of Galway · Ireland</strong><p>Doctoral research in Business Information Systems — videoconferencing fatigue. Viva completed 30 October 2026.</p> </div> <div class="bo-event"> <time>2015 – 2022</time><strong>Dokuz Eylül University · Türkiye</strong><p>PhD in Marketing · <a href="https://tezara.org/theses/747968" rel="external nofollow noopener" target="_blank">Doctoral thesis</a></p> </div> <div class="bo-event"> <time>2011 – 2015</time><strong>Istanbul University · Türkiye</strong><p>MSc in Supply Chain Management · <a href="https://tezara.org/theses/391503" rel="external nofollow noopener" target="_blank">Master's thesis</a></p> </div> <div class="bo-event"> <time>2009 – 2010</time><strong>University of Applied Sciences Worms · Germany</strong><p>Erasmus Exchange Programme</p> </div> <div class="bo-event"> <time>2006 – 2010</time><strong>Marmara University · Türkiye</strong><p>Bachelor of Business Administration</p> </div> </div> </section> <section class="bo-section"><div class="bo-section-head"> <h2>Selected publications</h2> <a href="/publications/">All listed works →</a> </div> <div class="bo-paper"> <span class="bo-tag">2025 · Teaching scholarship</span><h3>Breaking the Silence: Encouraging Engagement with Written Responses via Whiteboard</h3> <p>Burak Öçlü · TU Dublin</p> <div class="bo-paper-links"><a href="https://doi.org/10.21427/hgwa-je71" rel="external nofollow noopener" target="_blank">DOI / Full record</a></div> </div> <div class="bo-paper"> <span class="bo-tag">2024 · Conference publication</span><h3>Combating Videoconference Fatigue: A Pilot Study on the Effects of Video Layouts</h3> <p>Burak Öçlü, René Riedl, Eoin Whelan &amp; Thomas Acton · Springer</p> <div class="bo-paper-links"> <a href="https://doi.org/10.1007/978-3-031-58396-4_27" rel="external nofollow noopener" target="_blank">DOI</a><a href="https://research.universityofgalway.ie/en/publications/combating-videoconference-fatigue-a-pilot-study-on-the-effects-of/" rel="external nofollow noopener" target="_blank">Research record</a> </div> </div></section> <section class="bo-section"><h2>Academic profiles</h2> <div class="bo-grid"> <a class="bo-card" href="https://www.linkedin.com/in/burakoclu/" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 6H5v10h2V9Zm-1-4a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 6 5Zm5 4H9v10h2v-5c0-3 5-3 5 0v5h2v-6c0-5-5-5-7-3Z" fill="currentColor" stroke="none"></path></svg>LinkedIn</strong><span>Professional activity and academic updates</span></a> <a class="bo-card" href="https://scholar.google.com/citations?user=jV6o02EAAAAJ&amp;hl=en" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5-10-5Zm4 2v7c4 3 8 3 12 0v-7M22 8v8"></path></svg>Google Scholar</strong><span>Publications and citations</span></a> <a class="bo-card" href="https://orcid.org/0000-0001-6010-1442" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 10v7m0-10v.5M11 8v9h2a4.5 4.5 0 0 0 0-9Z"></path></svg>ORCID</strong><span>Researcher identifier · 0000-0001-6010-1442</span></a> <a class="bo-card" href="https://www.researchgate.net/profile/Burak_Oeclue" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M5 19V5h6a4 4 0 0 1 0 8H5m5 0 5 6m5-12h-4m2-2v4"></path></svg>ResearchGate</strong><span>Research community</span></a> <a class="bo-card" href="https://universityofgalway.academia.edu/Burak%C3%96%C3%A7l%C3%BC" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"></path></svg>Academia.edu</strong><span>Research papers and theses</span></a> <a class="bo-card" href="https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="m2 8 10-5 10 5H2Zm2 12h16M6 10v7m6-7v7m6-7v7"></path></svg>TU Dublin</strong><span>Institutional academic profile</span></a> <a class="bo-card" href="https://github.com/burak-oclu" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-3m12 6v-4c0-1-.3-2-1-2.5 4-.5 6-2 6-6a5 5 0 0 0-1.5-3.5c.3-1 .3-2-.2-3-2 0-3 1-4 2a13 13 0 0 0-5 0c-1-1-2-2-4-2-.5 1-.5 2-.2 3A5 5 0 0 0 4 9.5c0 4 2 5.5 6 6-.7.5-1 1.5-1 2.5v4"></path></svg>GitHub</strong><span>Public technology projects</span></a> <a class="bo-card" href="mailto:burak.oclu@tudublin.ie"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>Email</strong><span>Academic enquiries and collaboration</span></a> </div></section> <section class="bo-section"><div class="bo-section-head"> <h2>Academic updates</h2> <a href="/updates/">View updates →</a> </div> <div class="bo-paper"> <span class="bo-tag">October 2026</span><h3>Doctoral viva · University of Galway</h3> <p>Completed the viva in Business Information Systems, with corrections.</p> </div> <div class="bo-paper"> <span class="bo-tag">2025</span><h3>Digital education case study</h3> <p>Published a teaching case study on inclusive classroom participation through Microsoft Whiteboard.</p> <a href="https://arrow.tudublin.ie/teachingcasedig/3/" rel="external nofollow noopener" target="_blank">Read the case study</a> </div></section> <section class="bo-section"><h2>Research collaboration</h2> <p>Academic enquiries related to digital marketing, information systems, digital wellbeing and higher education are welcome.</p> <div class="bo-actions"><a class="bo-action" href="/contact/">Get in touch</a></div></section> <div class="bo-actions"><a class="bo-action secondary" href="/tools/">Free Research Tools</a></div><section class="bo-section"><h2>Knowledge Hub</h2><p>Research-informed guides for students, researchers and anyone interested in digital business and communication.</p><div class="bo-actions"><a class="bo-action secondary" href="/knowledge/">Explore the Knowledge Hub →</a></div></section></article> </main> <footer class="bo-footer"><div class="bo-footer-inner"> <div> <strong>Dr Dr Burak Öçlü</strong><p>Lecturer · Technological University Dublin</p> </div> <div> <a href="/contact/">Contact</a><span aria-hidden="true"> · </span><a href="/publications/">Publications</a><p>© 2026 · Built with Jekyll and <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a></p>  · <a href="https://www.burak.name.tr/" hreflang="tr" lang="tr">Türkçe</a></div> </div> <p class="bo-footer-note">This is my personal academic website. The views expressed are my own and do not necessarily reflect the official position of TU Dublin.</p></footer> <div data-bo-analytics="" data-gtm-id="GTM-TSTRQ4VH" id="bo-analytics-consent"> <style>
-#bo-cookie-banner[hidden]{display:none!important}
-#bo-cookie-banner{position:fixed;bottom:16px;right:16px;left:auto;width:min(420px,calc(100% - 32px));box-sizing:border-box;z-index:1000;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 26px #0003;font-size:.88rem;line-height:1.5}
-#bo-cookie-banner p{margin:0 0 10px}
-#bo-cookie-banner .bo-cookie-actions{display:flex;flex-wrap:wrap;gap:8px}
-#bo-cookie-banner button{flex:1;min-width:120px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;color:var(--text);background:var(--surface);font:inherit;cursor:pointer}
-#bo-cookie-banner a{color:var(--link);text-decoration:underline}
-#bo-cookie-settings{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
-@media print{#bo-cookie-banner,#bo-cookie-settings{display:none!important}}
-</style> <section aria-label="Analytics cookie preferences" hidden="" id="bo-cookie-banner"> <p><strong>Analytics cookies</strong></p> <p>With your permission, this site uses Google Analytics via Google Tag Manager to understand visits and improve its content. You can decline or change your choice at any time using Cookie settings. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">How Google uses data</a>.</p> <div class="bo-cookie-actions"> <button id="bo-cookie-reject" type="button">Reject analytics</button><button id="bo-cookie-accept" type="button">Accept analytics</button> </div> </section> <script>
-(function(){
-  const tr=document.documentElement.lang==='tr';
-  const host=location.hostname, local=['127.0.0.1','localhost'].includes(host);
-  const domain=tr?'burak.name.tr':'burak.ie';
-  if(!local && ![domain,'www.'+domain].includes(host))return;
-  const container=document.getElementById('bo-analytics-consent')?.dataset.gtmId;
-  if(!container)return;
-  const key=tr?'burak-tr-analytics-consent-v1':'burak-analytics-consent-v1', ttl=180*24*60*60*1000;
-  const banner=document.getElementById('bo-cookie-banner');
-  const footer=document.querySelector('.bo-footer-note');
-  if(!banner || !footer) return;
-  const settings=document.createElement('button');
-  settings.type='button';settings.id='bo-cookie-settings';settings.textContent=tr?'Çerez ayarları':'Cookie settings';
-  footer.append(' · ',settings);
-  let loaded=false;
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){window.dataLayer.push(arguments);}
-  function setConsent(value){gtag('consent','update',{analytics_storage:value,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}
-  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  function start(){
-    if(loaded)return;
-    loaded=true;setConsent('granted');
-    window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-    const s=document.createElement('script');s.async=true;s.id='bo-gtm-container';
-    s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(container);document.head.appendChild(s);
-  }
-  function save(value){try{localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+ttl}));}catch(e){}}
-  function read(){try{const p=JSON.parse(localStorage.getItem(key));return p&&p.expires>Date.now()?p.value:null;}catch(e){return null;}}
-  function clearAnalyticsCookies(){
-    document.cookie.split(';').forEach(function(c){
-      const name=c.split('=')[0].trim();
-      if(!/^(_ga(?:_.*)?|_gid|_gat(?:_.*)?)$/.test(name))return;
-      ['', '; domain='+location.hostname,'; domain=.'+domain].forEach(function(domain){document.cookie=name+'=; Max-Age=0; path=/'+domain;});
-    });
-  }
-  document.getElementById('bo-cookie-accept').addEventListener('click',function(){save('granted');banner.hidden=true;start();});
-  document.getElementById('bo-cookie-reject').addEventListener('click',function(){save('denied');setConsent('denied');clearAnalyticsCookies();banner.hidden=true;if(loaded)location.reload();});
-  settings.addEventListener('click',function(){banner.hidden=false;document.getElementById('bo-cookie-reject').focus();});
-  const pref=read();
-  if(pref==='granted')start();else if(pref!=='denied')banner.hidden=false;
-})();
-</script> </div> <script id="bo-language-script">
+<div class="bo-lang-options"><a aria-current="true" href="https://www.burak.ie/?lang=en" hreflang="en" lang="en">English<span aria-hidden="true">✓</span></a><a href="https://www.burak.name.tr/" hreflang="tr" lang="tr">Türkçe</a></div></details> <button aria-label="Switch to light theme" class="bo-theme" id="bo-theme" title="Change colour theme" type="button"> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"> <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path> </svg> </button> <button aria-controls="bo-navigation" aria-expanded="false" aria-label="Open navigation" class="bo-menu-toggle" id="bo-menu-toggle" type="button"> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg><span>Menu</span> </button> </div> <nav aria-label="Main navigation" id="bo-navigation"> <a aria-current="page" href="/">About</a> <a href="/research/">Research</a> <a href="/publications/">Publications</a> <a href="/teaching/">Teaching</a> <a href="/projects/">Projects</a> <a href="/cv/">CV</a> <a href="/tools/">Tools</a> <a href="/media/">Media &amp; Press</a> <a href="/contact/">Contact</a> </nav> </div> </header> <main class="bo-main bo-home" id="main-content"> <article><section class="bo-hero"> <div> <p class="bo-kicker">Academic · Researcher · Educator</p> <h1>Dr Dr Burak Öçlü</h1> <p class="bo-role">Lecturer in Business and Digital Marketing</p> <p class="bo-affil">Technological University Dublin, Ireland</p> <p class="bo-intro">Exploring the intersection of marketing, technology and human behaviour.</p> <div class="bo-actions"> <a class="bo-action" href="/cv/">Academic CV</a><a class="bo-action secondary" href="/publications/">Publications</a><a class="bo-action secondary" href="/insights/">Expert Insights</a> </div> <div class="bo-icons"> <a aria-label="LinkedIn" href="https://www.linkedin.com/in/burakoclu/" rel="external nofollow noopener" target="_blank" title="LinkedIn"><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 6H5v10h2V9Zm-1-4a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 6 5Zm5 4H9v10h2v-5c0-3 5-3 5 0v5h2v-6c0-5-5-5-7-3Z" fill="currentColor" stroke="none"></path></svg></a><a aria-label="Google Scholar" href="https://scholar.google.com/citations?user=jV6o02EAAAAJ&amp;hl=en" rel="external nofollow noopener" target="_blank" title="Google Scholar"><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5-10-5Zm4 2v7c4 3 8 3 12 0v-7M22 8v8"></path></svg></a><a aria-label="ORCID" href="https://orcid.org/0000-0001-6010-1442" rel="external nofollow noopener" target="_blank" title="ORCID"><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 10v7m0-10v.5M11 8v9h2a4.5 4.5 0 0 0 0-9Z"></path></svg></a><a aria-label="Email" href="mailto:burak.oclu@tudublin.ie" title="Email"><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg></a> </div> </div> <figure class="bo-portrait"><img alt="Burak Öçlü" decoding="async" fetchpriority="high" height="840" sizes="(max-width: 680px) 234px, 292px" src="/assets/img/burak-portrait-dcd334743cbe-840.webp" srcset="/assets/img/burak-portrait-dcd334743cbe-420.webp 420w, /assets/img/burak-portrait-dcd334743cbe-840.webp 840w" width="840"/></figure> </section> <section class="bo-section"><div class="bo-section-head"> <h2>Latest research notes</h2> <a href="/insights/">All research notes</a> </div> <div class="bo-grid"> <a class="bo-card" href="/insights/discount-psychology-reference-prices/"><strong>What does a 50% discount actually tell us?</strong><span>Why reference prices and personalised promotions can influence perceived value, even when the final price is not the best offer.</span></a><a class="bo-card" href="/insights/buy-now-pay-later-consumer-behaviour/"><strong>Buy now, pay later: When the payment becomes part of the purchase decision</strong><span>How the presentation of instalments influences perceived prices, product choices and consumer behaviour at checkout.</span></a> </div></section> <div class="bo-metrics"> <div> <strong>2</strong><span>Doctoral Degrees</span> </div> <div> <strong>100+</strong><span>Academic Citations</span><small>December 2026</small> </div> <div> <strong>3</strong><span>Countries of Study</span> </div> </div> <section class="bo-section"><h2>Research interests</h2> <div class="bo-grid"> <a class="bo-card" href="/research/#marketing"><strong>Digital Marketing</strong><span>Digital platforms, social media and the sharing economy.</span></a> <a class="bo-card" href="/research/#bis"><strong>Business Information Systems</strong><span>Technology use, user experience and digital interaction.</span></a> <a class="bo-card" href="/research/#fatigue"><strong>Videoconferencing Fatigue</strong><span>Digital wellbeing, stress and engagement.</span></a> <a class="bo-card" href="/research/#behaviour"><strong>Consumer Behaviour</strong><span>Decision-making, neuromarketing and cognitive engagement.</span></a> </div></section> <section class="bo-section"><h2>For journalists</h2> <p>Research-based explanations of digital marketing, consumer behaviour and video meeting fatigue, with information for media enquiries.</p> <div class="bo-actions"> <a class="bo-action secondary" href="/media/">Media &amp; Press</a><a class="bo-action secondary" href="/insights/">Expert Insights</a> </div></section> <section class="bo-section"><h2>About me</h2> <p>I teach business and digital marketing at Technological University Dublin. My academic work combines marketing and information systems to investigate how people engage with digital environments. My research spans videoconferencing fatigue, consumer decision-making, the sharing economy and user experience.</p> <p>My international academic background includes doctoral research in Ireland and Türkiye, a master's degree in supply chain management, undergraduate studies in business administration and an Erasmus exchange in Germany.</p></section> <section class="bo-section"><div class="bo-section-head"> <h2>Academic journey</h2> <a href="/cv/">Full CV →</a> </div> <h3 class="bo-journey-subtitle">Academic appointments</h3> <div class="bo-timeline"> <div class="bo-event"> <time>Jan 2025 – Present</time><strong>Technological University Dublin · Ireland</strong><p>Lecturer in Business and Digital Marketing</p> </div> <div class="bo-event"> <time>Sep 2024 – Jan 2025</time><strong>Technological University of the Shannon · Ireland</strong><p>Lecturer in Marketing</p> </div> <div class="bo-event"> <time>Sep 2024 – Jan 2025</time><strong>Atlantic Technological University · Ireland</strong><p>Lecturer in BIS</p> </div> <div class="bo-event"> <time>Sep 2021 – Jan 2025</time><strong>University of Galway · Ireland</strong><p>Teaching Support Staff</p> </div> <div class="bo-event"> <time>Apr 2019 – Sep 2021</time><strong>İstanbul Kültür University · Türkiye</strong><p>Lecturer · <a href="https://myo.iku.edu.tr/tr/haberler/ogr-gor-burak-oclu-uluslararasi-katilimli-wurzburg-international-business-forum" rel="external nofollow noopener" target="_blank">Institutional academic activity (2020)</a></p> </div> <div class="bo-event"> <time>Sep 2013 – Aug 2016</time><strong>İzmir University · Türkiye</strong><p>Research Assistant, Business Administration</p> </div> </div> <h3 class="bo-journey-subtitle">Education</h3> <div class="bo-timeline"> <div class="bo-event"> <time>Sep 2021 – Oct 2026</time><strong>University of Galway · Ireland</strong><p>Doctoral research in Business Information Systems — videoconferencing fatigue. Viva completed 30 October 2026.</p> </div> <div class="bo-event"> <time>2015 – 2022</time><strong>Dokuz Eylül University · Türkiye</strong><p>PhD in Marketing · <a href="https://tezara.org/theses/747968" rel="external nofollow noopener" target="_blank">Doctoral thesis</a></p> </div> <div class="bo-event"> <time>2011 – 2015</time><strong>Istanbul University · Türkiye</strong><p>MSc in Supply Chain Management · <a href="https://tezara.org/theses/391503" rel="external nofollow noopener" target="_blank">Master's thesis</a></p> </div> <div class="bo-event"> <time>2009 – 2010</time><strong>University of Applied Sciences Worms · Germany</strong><p>Erasmus Exchange Programme</p> </div> <div class="bo-event"> <time>2006 – 2010</time><strong>Marmara University · Türkiye</strong><p>Bachelor of Business Administration</p> </div> </div> </section> <section class="bo-section"><div class="bo-section-head"> <h2>Selected publications</h2> <a href="/publications/">All listed works →</a> </div> <div class="bo-paper"> <span class="bo-tag">2025 · Teaching scholarship</span><h3>Breaking the Silence: Encouraging Engagement with Written Responses via Whiteboard</h3> <p>Burak Öçlü · TU Dublin</p> <div class="bo-paper-links"><a href="https://doi.org/10.21427/hgwa-je71" rel="external nofollow noopener" target="_blank">DOI / Full record</a></div> </div> <div class="bo-paper"> <span class="bo-tag">2024 · Conference publication</span><h3>Combating Videoconference Fatigue: A Pilot Study on the Effects of Video Layouts</h3> <p>Burak Öçlü, René Riedl, Eoin Whelan &amp; Thomas Acton · Springer</p> <div class="bo-paper-links"> <a href="https://doi.org/10.1007/978-3-031-58396-4_27" rel="external nofollow noopener" target="_blank">DOI</a><a href="https://research.universityofgalway.ie/en/publications/combating-videoconference-fatigue-a-pilot-study-on-the-effects-of/" rel="external nofollow noopener" target="_blank">Research record</a> </div> </div></section> <section class="bo-section"><h2>Academic profiles</h2> <div class="bo-grid"> <a class="bo-card" href="https://www.linkedin.com/in/burakoclu/" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 6H5v10h2V9Zm-1-4a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 6 5Zm5 4H9v10h2v-5c0-3 5-3 5 0v5h2v-6c0-5-5-5-7-3Z" fill="currentColor" stroke="none"></path></svg>LinkedIn</strong><span>Professional activity and academic updates</span></a> <a class="bo-card" href="https://scholar.google.com/citations?user=jV6o02EAAAAJ&amp;hl=en" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5-10-5Zm4 2v7c4 3 8 3 12 0v-7M22 8v8"></path></svg>Google Scholar</strong><span>Publications and citations</span></a> <a class="bo-card" href="https://orcid.org/0000-0001-6010-1442" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 10v7m0-10v.5M11 8v9h2a4.5 4.5 0 0 0 0-9Z"></path></svg>ORCID</strong><span>Researcher identifier · 0000-0001-6010-1442</span></a> <a class="bo-card" href="https://www.researchgate.net/profile/Burak_Oeclue" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M5 19V5h6a4 4 0 0 1 0 8H5m5 0 5 6m5-12h-4m2-2v4"></path></svg>ResearchGate</strong><span>Research community</span></a> <a class="bo-card" href="https://universityofgalway.academia.edu/Burak%C3%96%C3%A7l%C3%BC" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"></path></svg>Academia.edu</strong><span>Research papers and theses</span></a> <a class="bo-card" href="https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="m2 8 10-5 10 5H2Zm2 12h16M6 10v7m6-7v7m6-7v7"></path></svg>TU Dublin</strong><span>Institutional academic profile</span></a> <a class="bo-card" href="https://github.com/burak-oclu" rel="external nofollow noopener" target="_blank"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-3m12 6v-4c0-1-.3-2-1-2.5 4-.5 6-2 6-6a5 5 0 0 0-1.5-3.5c.3-1 .3-2-.2-3-2 0-3 1-4 2a13 13 0 0 0-5 0c-1-1-2-2-4-2-.5 1-.5 2-.2 3A5 5 0 0 0 4 9.5c0 4 2 5.5 6 6-.7.5-1 1.5-1 2.5v4"></path></svg>GitHub</strong><span>Public technology projects</span></a> <a class="bo-card" href="mailto:burak.oclu@tudublin.ie"><strong><svg aria-hidden="true" class="bo-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>Email</strong><span>Academic enquiries and collaboration</span></a> </div></section> <section class="bo-section"><div class="bo-section-head"> <h2>Academic updates</h2> <a href="/updates/">View updates →</a> </div> <div class="bo-paper"> <span class="bo-tag">October 2026</span><h3>Doctoral viva · University of Galway</h3> <p>Completed the viva in Business Information Systems, with corrections.</p> </div> <div class="bo-paper"> <span class="bo-tag">2025</span><h3>Digital education case study</h3> <p>Published a teaching case study on inclusive classroom participation through Microsoft Whiteboard.</p> <a href="https://arrow.tudublin.ie/teachingcasedig/3/" rel="external nofollow noopener" target="_blank">Read the case study</a> </div></section> <section class="bo-section"><h2>Research collaboration</h2> <p>Academic enquiries related to digital marketing, information systems, digital wellbeing and higher education are welcome.</p> <div class="bo-actions"><a class="bo-action" href="/contact/">Get in touch</a></div></section> <div class="bo-actions"><a class="bo-action secondary" href="/tools/">Free Research Tools</a></div><section class="bo-section"><h2>Knowledge Hub</h2><p>Research-informed guides for students, researchers and anyone interested in digital business and communication.</p><div class="bo-actions"><a class="bo-action secondary" href="/knowledge/">Explore the Knowledge Hub →</a></div></section></article> </main> <footer class="bo-footer"> <div class="bo-footer-inner"> <div> <strong>Dr Dr Burak Öçlü</strong> <p>Lecturer · Technological University Dublin</p> </div> <div> <a href="/contact/">Contact</a><span aria-hidden="true"> · </span><a href="/publications/">Publications</a> <p>© 2026 · Built with Jekyll and <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a></p>  · <a href="https://www.burak.name.tr/" hreflang="tr" lang="tr">Türkçe</a></div> </div> <p class="bo-footer-note"> This is my personal academic website. The views expressed are my own and do not necessarily reflect the official position of TU Dublin. </p> </footer> <div data-bo-analytics="" data-gtm-id="GTM-TSTRQ4VH" id="bo-analytics-consent"> <style>
+    #bo-cookie-banner[hidden] {
+      display: none !important;
+    }
+    #bo-cookie-banner {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: auto;
+      width: min(420px, calc(100% - 32px));
+      box-sizing: border-box;
+      z-index: 1000;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 6px 26px #0003;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    #bo-cookie-banner p {
+      margin: 0 0 10px;
+    }
+    #bo-cookie-banner .bo-cookie-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #bo-cookie-banner button {
+      flex: 1;
+      min-width: 120px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      background: var(--surface);
+      font: inherit;
+      cursor: pointer;
+    }
+    #bo-cookie-banner a {
+      color: var(--link);
+      text-decoration: underline;
+    }
+    #bo-cookie-settings {
+      background: none;
+      border: 0;
+      color: inherit;
+      text-decoration: underline;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    @media print {
+      #bo-cookie-banner,
+      #bo-cookie-settings {
+        display: none !important;
+      }
+    }
+  </style> <section aria-label="Analytics cookie preferences" hidden="" id="bo-cookie-banner"> <p><strong>Analytics cookies</strong></p> <p> With your permission, this site uses Google Analytics via Google Tag Manager to understand visits and improve its content. You can decline or change your choice at any time using Cookie settings. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">How Google uses data</a>. </p> <div class="bo-cookie-actions"> <button id="bo-cookie-reject" type="button">Reject analytics</button><button id="bo-cookie-accept" type="button">Accept analytics</button> </div> </section> <script>
+    (function () {
+      const tr = document.documentElement.lang === "tr";
+      const host = location.hostname,
+        local = ["127.0.0.1", "localhost"].includes(host);
+      const domain = tr ? "burak.name.tr" : "burak.ie";
+      if (!local && ![domain, "www." + domain].includes(host)) return;
+      const container = document.getElementById("bo-analytics-consent")?.dataset.gtmId;
+      if (!container) return;
+      const key = tr ? "burak-tr-analytics-consent-v1" : "burak-analytics-consent-v1",
+        ttl = 180 * 24 * 60 * 60 * 1000;
+      const banner = document.getElementById("bo-cookie-banner");
+      const footer = document.querySelector(".bo-footer-note");
+      if (!banner || !footer) return;
+      const settings = document.createElement("button");
+      settings.type = "button";
+      settings.id = "bo-cookie-settings";
+      settings.textContent = tr ? "Çerez ayarları" : "Cookie settings";
+      footer.append(" · ", settings);
+      let loaded = false;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      function setConsent(value) {
+        gtag("consent", "update", { analytics_storage: value, ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      }
+      gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      function start() {
+        if (loaded) return;
+        loaded = true;
+        setConsent("granted");
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        const s = document.createElement("script");
+        s.async = true;
+        s.id = "bo-gtm-container";
+        s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(container);
+        document.head.appendChild(s);
+      }
+      function save(value) {
+        try {
+          localStorage.setItem(key, JSON.stringify({ value, expires: Date.now() + ttl }));
+        } catch (e) {}
+      }
+      function read() {
+        try {
+          const p = JSON.parse(localStorage.getItem(key));
+          return p && p.expires > Date.now() ? p.value : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function clearAnalyticsCookies() {
+        document.cookie.split(";").forEach(function (c) {
+          const name = c.split("=")[0].trim();
+          if (!/^(_ga(?:_.*)?|_gid|_gat(?:_.*)?)$/.test(name)) return;
+          ["", "; domain=" + location.hostname, "; domain=." + domain].forEach(function (domain) {
+            document.cookie = name + "=; Max-Age=0; path=/" + domain;
+          });
+        });
+      }
+      document.getElementById("bo-cookie-accept").addEventListener("click", function () {
+        save("granted");
+        banner.hidden = true;
+        start();
+      });
+      document.getElementById("bo-cookie-reject").addEventListener("click", function () {
+        save("denied");
+        setConsent("denied");
+        clearAnalyticsCookies();
+        banner.hidden = true;
+        if (loaded) location.reload();
+      });
+      settings.addEventListener("click", function () {
+        banner.hidden = false;
+        document.getElementById("bo-cookie-reject").focus();
+      });
+      const pref = read();
+      if (pref === "granted") start();
+      else if (pref !== "denied") banner.hidden = false;
+    })();
+  </script> </div> <script id="bo-language-script">
 (() => {
   const picker = document.querySelector('.bo-lang-picker');
   if (!picker) return;
