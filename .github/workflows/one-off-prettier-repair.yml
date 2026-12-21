@@ -1,0 +1,32 @@
+name: One-off Prettier repair
+on:
+  push:
+    branches:
+      - fix/prettier-20261221
+    paths:
+      - ".github/workflows/one-off-prettier-repair.yml"
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+      - run: npm ci
+      - run: npx prettier . --write
+      - run: npm run lint:prettier
+      - run: |
+          node scripts/test_apa7.cjs
+          node scripts/test_research_tools.cjs
+          node scripts/test_student_tools.cjs
+      - name: Commit checked formatting
+        run: |
+          git diff --stat
+          git diff --check
+          git rm .github/workflows/one-off-prettier-repair.yml
+          git add -u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply verified Prettier formatting"
+          git push origin HEAD:refs/heads/fix/prettier-20261221
