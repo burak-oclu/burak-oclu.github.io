@@ -51,7 +51,20 @@
 {% assign nav_paths = '/|/research/|/publications/|/teaching/|/projects/|/cv/|/updates/|/media/|/contact/' | split: '|' %}
 {% assign nav_labels = 'About|Research|Publications|Teaching|Projects|CV|Updates|Media & Press|Contact' | split: '|' %}
 {% for path in nav_paths %}
-<a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% elsif path == '/media/' %}{% assign insight_prefix = page.url | slice: 0, 10 %}{% if insight_prefix == '/insights/' or page.url == '/media-kit/' %} aria-current="page"{% endif %}{% endif %}>{{ nav_labels[forloop.index0] }}</a>
+{% assign nav_current = false %}
+{% if page.url == path %}
+  {% assign nav_current = true %}
+{% elsif path == '/media/' %}
+  {% assign insight_prefix = page.url | slice: 0, 10 %}
+  {% if insight_prefix == '/insights/' or page.url == '/media-kit/' %}
+    {% assign nav_current = true %}
+  {% endif %}
+{% endif %}
+{% if nav_current %}
+  <a href="{{ path | relative_url }}" aria-current="page">{{ nav_labels[forloop.index0] }}</a>
+{% else %}
+  <a href="{{ path | relative_url }}">{{ nav_labels[forloop.index0] }}</a>
+{% endif %}
 {% endfor %}
 </nav>
 </div>
