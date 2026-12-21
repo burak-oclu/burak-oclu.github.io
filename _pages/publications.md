@@ -7,7 +7,6 @@ nav_order: 2
 description: Selected research publications, teaching scholarship, conference contributions and theses.
 ---
 
-
 <p class="bo-lead">Explore my research across marketing, digital wellbeing, consumer behaviour and business information systems. This curated bibliography is based on publicly available university, publisher and repository records.</p>
 <div class="bo-actions"><a class="bo-action" href="https://scholar.google.com/citations?user=jV6o02EAAAAJ&amp;hl=en">Google Scholar</a><a class="bo-action secondary" href="https://orcid.org/0000-0001-6010-1442">ORCID</a><a class="bo-action secondary" href="/assets/bibliography/selected-works.bib" download>Download BibTeX</a></div>
 <div class="bo-filter"><input id="pub-search" type="search" aria-label="Search publications" placeholder="Search title, author or topic"><select id="pub-type" aria-label="Publication type"><option value="">All types</option><option>Teaching</option><option>Conference</option><option>Book chapter</option><option>Journal article</option><option>Thesis</option></select><select id="pub-year" aria-label="Publication year"><option value="">All years</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2018</option><option>2016</option><option>2015</option></select><button id="pub-reset" type="button">Reset filters</button></div>

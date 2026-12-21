@@ -1,81 +1,166 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.url == '/' %}Dr Dr Burak Öçlü{% else %}{{ page.title | escape }} | Dr Dr Burak Öçlü{% endif %}</title>
-<meta name="description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}">
-<link rel="canonical" href="{{ page.url | absolute_url }}">
-<meta property="og:type" content="{% if page.media_article %}article{% else %}website{% endif %}">
-<meta property="og:title" content="{{ page.title | escape }} | Dr Dr Burak Öçlü">
-<meta property="og:description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}">
-<meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:image" content="{{ '/assets/img/burak-profile-hd.svg' | absolute_url }}">
-<meta name="theme-color" content="#142438">
-<link rel="icon" href="{{ '/assets/img/academic-icon.svg' | relative_url }}" type="image/svg+xml">
-<script>try{if(localStorage.getItem("burak-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
-<link rel="stylesheet" href="{{ '/assets/css/academic-style-v8.css' | relative_url }}?v=2">
-<script src="{{ '/assets/js/academic-site-v7.js' | relative_url }}?v=2" defer></script>
-{% if page.url == '/' %}
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","@id":"https://www.burak.ie/#person","name":"Burak Öçlü","honorificPrefix":"Dr Dr","url":"https://www.burak.ie/","image":"https://www.burak.ie/assets/img/burak-profile-hd.svg","jobTitle":"Lecturer in Business and Digital Marketing","knowsAbout":["Digital marketing","Consumer behaviour","Videoconferencing fatigue","Business information systems","Sharing economy","Digital wellbeing"],"worksFor":{"@type":"CollegeOrUniversity","name":"Technological University Dublin","url":"https://www.tudublin.ie/"},"sameAs":["https://www.linkedin.com/in/burakoclu/","https://orcid.org/0000-0001-6010-1442","https://scholar.google.com/citations?user=jV6o02EAAAAJ&hl=en","https://github.com/burak-oclu"]}
-</script>
-{% endif %}
-<style>
-@media(max-width:980px){#bo-navigation:not(.bo-open){display:none!important}}
-.bo-footer{padding:14px 28px 11px}
-.bo-footer-inner{align-items:center;gap:14px}
-.bo-footer-inner>div:last-child{text-align:right}
-.bo-footer .bo-footer-note{max-width:var(--max);margin:7px auto 0;padding:0;text-align:center;font-size:.73rem;font-weight:400;line-height:1.4;color:#bdc9d6}
-@media(max-width:680px){
-  .bo-footer{padding:13px 20px 11px}
-  .bo-footer-inner{gap:7px;text-align:center}
-  .bo-footer-inner>div:last-child{text-align:center}
-  .bo-footer .bo-footer-note{margin-top:7px;font-size:.72rem;max-width:440px}
-}
-</style>
-{% if page.media_article %}
-<script type="application/ld+json" id="bo-research-schema">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":{{ page.article_date | jsonify }},"inLanguage":"en","url":{{ page.url | absolute_url | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"isPartOf":{"@type":"WebSite","url":"https://www.burak.ie/"}}</script>
-{% endif %}
-</head>
-<body>
-<a class="bo-skip" href="#main-content">Skip to content</a>
-<header class="bo-header">
-<div class="bo-nav-shell">
-<a class="bo-brand" href="{{ '/' | relative_url }}">Dr Dr Burak Öçlü</a>
-<div class="bo-nav-controls">
-<button class="bo-theme" id="bo-theme" type="button" aria-label="Switch to light theme" title="Change colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></button>
-<button class="bo-menu-toggle" id="bo-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bo-navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
-</div>
-<nav id="bo-navigation" aria-label="Main navigation">
-{% assign nav_paths = '/|/research/|/publications/|/teaching/|/projects/|/cv/|/updates/|/media/|/contact/' | split: '|' %}
-{% assign nav_labels = 'About|Research|Publications|Teaching|Projects|CV|Updates|Media & Press|Contact' | split: '|' %}
-{% for path in nav_paths %}
-{% assign nav_current = false %}
-{% if page.url == path %}
-  {% assign nav_current = true %}
-{% elsif path == '/media/' %}
-  {% assign insight_prefix = page.url | slice: 0, 10 %}
-  {% if insight_prefix == '/insights/' or page.url == '/media-kit/' %}
-    {% assign nav_current = true %}
-  {% endif %}
-{% endif %}
-{% if nav_current %}
-  <a href="{{ path | relative_url }}" aria-current="page">{{ nav_labels[forloop.index0] }}</a>
-{% else %}
-  <a href="{{ path | relative_url }}">{{ nav_labels[forloop.index0] }}</a>
-{% endif %}
-{% endfor %}
-</nav>
-</div>
-</header>
-<main id="main-content" class="bo-main{% if page.url == '/' %} bo-home{% endif %}">
-{% unless page.url == '/' %}
-<header class="bo-page-title"><h1>{{ page.title | escape }}</h1>{% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}</header>
-{% endunless %}
-<article>{{ content }}</article>
-</main>
-<footer class="bo-footer"><div class="bo-footer-inner"><div><strong>Dr Dr Burak Öçlü</strong><p>Lecturer · Technological University Dublin</p></div><div><a href="/contact/">Contact</a><span aria-hidden="true"> · </span><a href="/publications/">Publications</a><p>© {{ site.time | date: '%Y' }} · Built with Jekyll and <a href="https://github.com/alshedivat/al-folio">al-folio</a></p></div></div><p class="bo-footer-note">This is my personal academic website. The views expressed are my own and do not necessarily reflect the official position of TU Dublin.</p></footer>
-{% include academic_analytics.html %}
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if page.url == '/' %}Dr Dr Burak Öçlü{% else %}{{ page.title | escape }} | Dr Dr Burak Öçlü{% endif %}</title>
+    <meta name="description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}" />
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
+    <meta property="og:type" content="{% if page.media_article %}article{% else %}website{% endif %}" />
+    <meta property="og:title" content="{{ page.title | escape }} | Dr Dr Burak Öçlü" />
+    <meta property="og:description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
+    <meta property="og:image" content="{{ '/assets/img/burak-profile-hd.svg' | absolute_url }}" />
+    <meta name="theme-color" content="#142438" />
+    <link rel="icon" href="{{ '/assets/img/academic-icon.svg' | relative_url }}" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem("burak-theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="{{ '/assets/css/academic-style-v8.css' | relative_url }}?v=2" />
+    <script src="{{ '/assets/js/academic-site-v7.js' | relative_url }}?v=2" defer></script>
+    {% if page.url == '/' %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://www.burak.ie/#person",
+        "name": "Burak Öçlü",
+        "honorificPrefix": "Dr Dr",
+        "url": "https://www.burak.ie/",
+        "image": "https://www.burak.ie/assets/img/burak-profile-hd.svg",
+        "jobTitle": "Lecturer in Business and Digital Marketing",
+        "knowsAbout": [
+          "Digital marketing",
+          "Consumer behaviour",
+          "Videoconferencing fatigue",
+          "Business information systems",
+          "Sharing economy",
+          "Digital wellbeing"
+        ],
+        "worksFor": { "@type": "CollegeOrUniversity", "name": "Technological University Dublin", "url": "https://www.tudublin.ie/" },
+        "sameAs": [
+          "https://www.linkedin.com/in/burakoclu/",
+          "https://orcid.org/0000-0001-6010-1442",
+          "https://scholar.google.com/citations?user=jV6o02EAAAAJ&hl=en",
+          "https://github.com/burak-oclu"
+        ]
+      }
+    </script>
+    {% endif %}
+    <style>
+      @media (max-width: 980px) {
+        #bo-navigation:not(.bo-open) {
+          display: none !important;
+        }
+      }
+      .bo-footer {
+        padding: 14px 28px 11px;
+      }
+      .bo-footer-inner {
+        align-items: center;
+        gap: 14px;
+      }
+      .bo-footer-inner > div:last-child {
+        text-align: right;
+      }
+      .bo-footer .bo-footer-note {
+        max-width: var(--max);
+        margin: 7px auto 0;
+        padding: 0;
+        text-align: center;
+        font-size: 0.73rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: #bdc9d6;
+      }
+      @media (max-width: 680px) {
+        .bo-footer {
+          padding: 13px 20px 11px;
+        }
+        .bo-footer-inner {
+          gap: 7px;
+          text-align: center;
+        }
+        .bo-footer-inner > div:last-child {
+          text-align: center;
+        }
+        .bo-footer .bo-footer-note {
+          margin-top: 7px;
+          font-size: 0.72rem;
+          max-width: 440px;
+        }
+      }
+    </style>
+    {% if page.media_article %}
+    <script type="application/ld+json" id="bo-research-schema">
+      {"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":{{ page.article_date | jsonify }},"inLanguage":"en","url":{{ page.url | absolute_url | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"isPartOf":{"@type":"WebSite","url":"https://www.burak.ie/"}}
+    </script>
+    {% endif %}
+  </head>
+  <body>
+    <a class="bo-skip" href="#main-content">Skip to content</a>
+    <header class="bo-header">
+      <div class="bo-nav-shell">
+        <a class="bo-brand" href="{{ '/' | relative_url }}">Dr Dr Burak Öçlü</a>
+        <div class="bo-nav-controls">
+          <button class="bo-theme" id="bo-theme" type="button" aria-label="Switch to light theme" title="Change colour theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+            </svg>
+          </button>
+          <button
+            class="bo-menu-toggle"
+            id="bo-menu-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="bo-navigation"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg
+            ><span>Menu</span>
+          </button>
+        </div>
+        <nav id="bo-navigation" aria-label="Main navigation">
+          {% assign nav_paths = '/|/research/|/publications/|/teaching/|/projects/|/cv/|/updates/|/media/|/contact/' | split: '|' %} {% assign
+          nav_labels = 'About|Research|Publications|Teaching|Projects|CV|Updates|Media & Press|Contact' | split: '|' %} {% for path in nav_paths %} {%
+          assign nav_current = false %} {% if page.url == path %} {% assign nav_current = true %} {% elsif path == '/media/' %} {% assign
+          insight_prefix = page.url | slice: 0, 10 %} {% if insight_prefix == '/insights/' or page.url == '/media-kit/' %} {% assign nav_current =
+          true %} {% endif %} {% endif %} {% if nav_current %}
+          <a href="{{ path | relative_url }}" aria-current="page">{{ nav_labels[forloop.index0] }}</a>
+          {% else %}
+          <a href="{{ path | relative_url }}">{{ nav_labels[forloop.index0] }}</a>
+          {% endif %} {% endfor %}
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="bo-main{% if page.url == '/' %} bo-home{% endif %}">
+      {% unless page.url == '/' %}
+      <header class="bo-page-title">
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.description %}
+        <p>{{ page.description | escape }}</p>
+        {% endif %}
+      </header>
+      {% endunless %}
+      <article>{{ content }}</article>
+    </main>
+    <footer class="bo-footer">
+      <div class="bo-footer-inner">
+        <div>
+          <strong>Dr Dr Burak Öçlü</strong>
+          <p>Lecturer · Technological University Dublin</p>
+        </div>
+        <div>
+          <a href="/contact/">Contact</a><span aria-hidden="true"> · </span><a href="/publications/">Publications</a>
+          <p>© {{ site.time | date: '%Y' }} · Built with Jekyll and <a href="https://github.com/alshedivat/al-folio">al-folio</a></p>
+        </div>
+      </div>
+      <p class="bo-footer-note">
+        This is my personal academic website. The views expressed are my own and do not necessarily reflect the official position of TU Dublin.
+      </p>
+    </footer>
+    {% include academic_analytics.html %}
+  </body>
 </html>

@@ -7,7 +7,6 @@ nav_order: 5
 description: Academic appointments, qualifications and research experience.
 ---
 
-
 <div class="bo-actions"><a class="bo-action" href="/assets/pdf/academic-cv.pdf" download>Download Academic CV (PDF)</a><a class="bo-action secondary" href="/publications/">Publications</a></div>
 <section class="bo-section"><h2>Academic journey</h2><h3 class="bo-journey-subtitle">Academic appointments</h3>
 <div class="bo-timeline">
