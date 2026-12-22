@@ -54,6 +54,11 @@
       "passed": true
     },
     {
+      "route": "/insights/pay-it-forward/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/insights/premium-brand-authenticity/",
       "width": 320,
       "passed": true
@@ -205,6 +210,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/iyilik-zincirini-kiran-kisi/",
       "width": 320,
       "passed": true
     },
@@ -594,6 +604,11 @@
       "passed": true
     },
     {
+      "route": "/insights/pay-it-forward/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/insights/premium-brand-authenticity/",
       "width": 390,
       "passed": true
@@ -745,6 +760,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/iyilik-zincirini-kiran-kisi/",
       "width": 390,
       "passed": true
     },
@@ -1134,6 +1154,11 @@
       "passed": true
     },
     {
+      "route": "/insights/pay-it-forward/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/insights/premium-brand-authenticity/",
       "width": 768,
       "passed": true
@@ -1285,6 +1310,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/iyilik-zincirini-kiran-kisi/",
       "width": 768,
       "passed": true
     },
@@ -1674,6 +1704,11 @@
       "passed": true
     },
     {
+      "route": "/insights/pay-it-forward/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/insights/premium-brand-authenticity/",
       "width": 1024,
       "passed": true
@@ -1825,6 +1860,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/iyilik-zincirini-kiran-kisi/",
       "width": 1024,
       "passed": true
     },
@@ -2214,6 +2254,11 @@
       "passed": true
     },
     {
+      "route": "/insights/pay-it-forward/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/insights/premium-brand-authenticity/",
       "width": 1440,
       "passed": true
@@ -2365,6 +2410,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/iyilik-zincirini-kiran-kisi/",
       "width": 1440,
       "passed": true
     },
