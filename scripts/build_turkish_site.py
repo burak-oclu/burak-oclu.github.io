@@ -287,8 +287,8 @@ def jsonld(doc, key, data, tag=None):
 # used for social crawlers; modern browsers select WebP without downloading both.
 COVERS = {
     '/insights/premium-brand-authenticity/': {
-        'en': ('premium-brand-authenticity', 'A wrapped Christmas present dissolving into a digital wireframe.'),
-        'tr': ('premium-brand-authenticity', 'Dijital çizime dönüşen bir Noel hediyesi.'),
+        'en': ('premium-brand-authenticity-en', 'A wrapped Christmas present dissolving into a digital wireframe.'),
+        'tr': ('premium-brand-authenticity-tr', 'Dijital çizime dönüşen bir Noel hediyesi.'),
     },
     '/insights/subscription-cancellation/': {
         'en': ('subscription-cancellation-en', "A smartphone showing account settings, illustrating the difficulty of cancelling digital subscriptions."),

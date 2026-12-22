@@ -182,10 +182,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     prefix = '/tr' if route == '/tr/' else ''
                     archive = '/insights/' if not prefix else turkish_route('/insights/')
                     assert page.locator(f'.bo-hero a[href="{prefix}{archive}"]').count() == 1
-                    for slug in ('premium-brand-authenticity', 'buy-now-pay-later-consumer-behaviour', 'discount-psychology-reference-prices'):
+                    latest = page.locator(f'.bo-section-head:has(a[href="{prefix}{archive}"]) + .bo-grid .bo-card')
+                    assert latest.count() == 2, f'Expected two latest notes: {route}'
+                    for index, slug in enumerate(('premium-brand-authenticity', 'discount-psychology-reference-prices')):
                         article_route = f'/insights/{slug}/'
                         if prefix: article_route = turkish_route(article_route)
-                        assert page.locator(f'.bo-card[href="{prefix}{article_route}"]').count() == 1
+                        assert latest.nth(index).get_attribute('href') == prefix + article_route
+                if route in ('/media/', '/tr/medya/'):
+                    target = '/insights/premium-brand-authenticity/'
+                    if route.startswith('/tr/'): target = '/tr' + turkish_route(target)
+                    assert page.locator(f'.bo-card[href="{target}"]').count() == 1
                 if route in ('/insights/', '/tr/arastirma-notlari/'):
                     assert page.locator('.bo-grid .bo-card').count() == 20
                     for slug in ('premium-brand-authenticity', 'subscription-cancellation', 'after-hours-work-messages', 'buy-now-pay-later-consumer-behaviour', 'discount-psychology-reference-prices'):
@@ -225,7 +231,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         stem = 'spotify-wrapped-2026' if slug == 'why-we-advertise-spotify-for-free' else slug
                         jpg = f'/assets/img/research-covers/{stem}-{lang}.jpg'
                         webp = f'/assets/img/research-covers/{stem}-{lang}.webp'
-                        if slug in ('free-returns-and-consumer-behaviour', 'is-zoom-fatigue-still-a-thing', 'subscription-cancellation', 'after-hours-work-messages'):
+                        if slug in ('premium-brand-authenticity', 'free-returns-and-consumer-behaviour', 'is-zoom-fatigue-still-a-thing', 'subscription-cancellation', 'after-hours-work-messages'):
                             assert (root / jpg.lstrip('/')).is_file() and (root / webp.lstrip('/')).is_file(), f'Missing new localized cover: {route}'
                         if (root / jpg.lstrip('/')).is_file():
                             cover = page.locator('.bo-article-cover img')
