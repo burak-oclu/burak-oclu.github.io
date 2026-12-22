@@ -9,7 +9,6 @@ article_date: "2026-12-22"
 
 <section class="bo-section bo-insight">
 <p class="bo-note">Marketing commentary · 22 December 2026</p>
-<p><small>AI-generated editorial illustration created for this commentary. It is not a photograph.</small></p>
 <p>As a Volvo customer, I recently received a Christmas message from Volvo Car Ireland. It featured a car parked outside a beautifully decorated home, with Christmas presents on its roof.</p>
 <p>It was a pleasant image, until I read the small print at the bottom:</p>
 <blockquote>Car shown is authentic. Surroundings have been AI-generated for illustrative purposes.</blockquote>

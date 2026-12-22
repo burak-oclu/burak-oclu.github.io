@@ -21,6 +21,5 @@ article_date: "2026-12-22"
 <p>Now imagine the same two options on a screen facing the barista. Would you press a different button? Even if you pressed the very same one, would you feel any different about it?</p>
 <p>I believe the customer who put €5 in the tip jar when they say the gesture made their morning. I can easily imagine someone walking out with their coffee, having spent nothing, feeling every bit as pleased.</p>
 <p>Suppose the woman who left the first €5 was thinking, “I’d love the next person to have a coffee on me.” Wouldn’t the person who breaks the chain be doing exactly what she had in mind?</p>
-<p><small>Cover illustration generated with AI.</small></p>
 </section>
 <div class="bo-actions"><a class="bo-action secondary" href="/insights/">All research notes</a></div>
