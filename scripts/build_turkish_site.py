@@ -9,7 +9,7 @@ from html import escape
 from urllib.parse import urlsplit
 
 root = Path(sys.argv[1])
-routes = ('/insights/premium-brand-authenticity/', '/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/')
+routes = ('/insights/pay-it-forward/','/insights/premium-brand-authenticity/', '/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/')
 assert set(TR_ROUTES) == set(routes), 'Every bilingual page needs an explicit Turkish URL'
 assert len(set(TR_ROUTES.values())) == len(routes), 'Duplicate Turkish URLs'
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
@@ -49,6 +49,7 @@ def translate(text):
 
 # Search metadata is kept apart from the visible page headings and translations.
 SEO = {
+  "/insights/pay-it-forward/": ["The person who breaks the chain | Burak Öçlü", "İyilik zincirini kıran kişi | Burak Öçlü", "Someone has paid for your coffee. Would you feel free to walk away if the barista could see your choice?", "Birisi kahvenizi ısmarladı. Barista seçiminizi görebilseydi sıradaki kişi için ödeme yapmadan rahatça çıkabilir miydiniz?"],
   "/insights/premium-brand-authenticity/": ["Could human effort become a new form of luxury in the age of AI? | Burak Öçlü","Yapay zekâ çağında insan emeği yeni bir lüks hâline gelebilir mi? | Burak Öçlü","A Volvo customer's reflection on AI-generated holiday advertising, perceived authenticity and the expectations we have of premium brands.","Volvo'nun Noel mesajından hareketle yapay zekâ kullanımı, marka özgünlüğü ve premium marka algısı üzerine bir tüketici değerlendirmesi."],
   "/": [
     "Burak Öçlü | Digital Marketing & Consumer Behaviour",
@@ -243,6 +244,7 @@ PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/pay-it-forward/': ('/research/#behaviour', '/insights/impulse-buying/', '/insights/buy-now-pay-later-consumer-behaviour/'),
     '/insights/premium-brand-authenticity/': ('/research/#marketing', '/insights/why-we-advertise-spotify-for-free/', '/insights/ai-christmas-shopping/'),
     '/insights/buy-now-pay-later-consumer-behaviour/': ('/research/#behaviour', '/insights/christmas-instalment-shopping/', '/insights/free-returns-and-consumer-behaviour/'),
     '/insights/discount-psychology-reference-prices/': ('/research/#behaviour', '/insights/black-friday-consumer-value/', '/insights/online-discounts/'),
@@ -286,6 +288,10 @@ def jsonld(doc, key, data, tag=None):
 # Each article may opt in to a pair of small local cover assets. JPEG is
 # used for social crawlers; modern browsers select WebP without downloading both.
 COVERS = {
+    '/insights/pay-it-forward/': {
+        'en': ('pay-it-forward-en', 'A cappuccino beside a card reader on a café counter.'),
+        'tr': ('pay-it-forward-tr', 'Kafe tezgâhında bir fincan kapuçino ve ödeme terminali.'),
+    },
     '/insights/premium-brand-authenticity/': {
         'en': ('premium-brand-authenticity-en', 'A wrapped Christmas present dissolving into a digital wireframe.'),
         'tr': ('premium-brand-authenticity-tr', 'Dijital çizime dönüşen bir Noel hediyesi.'),
@@ -488,7 +494,7 @@ def page_seo(doc, route, lang):
         doc.select_one('main > article').append(section)
     if route=='/research/':
         for fragment, targets in {'fatigue':('/insights/after-hours-work-messages/','/insights/is-zoom-fatigue-still-a-thing/','/insights/video-meeting-fatigue/','/insights/digital-fatigue-at-work/','/insights/hybrid-working/'),
-                                  'behaviour':('/insights/discount-psychology-reference-prices/','/insights/buy-now-pay-later-consumer-behaviour/','/insights/free-returns-and-consumer-behaviour/','/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
+                                  'behaviour':('/insights/pay-it-forward/','/insights/discount-psychology-reference-prices/','/insights/buy-now-pay-later-consumer-behaviour/','/insights/free-returns-and-consumer-behaviour/','/insights/impulse-buying/','/insights/online-discounts/','/insights/supermarket-shopping-paths/','/insights/black-friday-consumer-value/','/insights/january-consumer-behaviour/'),
                                   'marketing':('/insights/subscription-cancellation/', '/insights/why-we-advertise-spotify-for-free/', '/insights/social-media-purchasing/', '/insights/ai-christmas-shopping/')}.items():
             section=doc.find(id=fragment)
             if not section: continue

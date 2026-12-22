@@ -395,3 +395,5 @@ What does a 50% discount actually tell us?|Yüzde 50 indirim gerçekten avantajl
 Why reference prices and personalised promotions can influence perceived value, even when the final price is not the best offer.|Referans fiyatlar ve kişiye özel kampanyalar, ödediğimiz tutarı ve avantaj algımızı nasıl farklılaştırıyor?
 Could human effort become a new form of luxury in the age of AI?|Yapay zekâ çağında insan emeği yeni bir lüks hâline gelebilir mi?
 A Volvo customer's reflection on AI-generated holiday advertising, perceived authenticity and the expectations we have of premium brands.|Volvo'nun Noel mesajından hareketle yapay zekâ kullanımı, marka özgünlüğü ve premium marka algısı üzerine bir tüketici değerlendirmesi.
+The person who breaks the chain|İyilik zincirini kıran kişi
+Someone has paid for your coffee. Would you feel free to walk away if the barista could see your choice?|Birisi kahvenizi ısmarladı. Barista seçiminizi görebilseydi sıradaki kişi için ödeme yapmadan rahatça çıkabilir miydiniz?
