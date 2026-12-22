@@ -54,6 +54,11 @@
       "passed": true
     },
     {
+      "route": "/insights/premium-brand-authenticity/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/insights/",
       "width": 320,
       "passed": true
@@ -200,6 +205,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/volvo-noel-mesaji/",
       "width": 320,
       "passed": true
     },
@@ -584,6 +594,11 @@
       "passed": true
     },
     {
+      "route": "/insights/premium-brand-authenticity/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/insights/",
       "width": 390,
       "passed": true
@@ -730,6 +745,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/volvo-noel-mesaji/",
       "width": 390,
       "passed": true
     },
@@ -1114,6 +1134,11 @@
       "passed": true
     },
     {
+      "route": "/insights/premium-brand-authenticity/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/insights/",
       "width": 768,
       "passed": true
@@ -1260,6 +1285,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/volvo-noel-mesaji/",
       "width": 768,
       "passed": true
     },
@@ -1644,6 +1674,11 @@
       "passed": true
     },
     {
+      "route": "/insights/premium-brand-authenticity/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/insights/",
       "width": 1024,
       "passed": true
@@ -1790,6 +1825,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/volvo-noel-mesaji/",
       "width": 1024,
       "passed": true
     },
@@ -2174,6 +2214,11 @@
       "passed": true
     },
     {
+      "route": "/insights/premium-brand-authenticity/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/insights/",
       "width": 1440,
       "passed": true
@@ -2320,6 +2365,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/volvo-noel-mesaji/",
       "width": 1440,
       "passed": true
     },
