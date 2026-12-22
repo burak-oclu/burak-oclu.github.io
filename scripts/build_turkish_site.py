@@ -9,7 +9,7 @@ from html import escape
 from urllib.parse import urlsplit
 
 root = Path(sys.argv[1])
-routes = ('/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/')
+routes = ('/insights/premium-brand-authenticity/', '/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/')
 assert set(TR_ROUTES) == set(routes), 'Every bilingual page needs an explicit Turkish URL'
 assert len(set(TR_ROUTES.values())) == len(routes), 'Duplicate Turkish URLs'
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
@@ -49,6 +49,7 @@ def translate(text):
 
 # Search metadata is kept apart from the visible page headings and translations.
 SEO = {
+  "/insights/premium-brand-authenticity/": ["Is a Real Christmas Photograph Too Much to Ask from a Premium Brand? | Burak Öçlü","Premium Bir Markadan Gerçek Bir Noel Fotoğrafı Beklemek Çok mu? | Burak Öçlü","A Volvo customer's reflection on AI-generated holiday advertising, perceived authenticity and the expectations we have of premium brands.","Volvo'nun Noel mesajından hareketle yapay zekâ kullanımı, marka özgünlüğü ve premium marka algısı üzerine bir tüketici değerlendirmesi."],
   "/": [
     "Burak Öçlü | Digital Marketing & Consumer Behaviour",
     "Burak Öçlü | Dijital Pazarlama ve Tüketici Davranışları",
@@ -242,6 +243,7 @@ PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/premium-brand-authenticity/': ('/research/#marketing', '/insights/why-we-advertise-spotify-for-free/', '/insights/ai-christmas-shopping/'),
     '/insights/buy-now-pay-later-consumer-behaviour/': ('/research/#behaviour', '/insights/christmas-instalment-shopping/', '/insights/free-returns-and-consumer-behaviour/'),
     '/insights/discount-psychology-reference-prices/': ('/research/#behaviour', '/insights/black-friday-consumer-value/', '/insights/online-discounts/'),
     '/insights/subscription-cancellation/': ('/research/#marketing', '/insights/online-discounts/', '/insights/free-returns-and-consumer-behaviour/'),
@@ -284,6 +286,10 @@ def jsonld(doc, key, data, tag=None):
 # Each article may opt in to a pair of small local cover assets. JPEG is
 # used for social crawlers; modern browsers select WebP without downloading both.
 COVERS = {
+    '/insights/premium-brand-authenticity/': {
+        'en': ('premium-brand-authenticity', 'A wrapped Christmas present dissolving into a digital wireframe.'),
+        'tr': ('premium-brand-authenticity', 'Dijital çizime dönüşen bir Noel hediyesi.'),
+    },
     '/insights/subscription-cancellation/': {
         'en': ('subscription-cancellation-en', "A smartphone showing account settings, illustrating the difficulty of cancelling digital subscriptions."),
         'tr': ('subscription-cancellation-tr', "Dijital abonelik iptallerinin zorluğunu anlatan, hesap ayarları açık bir akıllı telefon."),

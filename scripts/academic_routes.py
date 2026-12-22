@@ -2,6 +2,7 @@
 from urllib.parse import urlsplit, urlunsplit
 
 TR_ROUTES = {
+    "/insights/premium-brand-authenticity/": "/arastirma-notlari/volvo-noel-mesaji/",
     "/": "/",
     "/research/": "/arastirma/",
     "/publications/": "/yayinlar/",

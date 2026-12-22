@@ -393,3 +393,5 @@ Buy now, pay later: When the payment becomes part of the purchase decision|Taksi
 How the presentation of instalments influences perceived prices, product choices and consumer behaviour at checkout.|Ödeme ekranında taksitlerin sunuluş biçimi, fiyat algımızı ve alışveriş tercihlerimizi nasıl etkiliyor?
 What does a 50% discount actually tell us?|Yüzde 50 indirim gerçekten avantajlı bir alışveriş yaptığımız anlamına mı geliyor?
 Why reference prices and personalised promotions can influence perceived value, even when the final price is not the best offer.|Referans fiyatlar ve kişiye özel kampanyalar, ödediğimiz tutarı ve avantaj algımızı nasıl farklılaştırıyor?
+Is a Real Christmas Photograph Too Much to Ask from a Premium Brand?|Premium Bir Markadan Gerçek Bir Noel Fotoğrafı Beklemek Çok mu?
+A Volvo customer's reflection on AI-generated holiday advertising, perceived authenticity and the expectations we have of premium brands.|Volvo'nun Noel mesajından hareketle yapay zekâ kullanımı, marka özgünlüğü ve premium marka algısı üzerine bir tüketici değerlendirmesi.
