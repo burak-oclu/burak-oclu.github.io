@@ -1,6 +1,6 @@
 ---
 layout: academic
-title: "Is a Real Christmas Photograph Too Much to Ask from a Premium Brand?"
+title: "Could human effort become a new form of luxury in the age of AI?"
 permalink: /insights/premium-brand-authenticity/
 description: "A Volvo customer's reflection on AI-generated holiday advertising, perceived authenticity and the expectations we have of premium brands."
 media_article: true

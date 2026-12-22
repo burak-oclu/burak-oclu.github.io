@@ -49,7 +49,7 @@ def translate(text):
 
 # Search metadata is kept apart from the visible page headings and translations.
 SEO = {
-  "/insights/premium-brand-authenticity/": ["Is a Real Christmas Photograph Too Much to Ask from a Premium Brand? | Burak Öçlü","Premium Bir Markadan Gerçek Bir Noel Fotoğrafı Beklemek Çok mu? | Burak Öçlü","A Volvo customer's reflection on AI-generated holiday advertising, perceived authenticity and the expectations we have of premium brands.","Volvo'nun Noel mesajından hareketle yapay zekâ kullanımı, marka özgünlüğü ve premium marka algısı üzerine bir tüketici değerlendirmesi."],
+  "/insights/premium-brand-authenticity/": ["Could human effort become a new form of luxury in the age of AI? | Burak Öçlü","Volvo’nun Noel Mesajında Beni Düşündüren Küçük Bir Not | Burak Öçlü","A Volvo customer's reflection on AI-generated holiday advertising, perceived authenticity and the expectations we have of premium brands.","Volvo'nun Noel mesajından hareketle yapay zekâ kullanımı, marka özgünlüğü ve premium marka algısı üzerine bir tüketici değerlendirmesi."],
   "/": [
     "Burak Öçlü | Digital Marketing & Consumer Behaviour",
     "Burak Öçlü | Dijital Pazarlama ve Tüketici Davranışları",
