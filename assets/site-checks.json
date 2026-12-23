@@ -54,6 +54,21 @@
       "passed": true
     },
     {
+      "route": "/insights/personal-data-receipt/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/marketing-and-infinite-scroll/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/insights/unused-christmas-gift-cards/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/insights/pay-it-forward/",
       "width": 320,
       "passed": true
@@ -210,6 +225,21 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/kisisel-verilerimin-fisi-nerede/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/pazarlama-ve-sonsuz-kaydirma/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/unutulan-hediye-kartlari/",
       "width": 320,
       "passed": true
     },
@@ -604,6 +634,21 @@
       "passed": true
     },
     {
+      "route": "/insights/personal-data-receipt/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/marketing-and-infinite-scroll/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/insights/unused-christmas-gift-cards/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/insights/pay-it-forward/",
       "width": 390,
       "passed": true
@@ -760,6 +805,21 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/kisisel-verilerimin-fisi-nerede/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/pazarlama-ve-sonsuz-kaydirma/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/unutulan-hediye-kartlari/",
       "width": 390,
       "passed": true
     },
@@ -1154,6 +1214,21 @@
       "passed": true
     },
     {
+      "route": "/insights/personal-data-receipt/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/marketing-and-infinite-scroll/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/insights/unused-christmas-gift-cards/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/insights/pay-it-forward/",
       "width": 768,
       "passed": true
@@ -1310,6 +1385,21 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/kisisel-verilerimin-fisi-nerede/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/pazarlama-ve-sonsuz-kaydirma/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/unutulan-hediye-kartlari/",
       "width": 768,
       "passed": true
     },
@@ -1704,6 +1794,21 @@
       "passed": true
     },
     {
+      "route": "/insights/personal-data-receipt/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/marketing-and-infinite-scroll/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/insights/unused-christmas-gift-cards/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/insights/pay-it-forward/",
       "width": 1024,
       "passed": true
@@ -1860,6 +1965,21 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/kisisel-verilerimin-fisi-nerede/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/pazarlama-ve-sonsuz-kaydirma/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/unutulan-hediye-kartlari/",
       "width": 1024,
       "passed": true
     },
@@ -2254,6 +2374,21 @@
       "passed": true
     },
     {
+      "route": "/insights/personal-data-receipt/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/marketing-and-infinite-scroll/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/insights/unused-christmas-gift-cards/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/insights/pay-it-forward/",
       "width": 1440,
       "passed": true
@@ -2410,6 +2545,21 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/kisisel-verilerimin-fisi-nerede/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/pazarlama-ve-sonsuz-kaydirma/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/unutulan-hediye-kartlari/",
       "width": 1440,
       "passed": true
     },
