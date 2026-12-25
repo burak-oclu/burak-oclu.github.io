@@ -19,3 +19,4 @@ Each bilingual research note has one cover per language, with a WebP for modern 
 - `christmas-delivery-scam-messages-{en,tr}.{jpg,webp}`
 - `subscription-cancellation-{en,tr}.{jpg,webp}`
 - `after-hours-work-messages-{en,tr}.{jpg,webp}`
+- `ai-spend-your-money-{en,tr}.{jpg,webp}`

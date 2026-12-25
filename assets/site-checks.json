@@ -54,6 +54,11 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-spend-your-money/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/insights/personal-data-receipt/",
       "width": 320,
       "passed": true
@@ -225,6 +230,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/yapay-zekanin-paranizi-harcamasina-izin-verir-miydiniz/",
       "width": 320,
       "passed": true
     },
@@ -634,6 +644,11 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-spend-your-money/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/insights/personal-data-receipt/",
       "width": 390,
       "passed": true
@@ -805,6 +820,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/yapay-zekanin-paranizi-harcamasina-izin-verir-miydiniz/",
       "width": 390,
       "passed": true
     },
@@ -1214,6 +1234,11 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-spend-your-money/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/insights/personal-data-receipt/",
       "width": 768,
       "passed": true
@@ -1385,6 +1410,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/yapay-zekanin-paranizi-harcamasina-izin-verir-miydiniz/",
       "width": 768,
       "passed": true
     },
@@ -1794,6 +1824,11 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-spend-your-money/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/insights/personal-data-receipt/",
       "width": 1024,
       "passed": true
@@ -1965,6 +2000,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/yapay-zekanin-paranizi-harcamasina-izin-verir-miydiniz/",
       "width": 1024,
       "passed": true
     },
@@ -2374,6 +2414,11 @@
       "passed": true
     },
     {
+      "route": "/insights/ai-spend-your-money/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/insights/personal-data-receipt/",
       "width": 1440,
       "passed": true
@@ -2545,6 +2590,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/yapay-zekanin-paranizi-harcamasina-izin-verir-miydiniz/",
       "width": 1440,
       "passed": true
     },
