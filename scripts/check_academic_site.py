@@ -246,6 +246,31 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 if (route.startswith('/insights/') or route.startswith('/tr/arastirma-notlari/')) and route not in ('/insights/', '/tr/arastirma-notlari/'):
                     assert page.locator('.bo-insight').count() == 1
                     assert page.locator('#bo-research-schema').count() == 1
+                    assert page.locator('main.bo-reading').count() == 1
+                    assert page.locator('#bo-reading-css').count() == 1
+                    assert page.locator('.bo-insight').evaluate(
+                        'el => parseFloat(getComputedStyle(el).fontSize)'
+                    ) >= 17
+                    headings = page.locator('.bo-insight h2, .bo-insight h3, .bo-insight h4').evaluate_all(
+                        """nodes => nodes.filter(h => h.textContent.trim() &&
+                        !h.closest('nav, aside, footer, .bo-related, [hidden]')).map(h => h.id)"""
+                    )
+                    toc = page.locator('.bo-article-toc')
+                    assert toc.count() == int(len(headings) >= 2)
+                    if len(headings) >= 2:
+                        assert toc.get_attribute('open') is None
+                        links = toc.locator('a')
+                        assert links.count() == len(headings)
+                        assert links.evaluate_all(
+                            'nodes => nodes.map(a => decodeURIComponent(a.hash.slice(1)))'
+                        ) == headings
+                        assert all(headings) and len(set(headings)) == len(headings)
+                        toc.locator('summary').click()
+                        assert links.first.is_visible()
+                        links.first.click()
+                        assert page.evaluate('decodeURIComponent(location.hash.slice(1))') == headings[0]
+                else:
+                    assert page.locator('#bo-reading-css').count() == 0
                 if route in ('/media-kit/', '/tr/basin-kiti/'):
                     lang = 'tr' if route.startswith('/tr/') else 'en'
                     assert page.locator(f'a[href="/assets/pdf/media-kit-{lang}.pdf"]').count() == 1

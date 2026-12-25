@@ -4,6 +4,7 @@ import re
 import json
 import sys
 from bs4 import BeautifulSoup, NavigableString, Comment
+from article_readability import apply_article_readability
 from academic_routes import TR_ROUTES, turkish_route, turkish_target
 from html import escape
 from urllib.parse import urlsplit
@@ -830,6 +831,9 @@ for route in routes:
     optimize_home(tr,route,'tr')
     finalize_cover_metadata(english,route,'en')
     finalize_cover_metadata(tr,route,'tr')
+    if route.startswith('/insights/') and route != '/insights/':
+        apply_article_readability(english,'en')
+        apply_article_readability(tr,'tr')
     path.write_text(str(english),encoding='utf-8')
     out=root / 'tr' / turkish_route(route).strip('/') / 'index.html'
     out.parent.mkdir(parents=True,exist_ok=True)
