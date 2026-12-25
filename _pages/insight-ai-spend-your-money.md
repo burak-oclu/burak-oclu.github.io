@@ -8,7 +8,7 @@ article_date: "2026-12-25"
 ---
 
 <section class="bo-section bo-insight">
-<p class="bo-note">Consumer behaviour · 25 December 2026 | Burak Öçlü</p>
+<p class="bo-note">Consumer behaviour · 25 December 2026</p>
 <p>Imagine you want to buy a new television. Instead of visiting several websites, reading dozens of reviews and comparing prices, you tell an AI assistant what your budget is.</p>
 <p>Within seconds, it gives you three options.</p>
 <p>Perhaps you like the first suggestion and decide to buy it. But would you give the same assistant access to your bank account and let it shop without asking you first?</p>
