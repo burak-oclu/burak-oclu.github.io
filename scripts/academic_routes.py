@@ -2,6 +2,7 @@
 from urllib.parse import urlsplit, urlunsplit
 
 TR_ROUTES = {
+    "/insights/ai-spend-your-money/": "/arastirma-notlari/yapay-zekanin-paranizi-harcamasina-izin-verir-miydiniz/",
     "/insights/unused-christmas-gift-cards/": "/arastirma-notlari/unutulan-hediye-kartlari/",
     "/insights/marketing-and-infinite-scroll/": "/arastirma-notlari/pazarlama-ve-sonsuz-kaydirma/",
     "/insights/personal-data-receipt/": "/arastirma-notlari/kisisel-verilerimin-fisi-nerede/",
