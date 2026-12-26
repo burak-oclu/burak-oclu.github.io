@@ -783,10 +783,25 @@ for route in routes:
             node.parent['value']=str(node).strip()
             node.replace_with(types.get(str(node).strip(),translate(str(node))))
             continue
+        # Turkish academic ranks depend on the institution; do not change the English title.
+        if str(node).strip() == 'Lecturer' or str(node).strip().startswith('Lecturer ·'):
+            appointment = node.find_parent(class_=('bo-event', 'bo-card'))
+            institution = appointment.find('strong') if appointment else None
+            if institution and institution.get_text(strip=True).split(' · ', 1)[0] in (
+                'İstanbul Kültür University', 'İstanbul Kültür Üniversitesi'
+            ):
+                node.replace_with(str(node).replace('Lecturer', 'Öğretim Görevlisi', 1))
+                continue
         if node.find_parent(class_='bo-event') and str(node).strip() in ('Lecturer in Business and Digital Marketing', 'Lecturer in Marketing', 'Lecturer'):
             node.replace_with('Dr. Öğretim Üyesi')
             continue
         node.replace_with(translate(str(node)))
+    if route in ('/', '/cv/', '/teaching/'):
+        appointments = [
+            card for card in tr.select('.bo-event, .bo-card')
+            if card.find('strong') and card.find('strong').get_text(strip=True).split(' · ', 1)[0] == 'İstanbul Kültür Üniversitesi'
+        ]
+        assert appointments and all('Öğretim Görevlisi' in card.get_text() and 'Dr. Öğretim Üyesi' not in card.get_text() for card in appointments), f'Incorrect Kültür University title: {route}'
     for tag in tr.select('[aria-label], [title], [placeholder], [alt]'):
         for attr in ('aria-label','title','placeholder','alt'):
             if tag.has_attr(attr):
