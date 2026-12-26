@@ -54,6 +54,11 @@
       "passed": true
     },
     {
+      "route": "/insights/permanent-sales/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/insights/ai-spend-your-money/",
       "width": 320,
       "passed": true
@@ -230,6 +235,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/her-gun-indirim-varsa-gercek-fiyat-nedir/",
       "width": 320,
       "passed": true
     },
@@ -644,6 +654,11 @@
       "passed": true
     },
     {
+      "route": "/insights/permanent-sales/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/insights/ai-spend-your-money/",
       "width": 390,
       "passed": true
@@ -820,6 +835,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/her-gun-indirim-varsa-gercek-fiyat-nedir/",
       "width": 390,
       "passed": true
     },
@@ -1234,6 +1254,11 @@
       "passed": true
     },
     {
+      "route": "/insights/permanent-sales/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/insights/ai-spend-your-money/",
       "width": 768,
       "passed": true
@@ -1410,6 +1435,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/her-gun-indirim-varsa-gercek-fiyat-nedir/",
       "width": 768,
       "passed": true
     },
@@ -1824,6 +1854,11 @@
       "passed": true
     },
     {
+      "route": "/insights/permanent-sales/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/insights/ai-spend-your-money/",
       "width": 1024,
       "passed": true
@@ -2000,6 +2035,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/her-gun-indirim-varsa-gercek-fiyat-nedir/",
       "width": 1024,
       "passed": true
     },
@@ -2414,6 +2454,11 @@
       "passed": true
     },
     {
+      "route": "/insights/permanent-sales/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/insights/ai-spend-your-money/",
       "width": 1440,
       "passed": true
@@ -2590,6 +2635,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/her-gun-indirim-varsa-gercek-fiyat-nedir/",
       "width": 1440,
       "passed": true
     },
