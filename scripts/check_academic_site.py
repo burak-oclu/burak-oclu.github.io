@@ -198,6 +198,15 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         target = f'/insights/{slug}/'
                         if route.startswith('/tr/'): target = '/tr' + turkish_route(target)
                         assert page.locator(f'.bo-grid .bo-card[href="{target}"]').count() == 1
+                example_prices = {
+                    '/tr/arastirma-notlari/yapay-zekanin-paranizi-harcamasina-izin-verir-miydiniz/': ('25.000 tl', '22.500 tl'),
+                    '/tr/arastirma-notlari/unutulan-hediye-kartlari/': ('1.500 tl', '350 tl'),
+                    '/tr/arastirma-notlari/iyilik-zincirini-kiran-kisi/': ('150 tl', '900 tl'),
+                }
+                if route in example_prices:
+                    article = ' '.join(page.locator('.bo-insight p').all_inner_texts()).casefold()
+                    assert all(price in article for price in example_prices[route]), f'Missing Turkish lira examples: {route}'
+                    assert '€' not in article and 'avro' not in article, f'Unlocalized example: {route}'
                 if route == '/tr/arastirma-notlari/yilbasi-ve-taksitli-alisveris/':
                     assert '6.000 tl' in body_text and '€120' not in body_text
                     assert page.locator('.bo-insight a[href="https://doi.org/10.33437/ksusbd.739952"]').count() == 1
