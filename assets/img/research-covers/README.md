@@ -20,3 +20,4 @@ Each bilingual research note has one cover per language, with a WebP for modern 
 - `subscription-cancellation-{en,tr}.{jpg,webp}`
 - `after-hours-work-messages-{en,tr}.{jpg,webp}`
 - `ai-spend-your-money-{en,tr}.{jpg,webp}`
+- `permanent-sales-{en,tr}.{jpg,webp}`
