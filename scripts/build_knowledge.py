@@ -1,9 +1,11 @@
-"""Build the bilingual evergreen knowledge hub from editorial guide records."""
+"""Build the bilingual Knowledge Hub with evergreen guides and linked research notes."""
 from pathlib import Path
 from bs4 import BeautifulSoup
 from xml.etree import ElementTree as ET
 from html import escape as E
 import json,sys
+from academic_routes import TR_ROUTES
+from knowledge_categories import CATEGORIES, categories_for, category_routes
 root=Path(sys.argv[1])
 data=json.loads(Path('scripts/knowledge_guides.json').read_text(encoding='utf-8'))
 hosts=['https://www.burak.ie','https://www.burak.name.tr']
@@ -11,11 +13,42 @@ bases=['/knowledge/','/bilgi-merkezi/']
 ns='http://www.sitemaps.org/schemas/sitemap/0.9';xh='http://www.w3.org/1999/xhtml'
 ET.register_namespace('',ns);ET.register_namespace('xhtml',xh)
 date='2026-12-13'
+# Use the existing research-note archive for display order and editorial card text.
+# The canonical route map also picks up newly published bilingual notes automatically.
+note_routes = [route for route in TR_ROUTES if route.startswith('/insights/') and route != '/insights/']
+def archive_notes(folder, archive, local_routes):
+    doc = BeautifulSoup((folder / archive.strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+    prefix = '/tr' if archive != '/insights/' else ''
+    route_set = set(local_routes)
+    cards = {}
+    for entry in doc.select('main article a.bo-card[href]'):
+        href = entry['href'].removeprefix(prefix) if prefix else entry['href']
+        title = entry.find('strong')
+        description = entry.find('span')
+        if href in route_set and title:
+            cards[href] = (title.get_text(' ', strip=True), description.get_text(' ', strip=True) if description else '')
+    # Fall back to the note's own localized page if its archive card is not yet present.
+    for route in local_routes:
+        if route in cards:
+            continue
+        note = BeautifulSoup((folder / route.strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+        title = note.select_one('main h1') or note.find('h1')
+        desc = note.select_one('meta[name="description"]')
+        assert title, f'Missing research note title: {route}'
+        cards[route] = (title.get_text(' ', strip=True), desc.get('content', '') if desc else '')
+    return cards
+
+en_notes = archive_notes(root, '/insights/', note_routes)
+tr_notes = archive_notes(root / 'tr', TR_ROUTES['/insights/'], [TR_ROUTES[r] for r in note_routes])
+placements = {r: categories_for(r.strip('/').split('/')[-1], *en_notes[r]) for r in en_notes}
+assert set(placements) == set(note_routes)
+assert all(set(ids) <= {c[0] for c in CATEGORIES} for ids in placements.values())
+guide_routes = {tuple(g['slug']): [bases[j]+g['category'][j]+'/'+g['slug'][j]+'/' for j in range(2)] for g in data}
 for i in range(2):
     tr=i==1; lang='tr' if tr else 'en'; prefix='/tr' if tr else ''
     def L(a,b):return b if tr else a
     def link(path,label):return f'<a href="{E(prefix+path,quote=True)}">{E(label)}</a>'
-    def card(path,title,desc):return f'<a class="brt-card" href="{E(prefix+path,quote=True)}"><h2>{E(title)}</h2><p>{E(desc)}</p><strong>{L("Read more","Devamını oku")} →</strong></a>'
+    def card(path,title,desc,heading=2):return f'<a class="brt-card" href="{E(prefix+path,quote=True)}"><h{heading}>{E(title)}</h{heading}><p>{E(desc)}</p><strong>{L("Read more","Devamını oku")} →</strong></a>'
     folder=root/'tr' if tr else root
     template=BeautifulSoup((folder/'tools/index.html').read_text(encoding='utf-8'),'html.parser')
     pages=[]
@@ -49,21 +82,51 @@ for i in range(2):
         out=folder/route.strip('/')/'index.html';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(str(doc),encoding='utf-8')
         pages.append(routes)
     hubtitle=L('Knowledge Hub','Bilgi Merkezi')
-    hubdesc=L('Research-informed guides for students, researchers and anyone interested in digital business and communication.','Öğrenciler, araştırmacılar ve dijital iş dünyasıyla ilgilenenler için bilimsel kaynaklara dayalı rehberler.')
+    hubdesc=L('Research-informed guides and research notes, organised by topic for students, researchers and curious readers.','Öğrenciler, araştırmacılar ve konuya ilgi duyan okurlar için konularına göre düzenlenmiş bilimsel kaynaklara dayalı rehberler ve araştırma notları.')
     cats=[]
+    category_titles = {c[0]: c[2:4] for c in CATEGORIES}
     for g in data:
         cat=[bases[j]+g['category'][j]+'/' for j in range(2)]
-        guide=[cat[j]+g['slug'][j]+'/' for j in range(2)]
-        cats.append(card(cat[i],g['categoryTitle'][i],g['categoryDesc'][i]))
-        render(cat,g['categoryTitle'][i],g['categoryDesc'][i],'<p>'+link(bases[i],'← '+hubtitle)+'</p><div class="brt-grid">'+card(guide[i],g['title'][i],g['description'][i])+'</div>')
+        guide=guide_routes[tuple(g['slug'])]
         sections=''.join('<section id="section-'+str(n)+'"><h2>'+E(s[i][0])+'</h2><p>'+E(s[i][1])+'</p></section>' for n,s in enumerate(g['sections'],1))
         toc='<nav aria-label="'+L('Contents','İçindekiler')+'"><h2>'+L('On this page','Bu sayfada')+'</h2><ol>'+''.join('<li><a href="#section-'+str(n)+'">'+E(s[i][0])+'</a></li>' for n,s in enumerate(g['sections'],1))+'</ol></nav>'
         refs=g['references']+([g['localRefs'][i]] if 'localRefs' in g else [])
         refhtml='<h2>'+L('Sources and further reading','Kaynaklar ve ileri okuma')+'</h2><ul>'+''.join('<li><a href="'+E(url,quote=True)+'">'+E(label)+'</a></li>' for label,url in refs)+'</ul>'
-        related='<h2>'+L('Related resources','İlgili kaynaklar')+'</h2><ul>'+''.join('<li>'+link(r[2+i],r[i])+'</li>' for r in g['related'])+'</ul>'
+        related='<h2>'+L('Related resources','İlgili kaynaklar')+'</h2><ul>'+''.join('<li>'+link(TR_ROUTES.get(r[2],r[3]) if tr else r[2],r[i])+'</li>' for r in g['related'])+'</ul>'
         note='<p class="brt-small">'+L('Editorial guide · 13 December 2026 · A synthesis of cited sources, not a report of new research. Prepared with AI assistance; personal author review pending.','Editoryal rehber · 13 Aralık 2026 · Atıf verilen kaynakların sentezidir, yeni bir araştırma raporu değildir. Yapay zekâ desteğiyle hazırlanmıştır; kişisel yazar incelemesi beklenmektedir.')+'</p>'
-        render(guide,g['title'][i],g['description'][i],'<p>'+link(bases[i],hubtitle)+' / '+link(cat[i],g['categoryTitle'][i])+'</p>'+note+toc+sections+refhtml+related,True)
-    render(bases,hubtitle,hubdesc,'<p>'+E(hubdesc)+'</p><div class="brt-grid">'+''.join(cats)+'</div><p>'+link('/tools/',L('Explore free online tools','Ücretsiz çevrimiçi araçları keşfedin'))+'</p>')
+        render(guide,g['title'][i],g['description'][i],'<p>'+link(bases[i],hubtitle)+' / '+link(cat[i],category_titles[g['category'][0]][i])+'</p>'+note+toc+sections+refhtml+related,True)
+    for category in CATEGORIES:
+        key, _, en_title, tr_title, en_desc, tr_desc = category
+        cat = category_routes(category)
+        title, desc = L(en_title, tr_title), L(en_desc, tr_desc)
+        # Pricing psychology is also useful to consumer-behaviour readers,
+        # but it keeps its original Digital Marketing URL and canonical page.
+        guides = [g for g in data if g['category'][0] == key or (
+            key == 'consumer-behaviour' and g['slug'][0] == 'pricing-psychology')]
+        notes = [r for r in en_notes if key in placements[r]]
+        count = L(f'{len(notes)} research note' + ('s' if len(notes) != 1 else ''), f'{len(notes)} araştırma notu')
+        if guides:
+            count = L(f'{len(guides)} guide' + ('s' if len(guides) != 1 else ''), f'{len(guides)} rehber') + ' · ' + count
+        cats.append(card(cat[i], title, desc+' '+count+'.'))
+        category_body = '<p>'+link(bases[i],'← '+hubtitle)+'</p>'
+        if guides:
+            category_body += '<section class="knowledge-guides"><h2>'+L('Essential guides','Temel rehberler')+'</h2><div class="brt-grid">'+''.join(
+                card(guide_routes[tuple(g['slug'])][i],g['title'][i],g['description'][i],3) for g in guides
+            )+'</div></section>'
+        if notes:
+            category_body += '<section class="knowledge-notes"><h2>'+L('Research notes','Araştırma notları')+'</h2><div class="brt-grid">'+''.join(
+                card(TR_ROUTES[r] if tr else r, *(tr_notes[TR_ROUTES[r]] if tr else en_notes[r]), heading=3) for r in notes
+            )+'</div></section>'
+        category_body += '<p>'+link(TR_ROUTES['/insights/'] if tr else '/insights/',L('All research notes','Tüm araştırma notları'))+'</p>'
+        render(cat,title,desc,category_body)
+    render(bases,hubtitle,hubdesc,'<div class="brt-grid knowledge-categories">'+''.join(cats)+'</div><p>'+link('/tools/',L('Explore free online tools','Ücretsiz çevrimiçi araçları keşfedin'))+' · '+link(TR_ROUTES['/insights/'] if tr else '/insights/',L('All research notes','Tüm araştırma notları'))+'</p>')
+    # Make the archive and topic-based collection discoverable in both directions.
+    archive_path = folder / L('insights/index.html','arastirma-notlari/index.html')
+    archive_doc = BeautifulSoup(archive_path.read_text(encoding='utf-8'), 'html.parser')
+    archive_grid = archive_doc.select_one('main article .bo-grid')
+    if archive_grid:
+        archive_grid.insert_before(BeautifulSoup('<p class="bo-note">'+link(bases[i],L('Browse by topic in the Knowledge Hub','Bilgi Merkezi’nde konularına göre inceleyin'))+'</p>', 'html.parser'))
+        archive_path.write_text(str(archive_doc),encoding='utf-8')
     # Preserve the compact navigation: place the hub on the homepage, research page and tools page.
     for path in [folder/'index.html',folder/L('research/index.html','arastirma/index.html'),folder/'tools/index.html']:
         doc=BeautifulSoup(path.read_text(encoding='utf-8'),'html.parser')
@@ -110,4 +173,4 @@ for i in range(2):
             entry=ET.SubElement(entries,'{'+ns+'}url');ET.SubElement(entry,'{'+ns+'}loc').text=url
             for code,j in [('en',0),('tr',1),('x-default',0)]:ET.SubElement(entry,'{'+xh+'}link',rel='alternate',hreflang=code,href=hosts[j]+routes[j])
         tree.write(path,encoding='utf-8',xml_declaration=True)
-print('Built both Knowledge Hubs, category pages and starter guides.')
+print(f'Built both Knowledge Hubs: {len(CATEGORIES)} categories, {len(data)} guides, {len(note_routes)} unique research notes.')

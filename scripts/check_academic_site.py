@@ -16,7 +16,18 @@ from academic_routes import TR_ROUTES, turkish_route
 assert set(all_routes) == set(TR_ROUTES)
 tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/', '/tools/net-salary/', '/tools/mortgage/', '/tools/ev-charging/', '/tools/deposit-interest/', '/tools/electricity-cost/', '/tools/rent-vs-buy/', '/tools/apa7-citation-generator/', '/tools/reference-consistency-checker/', '/tools/word-count-planner/']
 routes = all_routes + ['/tr'+turkish_route(r) for r in all_routes] + tool_routes + ['/tr'+r for r in tool_routes]
-knowledge_routes = ['/knowledge/', '/knowledge/research-methods/', '/knowledge/research-methods/sample-size/', '/knowledge/digital-marketing/', '/knowledge/digital-marketing/pricing-psychology/', '/knowledge/digital-wellbeing/', '/knowledge/digital-wellbeing/videoconferencing-fatigue/', '/tr/bilgi-merkezi/', '/tr/bilgi-merkezi/arastirma-yontemleri/', '/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/', '/tr/bilgi-merkezi/dijital-pazarlama/', '/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/', '/tr/bilgi-merkezi/dijital-yorgunluk/', '/tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/']
+from knowledge_categories import CATEGORIES, category_routes, NOTE_CATEGORIES
+from bs4 import BeautifulSoup
+knowledge_guides = json.loads(Path('scripts/knowledge_guides.json').read_text(encoding='utf-8'))
+knowledge_routes = ['/knowledge/', '/tr/bilgi-merkezi/']
+for category in CATEGORIES:
+    en, tr = category_routes(category)
+    knowledge_routes += [en, '/tr'+tr]
+for guide in knowledge_guides:
+    knowledge_routes += [
+        '/knowledge/'+guide['category'][0]+'/'+guide['slug'][0]+'/',
+        '/tr/bilgi-merkezi/'+guide['category'][1]+'/'+guide['slug'][1]+'/',
+    ]
 routes += knowledge_routes
 for path in ('assets/css/academic-style-v8.css', 'assets/js/academic-site-v7.js',
              'assets/js/academic-publications.js', 'assets/img/burak-profile-hd.svg',
@@ -29,6 +40,26 @@ for route in routes:
     assert 'id="navbar"' not in html, f'Legacy navigation: {route}'
     if route.startswith('/tr/'):
         assert f'https://www.burak.name.tr{route[3:]}' in html, f'Missing Turkish canonical: {route}'
+# Check the topic archive covers every canonical note in both languages.
+note_routes = [r for r in TR_ROUTES if r.startswith('/insights/') and r != '/insights/']
+for i, prefix, hub in [(0, '', '/knowledge/'), (1, '/tr', '/bilgi-merkezi/')]:
+    hub_doc = BeautifulSoup((root / (prefix+hub).strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+    assert {a['href'] for a in hub_doc.select('.knowledge-categories a.brt-card')} == {
+        prefix+category_routes(c)[i] for c in CATEGORIES
+    }, f'Incorrect Knowledge Hub category list: {prefix}'
+    seen = set()
+    for category in CATEGORIES:
+        route = prefix+category_routes(category)[i]
+        doc = BeautifulSoup((root / route.strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+        notes = [a['href'] for a in doc.select('.knowledge-notes a.brt-card[href]')]
+        assert notes and len(notes) == len(set(notes)), f'Empty or duplicate category notes: {route}'
+        expected = {prefix+(TR_ROUTES[r] if i else r) for r in note_routes
+                    if category[0] in NOTE_CATEGORIES.get(r.strip('/').split('/')[-1], ())}
+        assert expected <= set(notes), f'Missing editorial note assignments: {route}'
+        for href in notes + [a['href'] for a in doc.select('.knowledge-guides a.brt-card[href]')]:
+            assert (root / href.strip('/') / 'index.html').is_file(), f'Broken Knowledge Hub link: {href}'
+        seen.update(notes)
+    assert seen == {prefix+(TR_ROUTES[r] if i else r) for r in note_routes}, f'Incomplete Knowledge Hub notes: {prefix}'
 for old, new in TR_ROUTES.items():
     if old != new:
         alias = (root / 'tr' / old.strip('/') / 'index.html').read_text(encoding='utf-8')
@@ -161,7 +192,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     atu = page.locator('.bo-event, .bo-card').filter(has_text='Atlantic Technological University')
                     assert ('Dr. Öğretim Üyesi' if route.startswith('/tr/') else 'Lecturer in BIS') in atu.inner_text(), f'Wrong ATU appointment title: {route}'
                     if route.startswith('/tr/'):
-                        assert body_text.count('öğretim görevlisi') == 1, f'Unexpected Turkish title outside Galway appointment: {route}'
+                        kultur = page.locator('.bo-event, .bo-card').filter(has_text='İstanbul Kültür Üniversitesi')
+                        assert kultur.count() == 1 and 'Öğretim Görevlisi' in kultur.inner_text(), f'Wrong Kültür University title: {route}'
+                        assert 'Dr. Öğretim Üyesi' not in kultur.inner_text(), f'Incorrect Turkish title: {route}'
+                        assert body_text.count('öğretim görevlisi') == 2, f'Unexpected Turkish title outside Galway and Kültür appointments: {route}'
                 if route in ('/', '/tr/'):
                     assert page.locator('.bo-section + .bo-metrics').evaluate("el => getComputedStyle(el).borderTopWidth === '0px' && getComputedStyle(el.previousElementSibling).borderBottomWidth === '1px'"), 'Duplicate separator above homepage metrics'
                     portrait = page.locator('.bo-portrait img')
@@ -193,7 +227,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         if route.startswith('/tr/'): target = '/tr' + turkish_route(target)
                         assert page.locator(f'.bo-card[href="{target}"]').count() == 1
                 if route in ('/insights/', '/tr/arastirma-notlari/'):
-                    assert page.locator('.bo-grid .bo-card').count() == 26
+                    assert page.locator('.bo-grid .bo-card').count() == len(note_routes)
                     for slug in ('permanent-sales', 'ai-spend-your-money', 'personal-data-receipt', 'marketing-and-infinite-scroll', 'unused-christmas-gift-cards', 'pay-it-forward', 'premium-brand-authenticity', 'subscription-cancellation', 'after-hours-work-messages', 'buy-now-pay-later-consumer-behaviour', 'discount-psychology-reference-prices'):
                         target = f'/insights/{slug}/'
                         if route.startswith('/tr/'): target = '/tr' + turkish_route(target)
