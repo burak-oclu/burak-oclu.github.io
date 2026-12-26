@@ -544,37 +544,12 @@
       "passed": true
     },
     {
-      "route": "/knowledge/research-methods/",
-      "width": 320,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/research-methods/sample-size/",
-      "width": 320,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/",
-      "width": 320,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/pricing-psychology/",
-      "width": 320,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/",
-      "width": 320,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
-      "width": 320,
-      "passed": true
-    },
-    {
       "route": "/tr/bilgi-merkezi/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/",
       "width": 320,
       "passed": true
     },
@@ -584,7 +559,17 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "route": "/knowledge/consumer-behaviour/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/",
       "width": 320,
       "passed": true
     },
@@ -594,12 +579,47 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "route": "/knowledge/digital-wellbeing/",
       "width": 320,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/sample-size/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/pricing-psychology/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 320,
       "passed": true
     },
@@ -1144,37 +1164,12 @@
       "passed": true
     },
     {
-      "route": "/knowledge/research-methods/",
-      "width": 390,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/research-methods/sample-size/",
-      "width": 390,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/",
-      "width": 390,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/pricing-psychology/",
-      "width": 390,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/",
-      "width": 390,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
-      "width": 390,
-      "passed": true
-    },
-    {
       "route": "/tr/bilgi-merkezi/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/",
       "width": 390,
       "passed": true
     },
@@ -1184,7 +1179,17 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "route": "/knowledge/consumer-behaviour/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/",
       "width": 390,
       "passed": true
     },
@@ -1194,12 +1199,47 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "route": "/knowledge/digital-wellbeing/",
       "width": 390,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/sample-size/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/pricing-psychology/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 390,
       "passed": true
     },
@@ -1744,37 +1784,12 @@
       "passed": true
     },
     {
-      "route": "/knowledge/research-methods/",
-      "width": 768,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/research-methods/sample-size/",
-      "width": 768,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/",
-      "width": 768,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/pricing-psychology/",
-      "width": 768,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/",
-      "width": 768,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
-      "width": 768,
-      "passed": true
-    },
-    {
       "route": "/tr/bilgi-merkezi/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/",
       "width": 768,
       "passed": true
     },
@@ -1784,7 +1799,17 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "route": "/knowledge/consumer-behaviour/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/",
       "width": 768,
       "passed": true
     },
@@ -1794,12 +1819,47 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "route": "/knowledge/digital-wellbeing/",
       "width": 768,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/sample-size/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/pricing-psychology/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 768,
       "passed": true
     },
@@ -2344,37 +2404,12 @@
       "passed": true
     },
     {
-      "route": "/knowledge/research-methods/",
-      "width": 1024,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/research-methods/sample-size/",
-      "width": 1024,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/",
-      "width": 1024,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/pricing-psychology/",
-      "width": 1024,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/",
-      "width": 1024,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
-      "width": 1024,
-      "passed": true
-    },
-    {
       "route": "/tr/bilgi-merkezi/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/",
       "width": 1024,
       "passed": true
     },
@@ -2384,7 +2419,17 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "route": "/knowledge/consumer-behaviour/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/",
       "width": 1024,
       "passed": true
     },
@@ -2394,12 +2439,47 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "route": "/knowledge/digital-wellbeing/",
       "width": 1024,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/sample-size/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/pricing-psychology/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 1024,
       "passed": true
     },
@@ -2944,37 +3024,12 @@
       "passed": true
     },
     {
-      "route": "/knowledge/research-methods/",
-      "width": 1440,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/research-methods/sample-size/",
-      "width": 1440,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/",
-      "width": 1440,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-marketing/pricing-psychology/",
-      "width": 1440,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/",
-      "width": 1440,
-      "passed": true
-    },
-    {
-      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
-      "width": 1440,
-      "passed": true
-    },
-    {
       "route": "/tr/bilgi-merkezi/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/",
       "width": 1440,
       "passed": true
     },
@@ -2984,7 +3039,17 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "route": "/knowledge/consumer-behaviour/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/",
       "width": 1440,
       "passed": true
     },
@@ -2994,12 +3059,47 @@
       "passed": true
     },
     {
-      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "route": "/knowledge/digital-wellbeing/",
       "width": 1440,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/sample-size/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/pricing-psychology/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 1440,
       "passed": true
     },

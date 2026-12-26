@@ -25,7 +25,8 @@
 .brt-card:hover {
   border-color: currentColor;
 }
-.brt-card h2 {
+.brt-card h2,
+.brt-card h3 {
   font-size: 1.2rem;
   margin: 10px 0;
 }

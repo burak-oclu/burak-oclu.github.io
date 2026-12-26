@@ -44,8 +44,10 @@
 - [Anket araştırmasında örneklem büyüklüğü nasıl hesaplanır?](https://www.burak.name.tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/)
 - [Dijital Pazarlama](https://www.burak.name.tr/bilgi-merkezi/dijital-pazarlama/)
 - [Fiyatlandırma psikolojisi: 99,99 TL neden 100 TL'den farklı gelir?](https://www.burak.name.tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/)
-- [Dijital Yaşam ve Yorgunluk](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/)
+- [Dijital İyi Oluş](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/)
 - [Video konferans yorgunluğu nedir?](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/)
+- [Tüketici Davranışları](https://www.burak.name.tr/bilgi-merkezi/tuketici-davranislari/)
+- [Yapay Zekâ ve Dijital Ekonomi](https://www.burak.name.tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/)
 
 ## Araştırma notları
 

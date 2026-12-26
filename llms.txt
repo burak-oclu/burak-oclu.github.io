@@ -42,6 +42,8 @@
 ## Knowledge Hub guides
 
 - [Knowledge Hub](https://www.burak.ie/knowledge/)
+- [AI and the Digital Economy](https://www.burak.ie/knowledge/ai-digital-economy/)
+- [Consumer Behaviour](https://www.burak.ie/knowledge/consumer-behaviour/)
 - [Digital Marketing](https://www.burak.ie/knowledge/digital-marketing/)
 - [Pricing psychology: why €9.99 feels different from €10](https://www.burak.ie/knowledge/digital-marketing/pricing-psychology/)
 - [Digital Wellbeing](https://www.burak.ie/knowledge/digital-wellbeing/)
