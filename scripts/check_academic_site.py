@@ -231,6 +231,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         if route.startswith('/tr/'): target = '/tr' + turkish_route(target)
                         assert page.locator(f'.bo-card[href="{target}"]').count() == 1
                 if route in ('/insights/', '/tr/arastirma-notlari/'):
+                    assert 'Short explanations of published research for a general audience.' not in page.locator('main article').inner_text()
+                    assert 'Yayımlanmış araştırmaların genel okuyucuya yönelik kısa açıklamaları.' not in page.locator('main article').inner_text()
                     assert page.locator('.bo-grid .bo-card').count() == len(note_routes)
                     gallery = page.locator('.bo-insight-cover-grid')
                     cards = gallery.locator('a.bo-insight-cover-card')
