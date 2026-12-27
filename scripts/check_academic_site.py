@@ -216,6 +216,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert 'burak-profile-hd.svg' not in portrait.get_attribute('src')
                     assert page.locator('.bo-portrait').evaluate("el => getComputedStyle(el).overflow === 'hidden' && getComputedStyle(el).borderTopLeftRadius === '18px'"), 'Portrait crop or shape incorrect'
                     assert '100+' in page.locator('.bo-metrics').inner_text()
+                    research = page.locator('.bo-research-interests')
+                    research_cards = research.locator('a.bo-card')
+                    research_path = '/tr' + turkish_route('/research/') if route == '/tr/' else '/research/'
+                    assert [card.get_attribute('href') for card in research_cards.all()] == [
+                        research_path + '#' + fragment for fragment in ('marketing', 'bis', 'fatigue', 'behaviour')
+                    ], f'Missing research links: {route}'
+                    expected_columns = 1 if width <= 350 else 2 if width <= 900 else 4
+                    assert research.locator('.bo-grid').evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == expected_columns
+                    assert all(card.bounding_box()['height'] >= 48 for card in research_cards.all()), f'Research link touch target too small: {route}'
+                    assert research.locator('.bo-card span').count() == 0, f'Research cards should remain compact: {route}'
                 if route in ('/', '/tr/'):
                     prefix = '/tr' if route == '/tr/' else ''
                     archive = '/insights/' if not prefix else turkish_route('/insights/')

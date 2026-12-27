@@ -27,11 +27,11 @@ latest_posts:
 </section>
 <section class="bo-section"><div class="bo-section-head"><h2>Latest research notes</h2><a href="/insights/">All research notes</a></div><div class="bo-grid"><a class="bo-card" href="/insights/permanent-sales/"><strong>If Everything Is Always on Sale, What Is the Real Price?</strong><span>How repeated discounts can change the price we expect to pay, and why that matters for retailers and shoppers.</span></a><a class="bo-card" href="/insights/ai-spend-your-money/"><strong>Would You Let AI Spend Your Money?</strong><span>We increasingly ask AI what to buy. Are we ready to let it do the shopping for us?</span></a></div></section>
 <div class="bo-metrics"><div><strong>2</strong><span>Doctoral Degrees</span></div><div><strong>100+</strong><span>Academic Citations</span><small>December 2026</small></div><div><strong>3</strong><span>Countries of Study</span></div></div>
-<section class="bo-section"><h2>Research interests</h2><div class="bo-grid">
-<a class="bo-card" href="/research/#marketing"><strong>Digital Marketing</strong><span>Digital platforms, social media and the sharing economy.</span></a>
-<a class="bo-card" href="/research/#bis"><strong>Business Information Systems</strong><span>Technology use, user experience and digital interaction.</span></a>
-<a class="bo-card" href="/research/#fatigue"><strong>Videoconferencing Fatigue</strong><span>Digital wellbeing, stress and engagement.</span></a>
-<a class="bo-card" href="/research/#behaviour"><strong>Consumer Behaviour</strong><span>Decision-making, neuromarketing and cognitive engagement.</span></a></div></section>
+<section class="bo-section bo-research-interests"><h2>Research interests</h2><div class="bo-grid">
+<a class="bo-card" href="/research/#marketing"><strong>Digital Marketing</strong></a>
+<a class="bo-card" href="/research/#bis"><strong>Business Information Systems</strong></a>
+<a class="bo-card" href="/research/#fatigue"><strong>Videoconferencing Fatigue</strong></a>
+<a class="bo-card" href="/research/#behaviour"><strong>Consumer Behaviour</strong></a></div></section>
 <section class="bo-section"><h2>For journalists</h2><p>Research-based explanations of digital marketing, consumer behaviour and video meeting fatigue, with information for media enquiries.</p><div class="bo-actions"><a href="/media/" class="bo-action secondary" >Media &amp; Press</a><a href="/insights/" class="bo-action secondary" >Expert Insights</a></div></section>
 <section class="bo-section"><h2>About me</h2><p>I teach business and digital marketing at Technological University Dublin. My academic work combines marketing and information systems to investigate how people engage with digital environments. My research spans videoconferencing fatigue, consumer decision-making, the sharing economy and user experience.</p><p>My international academic background includes doctoral research in Ireland and Türkiye, a master's degree in supply chain management, undergraduate studies in business administration and an Erasmus exchange in Germany.</p></section>
 <section class="bo-section"><div class="bo-section-head"><h2>Academic journey</h2><a href="/cv/">Full CV →</a></div><h3 class="bo-journey-subtitle">Academic appointments</h3>

@@ -1030,3 +1030,38 @@ html[lang="tr"] .bo-grid > * {
   aspect-ratio: 1200/630;
   border-radius: 12px;
 }
+
+/* Compact research-interest links on the bilingual homepage. */
+.bo-home .bo-research-interests {
+  padding: 20px 0;
+}
+.bo-home .bo-research-interests h2 {
+  margin-bottom: 10px;
+}
+.bo-home .bo-research-interests .bo-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.bo-home .bo-research-interests .bo-card {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 9px 12px;
+}
+.bo-home .bo-research-interests .bo-card strong {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .bo-home .bo-research-interests .bo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 350px) {
+  .bo-home .bo-research-interests .bo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
