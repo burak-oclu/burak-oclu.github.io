@@ -123,6 +123,9 @@ for i in range(2):
     # Make the archive and topic-based collection discoverable in both directions.
     archive_path = folder / L('insights/index.html','arastirma-notlari/index.html')
     archive_doc = BeautifulSoup(archive_path.read_text(encoding='utf-8'), 'html.parser')
+    # Remove the visible archive subtitle, retaining descriptive SEO metadata.
+    for subtitle in archive_doc.select('.bo-page-title p'):
+        subtitle.decompose()
     archive_grid = archive_doc.select_one('main article .bo-grid')
     if archive_grid:
         archive_grid.insert_before(BeautifulSoup('<p class="bo-note">'+link(bases[i],L('Browse by topic in the Knowledge Hub','Bilgi Merkezi’nde konularına göre inceleyin'))+'</p>', 'html.parser'))
