@@ -41,13 +41,26 @@
 
 - [Bilgi Merkezi](https://www.burak.name.tr/bilgi-merkezi/)
 - [Araştırma Yöntemleri](https://www.burak.name.tr/bilgi-merkezi/arastirma-yontemleri/)
+- [APA 7 kaynak gösterme: metin içi atıftan kaynakçaya](https://www.burak.name.tr/bilgi-merkezi/arastirma-yontemleri/apa-kaynak-gosterme/)
+- [Cronbach alfa bize ne anlatır?](https://www.burak.name.tr/bilgi-merkezi/arastirma-yontemleri/cronbach-alfa/)
+- [İstatistiksel test nasıl seçilir?](https://www.burak.name.tr/bilgi-merkezi/arastirma-yontemleri/istatistiksel-test-secimi/)
 - [Anket araştırmasında örneklem büyüklüğü nasıl hesaplanır?](https://www.burak.name.tr/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/)
 - [Dijital Pazarlama](https://www.burak.name.tr/bilgi-merkezi/dijital-pazarlama/)
+- [Dijital pazarlamada A/B testi nasıl yapılır?](https://www.burak.name.tr/bilgi-merkezi/dijital-pazarlama/ab-testi/)
+- [Dijital pazarlama nedir? Uygulamalı bir başlangıç](https://www.burak.name.tr/bilgi-merkezi/dijital-pazarlama/dijital-pazarlama-temelleri/)
 - [Fiyatlandırma psikolojisi: 99,99 TL neden 100 TL'den farklı gelir?](https://www.burak.name.tr/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/)
 - [Bilinçli Dijital Yaşam](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/)
+- [Dijital bildirimler ve dikkat: kesintileri yönetmek](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/dijital-bildirimler/)
+- [Hibrit çalışma: toplantıları ve çalışma sınırlarını düzenlemek](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/hibrit-calisma-duzeni/)
 - [Video konferans yorgunluğu nedir?](https://www.burak.name.tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/)
 - [Tüketici Davranışları](https://www.burak.name.tr/bilgi-merkezi/tuketici-davranislari/)
+- [Algılanan değer: en ucuz ürün neden her zaman en iyi seçenek değildir?](https://www.burak.name.tr/bilgi-merkezi/tuketici-davranislari/algilanan-deger/)
+- [Dürtüsel satın alma: plansız alışveriş nasıl gerçekleşir?](https://www.burak.name.tr/bilgi-merkezi/tuketici-davranislari/plansiz-satin-alma/)
+- [Zihinsel muhasebe: paramızı zihnimizde nasıl ayırıyoruz?](https://www.burak.name.tr/bilgi-merkezi/tuketici-davranislari/zihinsel-muhasebe/)
 - [Yapay Zekâ ve Dijital Ekonomi](https://www.burak.name.tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/)
+- [Çevrimiçi platformlar ve paylaşım ekonomisi nasıl çalışır?](https://www.burak.name.tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/cevrimici-platformlar/)
+- [Kişisel veriler: dijital hizmetler neden bilgi istiyor?](https://www.burak.name.tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/kisisel-veriler/)
+- [Yapay zekâ önerileri nasıl değerlendirilir?](https://www.burak.name.tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/yapay-zeka-onerilerini-degerlendirme/)
 
 ## Araştırma notları
 

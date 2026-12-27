@@ -609,6 +609,66 @@
       "passed": true
     },
     {
+      "route": "/knowledge/research-methods/choosing-a-statistical-test/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/istatistiksel-test-secimi/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/cronbach-alpha/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/cronbach-alfa/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/apa-referencing/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/apa-kaynak-gosterme/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/perceived-value/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/algilanan-deger/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/impulse-buying/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/plansiz-satin-alma/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/mental-accounting/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/zihinsel-muhasebe/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-marketing/pricing-psychology/",
       "width": 320,
       "passed": true
@@ -619,12 +679,82 @@
       "passed": true
     },
     {
+      "route": "/knowledge/digital-marketing/digital-marketing-fundamentals/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/dijital-pazarlama-temelleri/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/ab-testing/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/ab-testi/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 320,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/digital-notifications/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/dijital-bildirimler/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/hybrid-work-practices/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/hibrit-calisma-duzeni/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/evaluating-ai-recommendations/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/yapay-zeka-onerilerini-degerlendirme/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/personal-data/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/kisisel-veriler/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/online-platforms/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/cevrimici-platformlar/",
       "width": 320,
       "passed": true
     },
@@ -1229,6 +1359,66 @@
       "passed": true
     },
     {
+      "route": "/knowledge/research-methods/choosing-a-statistical-test/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/istatistiksel-test-secimi/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/cronbach-alpha/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/cronbach-alfa/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/apa-referencing/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/apa-kaynak-gosterme/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/perceived-value/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/algilanan-deger/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/impulse-buying/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/plansiz-satin-alma/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/mental-accounting/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/zihinsel-muhasebe/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-marketing/pricing-psychology/",
       "width": 390,
       "passed": true
@@ -1239,12 +1429,82 @@
       "passed": true
     },
     {
+      "route": "/knowledge/digital-marketing/digital-marketing-fundamentals/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/dijital-pazarlama-temelleri/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/ab-testing/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/ab-testi/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 390,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/digital-notifications/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/dijital-bildirimler/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/hybrid-work-practices/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/hibrit-calisma-duzeni/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/evaluating-ai-recommendations/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/yapay-zeka-onerilerini-degerlendirme/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/personal-data/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/kisisel-veriler/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/online-platforms/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/cevrimici-platformlar/",
       "width": 390,
       "passed": true
     },
@@ -1849,6 +2109,66 @@
       "passed": true
     },
     {
+      "route": "/knowledge/research-methods/choosing-a-statistical-test/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/istatistiksel-test-secimi/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/cronbach-alpha/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/cronbach-alfa/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/apa-referencing/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/apa-kaynak-gosterme/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/perceived-value/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/algilanan-deger/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/impulse-buying/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/plansiz-satin-alma/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/mental-accounting/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/zihinsel-muhasebe/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-marketing/pricing-psychology/",
       "width": 768,
       "passed": true
@@ -1859,12 +2179,82 @@
       "passed": true
     },
     {
+      "route": "/knowledge/digital-marketing/digital-marketing-fundamentals/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/dijital-pazarlama-temelleri/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/ab-testing/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/ab-testi/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 768,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/digital-notifications/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/dijital-bildirimler/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/hybrid-work-practices/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/hibrit-calisma-duzeni/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/evaluating-ai-recommendations/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/yapay-zeka-onerilerini-degerlendirme/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/personal-data/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/kisisel-veriler/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/online-platforms/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/cevrimici-platformlar/",
       "width": 768,
       "passed": true
     },
@@ -2469,6 +2859,66 @@
       "passed": true
     },
     {
+      "route": "/knowledge/research-methods/choosing-a-statistical-test/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/istatistiksel-test-secimi/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/cronbach-alpha/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/cronbach-alfa/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/apa-referencing/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/apa-kaynak-gosterme/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/perceived-value/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/algilanan-deger/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/impulse-buying/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/plansiz-satin-alma/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/mental-accounting/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/zihinsel-muhasebe/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-marketing/pricing-psychology/",
       "width": 1024,
       "passed": true
@@ -2479,12 +2929,82 @@
       "passed": true
     },
     {
+      "route": "/knowledge/digital-marketing/digital-marketing-fundamentals/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/dijital-pazarlama-temelleri/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/ab-testing/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/ab-testi/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 1024,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/digital-notifications/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/dijital-bildirimler/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/hybrid-work-practices/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/hibrit-calisma-duzeni/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/evaluating-ai-recommendations/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/yapay-zeka-onerilerini-degerlendirme/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/personal-data/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/kisisel-veriler/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/online-platforms/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/cevrimici-platformlar/",
       "width": 1024,
       "passed": true
     },
@@ -3089,6 +3609,66 @@
       "passed": true
     },
     {
+      "route": "/knowledge/research-methods/choosing-a-statistical-test/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/istatistiksel-test-secimi/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/cronbach-alpha/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/cronbach-alfa/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/research-methods/apa-referencing/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/arastirma-yontemleri/apa-kaynak-gosterme/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/perceived-value/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/algilanan-deger/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/impulse-buying/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/plansiz-satin-alma/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/consumer-behaviour/mental-accounting/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/tuketici-davranislari/zihinsel-muhasebe/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-marketing/pricing-psychology/",
       "width": 1440,
       "passed": true
@@ -3099,12 +3679,82 @@
       "passed": true
     },
     {
+      "route": "/knowledge/digital-marketing/digital-marketing-fundamentals/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/dijital-pazarlama-temelleri/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-marketing/ab-testing/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-pazarlama/ab-testi/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
       "width": 1440,
       "passed": true
     },
     {
       "route": "/tr/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/digital-notifications/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/dijital-bildirimler/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/digital-wellbeing/hybrid-work-practices/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/dijital-yorgunluk/hibrit-calisma-duzeni/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/evaluating-ai-recommendations/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/yapay-zeka-onerilerini-degerlendirme/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/personal-data/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/kisisel-veriler/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/knowledge/ai-digital-economy/online-platforms/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/cevrimici-platformlar/",
       "width": 1440,
       "passed": true
     }
