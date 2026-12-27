@@ -59,12 +59,8 @@
   box-sizing: border-box;
 }
 .brt select option {
-  background: #172536;
-  color: #fff;
-}
-html[data-theme="light"] .brt select option {
-  background: #fff;
-  color: #172536;
+  background: var(--surface);
+  color: var(--text);
 }
 .brt textarea {
   min-height: 180px;

@@ -48,7 +48,8 @@ This is the standing editorial guide for Burak's research notes, insights and re
 
 ## 6. Site presentation and publication
 
-- Maintain the existing typography, font sizes, generous line spacing, practical line length, mobile readability and accessible contrast. Preserve the site's unobtrusive heading jump navigation for articles with multiple sections, without crowding out the writing.
+- Maintain the Graphite & Emerald site palette: dark background `#111715`, surface `#1B2522`, heading `#E9EDE8`, body `#E0E8E2`, muted `#B1C1B8`, and restrained emerald accents and links. Preserve the coordinated light theme and existing print palette. Use native system fonts and no new blocking assets.
+- Research notes use 18 px body text and 32 px line height, a 696 px desktop reading column, 38–40 px desktop titles (responsive on narrow screens), 25 px H2 and 24 px H3 headings, 15 px references/bylines/captions, 14 px contents summary and count, and 14 px navigation. Preserve the unobtrusive heading jump navigation for articles with multiple sections, without crowding out the writing.
 - Preserve the language routes, language switch, canonical URLs, alternate-language metadata, descriptive page titles, meta descriptions, Open Graph, Article schema, sitemap and indexing updates.
 - Maintain the two latest research notes as compact text cards on the homepage and the complete Insights / Araştırma Notları listing as cover-only clickable cards (two columns on desktop, one on mobile). The build uses the localised cover mapping automatically, with accessible HTML titles, WebP and lazy loading. Keep relevant media listings and related links consistent in both languages.
 - Preserve the cover format, byline, source section, publication date and existing URL when editing. Avoid changing other articles or the site design unless requested or a relevant issue is found in the agreed review.

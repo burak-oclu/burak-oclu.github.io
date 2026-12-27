@@ -97,6 +97,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 assert response and response.ok, f'HTTP error: {route}'
                 page.locator('html.bo-js').wait_for()
                 assert page.locator('html').get_attribute('data-theme') == 'dark', f'Dark theme should be the default: {route}'
+                assert page.locator('body').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(17, 23, 21)'
+                assert page.locator('#bo-navigation a').first.evaluate('el => getComputedStyle(el).fontSize') == '14px'
                 assert page.locator('h1').count() == 1, f'Unexpected heading count: {route}'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Horizontal overflow: {route} at {width}px'
                 assert page.locator('#bo-navigation a').count() == len(en_routes), f'Incomplete navigation: {route}'
@@ -308,9 +310,18 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert page.locator('#bo-research-schema').count() == 1
                     assert page.locator('main.bo-reading').count() == 1
                     assert page.locator('#bo-reading-css').count() == 1
-                    assert page.locator('.bo-insight').evaluate(
-                        'el => parseFloat(getComputedStyle(el).fontSize)'
-                    ) >= 17
+                    reading = page.locator('.bo-insight')
+                    assert reading.evaluate('el => getComputedStyle(el).fontSize') == '18px'
+                    assert abs(reading.evaluate('el => parseFloat(getComputedStyle(el).lineHeight)') - 32.04) < 0.1
+                    if width >= 768:
+                        assert abs(reading.evaluate('el => el.getBoundingClientRect().width') - 696) < 1
+                        assert 38 <= page.locator('h1').evaluate('el => parseFloat(getComputedStyle(el).fontSize)') <= 42
+                    for heading in reading.locator('h2, h3').all():
+                        assert 24 <= heading.evaluate('el => parseFloat(getComputedStyle(el).fontSize)') <= 26
+                    for note in reading.locator('.bo-note, figcaption, small, .bo-references').all():
+                        assert note.evaluate('el => getComputedStyle(el).fontSize') == '15px'
+                    for refs in reading.locator('ul.bo-references, ol.bo-references').all():
+                        assert refs.locator('li').first.evaluate('el => getComputedStyle(el).fontSize') == '15px'
                     headings = page.locator('.bo-insight h2, .bo-insight h3, .bo-insight h4').evaluate_all(
                         """nodes => nodes.filter(h => h.textContent.trim() &&
                         !h.closest('nav, aside, footer, .bo-related, [hidden]')).map(h => h.id)"""
@@ -319,6 +330,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert toc.count() == int(len(headings) >= 2)
                     if len(headings) >= 2:
                         assert toc.get_attribute('open') is None
+                        assert toc.locator('summary').evaluate('el => getComputedStyle(el).fontSize') == '14px'
+                        assert toc.locator('.bo-toc-count').evaluate('el => getComputedStyle(el).fontSize') == '14px'
                         links = toc.locator('a')
                         assert links.count() == len(headings)
                         assert links.evaluate_all(
@@ -351,6 +364,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
             assert page.locator('html').get_attribute('data-theme') == 'light'
             page.goto(url + '/cv/', wait_until='load')
             assert page.locator('html').get_attribute('data-theme') == 'light'
+            assert page.locator('body').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(245, 247, 245)'
             page.locator('#bo-theme').click()
             assert page.locator('html').get_attribute('data-theme') == 'dark'
             assert page.locator('a[href="/assets/pdf/academic-cv.pdf"]').count() == 1

@@ -6,23 +6,23 @@ from urllib.parse import quote
 READING_CSS = """
 .bo-main.bo-reading{max-width:47rem}
 .bo-reading .bo-page-title{padding-bottom:1.2rem;margin-bottom:1.3rem}
-.bo-reading .bo-page-title h1{font-size:clamp(1.9rem,4vw,2.65rem);line-height:1.18;letter-spacing:-.035em}
+.bo-reading .bo-page-title h1{font-size:clamp(2.375rem,4vw,2.5rem);line-height:1.18;letter-spacing:-.035em}
 .bo-reading .bo-page-title p{font-size:1.125rem;line-height:1.6}
 .bo-reading .bo-insight{max-width:none;font-size:1.125rem;line-height:1.78}
 .bo-reading .bo-insight p{font-size:inherit;line-height:inherit;margin:0 0 1.1em}
 .bo-reading .bo-insight h2,.bo-reading .bo-insight h3,.bo-reading .bo-insight h4{color:var(--ink);line-height:1.35;letter-spacing:-.015em;scroll-margin-top:12px;margin:2em 0 .65em;text-wrap:pretty}
-.bo-reading .bo-insight h2{font-size:1.55rem;font-weight:700}
-.bo-reading .bo-insight h3{font-size:1.25rem;font-weight:680}
+.bo-reading .bo-insight h2{font-size:1.5625rem;font-weight:700}
+.bo-reading .bo-insight h3{font-size:1.5rem;font-weight:680}
 .bo-reading .bo-insight h4{font-size:1.125rem;font-weight:680}
-.bo-reading .bo-insight .bo-note,.bo-reading .bo-insight figcaption{font-size:.875rem;line-height:1.55;color:var(--muted)}
+.bo-reading .bo-insight .bo-note,.bo-reading .bo-insight figcaption,.bo-reading .bo-insight small,.bo-reading .bo-insight .bo-references{font-size:.9375rem;line-height:1.65;color:var(--muted)}
 .bo-reading .bo-insight ul,.bo-reading .bo-insight ol{padding-inline-start:1.4em;margin:0 0 1.1em}
 .bo-reading .bo-insight li+li{margin-top:.35em}
 .bo-reading .bo-insight a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.16em}
 .bo-reading .bo-insight blockquote{margin:1.5em 0;padding:.3em 0 .3em 1em;border-inline-start:3px solid var(--line)}
 .bo-reading .bo-insight pre{overflow:auto;max-width:100%}
 .bo-reading .bo-article-toc{margin:1.25rem 0 1.65rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.94rem;line-height:1.5}
-.bo-reading .bo-article-toc summary{cursor:pointer;padding:.7rem 1rem;color:var(--ink);font-weight:650;list-style-position:inside}
-.bo-reading .bo-toc-count{font-weight:400;color:var(--muted);font-size:.82rem;margin-inline-start:.6rem}
+.bo-reading .bo-article-toc summary{cursor:pointer;padding:.7rem 1rem;color:var(--ink);font-weight:650;font-size:.875rem;list-style-position:inside}
+.bo-reading .bo-toc-count{font-weight:400;color:var(--muted);font-size:.875rem;margin-inline-start:.6rem}
 .bo-reading .bo-article-toc nav{padding:0 1rem .85rem}
 .bo-reading .bo-article-toc ul{list-style:none;margin:0;padding:0}
 .bo-reading .bo-article-toc li{margin:0}
@@ -33,9 +33,7 @@ READING_CSS = """
 .bo-reading .bo-article-toc a:focus-visible,.bo-reading .bo-article-toc summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
 @media(max-width:600px){
 .bo-main.bo-reading{padding-inline:20px}
-.bo-reading .bo-insight,.bo-reading .bo-page-title p{font-size:1.0625rem}
-.bo-reading .bo-insight h2{font-size:1.4rem}
-.bo-reading .bo-insight h3{font-size:1.2rem}
+.bo-reading .bo-page-title h1{font-size:clamp(1.9rem,6vw,2.375rem)}
 .bo-reading .bo-article-toc a{padding:.65rem 0}
 }
 @media print{.bo-reading .bo-article-toc{display:none}.bo-main.bo-reading{max-width:none}.bo-reading .bo-insight{font-size:11pt;line-height:1.55}}
@@ -68,6 +66,19 @@ def apply_article_readability(doc, lang):
     style.string = READING_CSS
     doc.head.append(style)
     headings = article_headings(section)
+    # Style the bibliography without changing its headings, links or HTML order.
+    reference_labels = {
+        "references", "references and further reading", "sources",
+        "kaynakça", "kaynaklar", "kaynaklar ve ileri okumalar",
+    }
+    for heading in headings:
+        if heading.get_text(" ", strip=True).casefold() not in reference_labels:
+            continue
+        for sibling in heading.find_next_siblings():
+            if sibling.name in ("h2", "h3", "h4"):
+                break
+            if sibling.name in ("ul", "ol", "p"):
+                sibling["class"] = list(sibling.get("class", [])) + ["bo-references"]
     if len(headings) < 2:
         return
     used = {node["id"] for node in doc.select("[id]")}
