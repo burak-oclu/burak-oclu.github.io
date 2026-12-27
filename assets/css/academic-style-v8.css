@@ -1,33 +1,39 @@
 /* Academic portfolio — shared, independent of legacy theme layout. */
 :root {
   color-scheme: light;
-  --nav: #142438;
-  --ink: #142438;
-  --text: #24374a;
-  --muted: #486581;
-  --accent: #705b38;
-  --link: #284e70;
-  --bg: #f6f7f9;
+  --nav: #182521;
+  --nav-ink: #e9ede8;
+  --nav-muted: #c9d8cf;
+  --nav-line: #526b60;
+  --nav-active: #2e4a3e;
+  --nav-hover: #354f44;
+  --nav-ring: #a6d5bf;
+  --ink: #182521;
+  --text: #293c34;
+  --muted: #52675d;
+  --accent: #386b56;
+  --link: #28644e;
+  --bg: #f5f7f5;
   --surface: #fff;
-  --line: #dbe2e9;
-  --ring: #28649a;
+  --line: #d6dfd9;
+  --ring: #34745b;
   --max: 1080px;
-  --button: #142438;
+  --button: #285a47;
   --button-text: #fff;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #edf3fa;
-  --text: #dce7f1;
-  --muted: #b7c8da;
-  --accent: #d9bd87;
-  --link: #b4d2ec;
-  --bg: #111d2b;
-  --surface: #1b2b3d;
-  --line: #374a5f;
-  --ring: #b4d2ec;
-  --button: #d6e5f4;
-  --button-text: #142438;
+  --ink: #e9ede8;
+  --text: #e0e8e2;
+  --muted: #b1c1b8;
+  --accent: #8dbdaa;
+  --link: #a6d5bf;
+  --bg: #111715;
+  --surface: #1b2522;
+  --line: #394b42;
+  --ring: #a6d5bf;
+  --button: #a6d5bf;
+  --button-text: #182521;
 }
 *,
 *::before,
@@ -99,9 +105,9 @@ img {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #142438;
-  color: #f6f7f9;
-  border-bottom: 1px solid #334e68;
+  background: var(--nav);
+  color: var(--nav-ink);
+  border-bottom: 1px solid var(--nav-line);
 }
 .bo-nav-shell {
   max-width: var(--max);
@@ -131,21 +137,24 @@ img {
   display: block;
   white-space: nowrap;
   text-decoration: none;
-  color: #d9e2ec;
+  color: var(--nav-muted);
   padding: 9px 9px;
   border-radius: 5px;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
 }
 #bo-navigation a[aria-current="page"] {
   color: #fff;
-  background: #2c4158;
+  background: var(--nav-active);
   font-weight: 650;
 }
 #bo-navigation a:hover {
   color: #fff;
-  background: #334e68;
+  background: var(--nav-hover);
+}
+.bo-header :focus-visible {
+  outline-color: var(--nav-ring);
 }
 .bo-nav-controls {
   display: flex;
@@ -156,8 +165,8 @@ img {
 .bo-theme,
 .bo-menu-toggle {
   background: transparent;
-  color: #e7edf4;
-  border: 1px solid #52677e;
+  color: var(--nav-ink);
+  border: 1px solid var(--nav-line);
   border-radius: 5px;
   min-width: 40px;
   height: 40px;
@@ -268,7 +277,7 @@ article h2 {
   overflow: hidden;
   border-radius: 18px;
   border: 1px solid var(--line);
-  box-shadow: 0 5px 16px #14243812;
+  box-shadow: 0 5px 16px #11171512;
   background: var(--surface);
 }
 .bo-portrait img {
@@ -421,7 +430,7 @@ article h2 {
     transform 0.15s;
 }
 a.bo-card:hover {
-  box-shadow: 0 4px 16px #14243815;
+  box-shadow: 0 4px 16px #11171515;
   transform: translateY(-2px);
   border-color: var(--muted);
 }
@@ -473,7 +482,7 @@ a.bo-card:hover {
   width: 12px;
   height: 12px;
   border: 2px solid var(--bg);
-  background: #8c7855;
+  background: var(--accent);
   border-radius: 50%;
 }
 .bo-event time {
@@ -567,8 +576,8 @@ a.bo-card:hover {
   color: var(--muted);
 }
 .bo-footer {
-  background: #142438;
-  color: #e4e9ef;
+  background: var(--nav);
+  color: var(--nav-muted);
   padding: 24px 28px;
   font-size: 0.83rem;
 }
@@ -583,7 +592,7 @@ a.bo-card:hover {
   color: #fff;
 }
 .bo-footer a {
-  color: #e4e9ef;
+  color: var(--nav-muted);
 }
 .bo-footer p {
   margin: 4px 0 0;
@@ -615,7 +624,7 @@ a.bo-card:hover {
   }
   #bo-navigation a {
     padding: 12px 10px;
-    font-size: 0.92rem;
+    font-size: 14px;
   }
   .bo-filter {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -787,10 +796,10 @@ a.bo-card:hover {
     max-height: calc(100dvh - 50px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: #142438;
+    background: var(--nav);
     padding: 8px 16px 14px;
     box-shadow: 0 12px 20px #0003;
-    border-top: 1px solid #334e68;
+    border-top: 1px solid var(--nav-line);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
   }
@@ -798,7 +807,7 @@ a.bo-card:hover {
     min-height: 44px;
     display: flex;
     align-items: center;
-    font-size: 0.88rem;
+    font-size: 14px;
     padding: 10px 12px;
   }
 }
@@ -951,16 +960,16 @@ html[lang="tr"] .bo-grid > * {
 }
 .bo-stat-track > div {
   height: 100%;
-  background: #4478a3;
+  background: var(--accent);
 }
 .bo-research-figure small {
   color: var(--muted);
 }
 @media (min-width: 981px) {
   #bo-navigation a {
-    padding-left: 6px;
-    padding-right: 6px;
-    font-size: 0.81rem;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 14px;
   }
   html[lang="tr"] #bo-navigation a {
     white-space: normal;
