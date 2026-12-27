@@ -16,7 +16,7 @@ from academic_routes import TR_ROUTES, turkish_route
 assert set(all_routes) == set(TR_ROUTES)
 tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/', '/tools/net-salary/', '/tools/mortgage/', '/tools/ev-charging/', '/tools/deposit-interest/', '/tools/electricity-cost/', '/tools/rent-vs-buy/', '/tools/apa7-citation-generator/', '/tools/reference-consistency-checker/', '/tools/word-count-planner/']
 routes = all_routes + ['/tr'+turkish_route(r) for r in all_routes] + tool_routes + ['/tr'+r for r in tool_routes]
-from knowledge_categories import CATEGORIES, category_routes, NOTE_CATEGORIES
+from knowledge_categories import CATEGORIES, category_routes, categories_for
 from bs4 import BeautifulSoup
 knowledge_guides = json.loads(Path('scripts/knowledge_guides.json').read_text(encoding='utf-8'))
 knowledge_routes = ['/knowledge/', '/tr/bilgi-merkezi/']
@@ -40,28 +40,63 @@ for route in routes:
     assert 'id="navbar"' not in html, f'Legacy navigation: {route}'
     if route.startswith('/tr/'):
         assert f'https://www.burak.name.tr{route[3:]}' in html, f'Missing Turkish canonical: {route}'
-# Check the topic archive covers every canonical note in both languages.
+# Check evergreen guides and independent research-note filters in both languages.
+from urllib.parse import urlsplit
 note_routes = [r for r in TR_ROUTES if r.startswith('/insights/') and r != '/insights/']
 knowledge_filter_notes = {}
+english_archive = BeautifulSoup((root/'insights/index.html').read_text(encoding='utf-8'), 'html.parser')
+expected_placements = {}
+for a in english_archive.select('.bo-grid a.bo-card[href]'):
+    route = a['href']
+    if route not in note_routes: continue
+    title = a.find('strong')
+    description = a.find('span')
+    expected_placements[route] = set(categories_for(route.strip('/').split('/')[-1],
+        title.get_text(' ',strip=True) if title else '', description.get_text(' ',strip=True) if description else ''))
+assert set(expected_placements) == set(note_routes)
+assert len(knowledge_guides) >= 16, 'The evergreen library is incomplete'
 for i, prefix, hub in [(0, '', '/knowledge/'), (1, '/tr', '/bilgi-merkezi/')]:
-    hub_doc = BeautifulSoup((root / (prefix+hub).strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+    def read_page(route):
+        return BeautifulSoup((root / route.strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+    hub_doc = read_page(prefix+hub)
+    assert not hub_doc.select('.bo-page-title p'), 'Remove redundant Knowledge Hub introduction'
+    assert hub_doc.select_one('meta[name="description"]')['content'].strip()
     assert {a['href'] for a in hub_doc.select('.knowledge-categories a.brt-card')} == {
         prefix+category_routes(c)[i] for c in CATEGORIES
     }, f'Incorrect Knowledge Hub category list: {prefix}'
-    seen = set()
+    home = read_page(prefix+'/')
+    assert not home.select('main article a[href="'+prefix+'/tools/"]'), 'Duplicate homepage Tools link'
+    assert len(home.select('.knowledge-entry a[href="'+prefix+hub+'"]')) == 1
+    archive = prefix+(TR_ROUTES['/insights/'] if i else '/insights/')
+    archive_doc = read_page(archive)
+    expected_notes = {prefix+(TR_ROUTES[r] if i else r): expected_placements[r] for r in note_routes}
+    actual_notes = {a['href']: set(a.get('data-insight-categories','').split()) for a in archive_doc.select('.bo-grid a.bo-card[href]')}
+    assert actual_notes == expected_notes, f'Incorrect independent note classification: {archive}'
     for category in CATEGORIES:
         route = prefix+category_routes(category)[i]
-        doc = BeautifulSoup((root / route.strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
-        notes = [a['href'] for a in doc.select('.knowledge-notes a.brt-card[href]')]
-        knowledge_filter_notes[(i, category[0])] = set(notes)
-        assert notes and len(notes) == len(set(notes)), f'Empty or duplicate category notes: {route}'
-        expected = {prefix+(TR_ROUTES[r] if i else r) for r in note_routes
-                    if category[0] in NOTE_CATEGORIES.get(r.strip('/').split('/')[-1], ())}
-        assert expected <= set(notes), f'Missing editorial note assignments: {route}'
-        for href in notes + [a['href'] for a in doc.select('.knowledge-guides a.brt-card[href]')]:
-            assert (root / href.strip('/') / 'index.html').is_file(), f'Broken Knowledge Hub link: {href}'
-        seen.update(notes)
-    assert seen == {prefix+(TR_ROUTES[r] if i else r) for r in note_routes}, f'Incomplete Knowledge Hub notes: {prefix}'
+        doc = read_page(route)
+        assert not doc.select('.knowledge-notes'), f'Duplicated research-note archive: {route}'
+        guide_links = {a['href'] for a in doc.select('.knowledge-guides a.brt-card[href]')}
+        expected_guides = {route+g['slug'][i]+'/' for g in knowledge_guides if g['category'][0]==category[0]}
+        assert guide_links == expected_guides and len(guide_links) >= 3, f'Missing guides: {route}'
+        assert doc.select_one('a[href="'+archive+'?topic='+category[0]+'"]'), 'Missing related archive filter'
+        knowledge_filter_notes[(i, category[0])] = {r for r, topics in expected_notes.items() if category[0] in topics}
+    for guide in knowledge_guides:
+        relative = hub+guide['category'][i]+'/'+guide['slug'][i]+'/'
+        route = prefix+relative
+        doc = read_page(route)
+        assert doc.select_one('.knowledge-guide .knowledge-copy') and len(doc.select('.knowledge-copy section')) == len(guide['sections'])
+        assert len(doc.select('.knowledge-toc a')) == len(guide['sections'])
+        assert all(doc.select_one(a['href']) for a in doc.select('.knowledge-toc a')), f'Broken guide jump link: {route}'
+        assert doc.select('.knowledge-sources a'), f'Missing guide sources: {route}'
+        assert doc.select_one('.knowledge-editorial'), f'Missing editorial provenance: {route}'
+        assert doc.select_one('link[rel="canonical"]')['href'] == ('https://www.burak.name.tr' if i else 'https://www.burak.ie')+relative
+        for a in doc.select('.knowledge a[href^="/"]'):
+            target = urlsplit(a['href']).path
+            assert (root / target.strip('/') / 'index.html').is_file(), f'Broken guide resource: {a["href"]}'
+        for a in doc.select('.knowledge-tool-links a'):
+            tool = read_page(a['href'])
+            assert len(tool.select('.knowledge-tool-backlinks a[href="'+route+'"]')) == 1, f'Missing tool backlink: {route}'
 for old, new in TR_ROUTES.items():
     if old != new:
         alias = (root / 'tr' / old.strip('/') / 'index.html').read_text(encoding='utf-8')
@@ -273,12 +308,17 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         key = category[0]
                         expected = knowledge_filter_notes[(int(route.startswith('/tr/')), key)]
                         chip = filters.locator(f'[data-insight-filter="{key}"]')
-                        assert chip.get_attribute('href') == ('/tr' + category_routes(category)[1] if route.startswith('/tr/') else category_routes(category)[0])
+                        assert chip.get_attribute('href') == route + '?topic=' + key
                         chip.click()
+                        assert urlsplit(page.url).query == 'topic='+key
                         assert filters.locator('[aria-current="true"]').get_attribute('data-insight-filter') == key
                         assert set(gallery.locator('a.bo-insight-cover-card:visible').evaluate_all("els => els.map(el => el.getAttribute('href'))")) == expected
                         assert gallery.locator(f'a.bo-insight-cover-card[data-insight-categories~="{key}"]:visible').count() == len(expected)
+                    if width == 390:
+                        page.reload(wait_until='load')
+                        assert page.locator('.bo-insight-filters [aria-current="true"]').get_attribute('data-insight-filter') == key
                     filters.locator('[data-insight-filter="all"]').click()
+                    assert not urlsplit(page.url).query
                     assert gallery.locator('a.bo-insight-cover-card:visible').count() == len(note_routes)
                     assert page.locator('.bo-insight-filter-status').text_content().startswith(str(len(note_routes)))
                     for slug in ('permanent-sales', 'ai-spend-your-money', 'personal-data-receipt', 'marketing-and-infinite-scroll', 'unused-christmas-gift-cards', 'pay-it-forward', 'premium-brand-authenticity', 'subscription-cancellation', 'after-hours-work-messages', 'buy-now-pay-later-consumer-behaviour', 'discount-psychology-reference-prices'):

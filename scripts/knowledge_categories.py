@@ -1,4 +1,4 @@
-"""Shared bilingual Knowledge Hub taxonomy and note classification."""
+"""Shared bilingual guide taxonomy and independent research-note topic filters."""
 import re
 
 # Keep published category slugs stable. Display titles may be refined.

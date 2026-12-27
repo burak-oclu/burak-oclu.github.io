@@ -146,8 +146,8 @@ def render(lang):
         out.parent.mkdir(parents=True,exist_ok=True)
         assert len(doc.select('h1'))==1 and doc.html['lang']==lang
         out.write_text(str(doc),encoding='utf-8')
-    # Link from the existing home and research pages without altering menu width.
-    for path in [root/('tr/index.html' if tr else 'index.html'),template]:
+    # Keep the research page access; Tools already has its own main navigation entry.
+    for path in [template]:
         text=path.read_text(encoding='utf-8')
         doc=BeautifulSoup(text,'html.parser')
         article=doc.select_one('main article')
@@ -155,7 +155,7 @@ def render(lang):
         link.string=L('Free Research Tools','Ücretsiz Araştırma Araçları')
         wrapper=doc.new_tag('div',attrs={'class':'bo-actions'})
         wrapper.append(link)
-        article.insert(0 if path==template else len(article.contents),wrapper)
+        article.insert(0,wrapper)
         path.write_text(str(doc),encoding='utf-8')
     # Replace Updates in the existing navigation, retaining the archived pages.
     for path in (root/'tr' if tr else root).rglob('index.html'):

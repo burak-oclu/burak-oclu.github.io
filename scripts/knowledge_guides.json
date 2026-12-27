@@ -69,8 +69,409 @@
     ],
     "related": [
       ["Free sample size calculator", "Ücretsiz örneklem hesaplayıcı", "/tools/sample-size/", "/tools/sample-size/"],
-      ["Statistical test selector", "İstatistiksel test seçici", "/tools/statistical-test/", "/tools/statistical-test/"]
+      ["Statistical test selector", "İstatistiksel test seçici", "/tools/statistical-test/", "/tools/statistical-test/"],
+      [
+        "How to choose a statistical test",
+        "İstatistiksel test nasıl seçilir?",
+        "/knowledge/research-methods/choosing-a-statistical-test/",
+        "/bilgi-merkezi/arastirma-yontemleri/istatistiksel-test-secimi/"
+      ]
     ]
+  },
+  {
+    "category": ["research-methods", "arastirma-yontemleri"],
+    "slug": ["choosing-a-statistical-test", "istatistiksel-test-secimi"],
+    "title": ["How to choose a statistical test", "İstatistiksel test nasıl seçilir?"],
+    "description": [
+      "Use your research question, measurement type and study design to decide whether a t-test, correlation or another analysis makes sense.",
+      "Araştırma sorusu, ölçüm türü ve araştırma tasarımına göre uygun istatistiksel yöntemi seçin."
+    ],
+    "sections": [
+      [
+        [
+          "Start with the question, not the software",
+          "A researcher has measured satisfaction before and after a training session. Another has measured satisfaction in two unrelated classes. Both have two columns of scores, but the first has repeated measurements from the same people. The analysis should respect that pairing. Decide whether the question concerns a difference, a relationship or a prediction, and identify the unit of observation before opening a statistics package."
+        ],
+        [
+          "Önce soru, sonra program",
+          "Bir araştırmacı aynı öğrencilerin eğitim öncesi ve sonrası memnuniyetini, bir başkası iki ayrı sınıfın memnuniyetini ölçüyor. İkisinin de elinde iki sütun veri var. Ancak ilk örnekte her öğrencinin iki ölçümü eşleşiyor. Analizden önce hangi farkı ya da ilişkiyi incelemek istediğinizi ve gözlem biriminizin ne olduğunu belirleyin."
+        ]
+      ],
+      [
+        [
+          "Comparing scores and examining relationships",
+          "For a numeric outcome with two independent groups, Welch's t-test is often a reasonable starting point when a mean comparison is appropriate. A paired t-test examines the mean difference within matched pairs. With three or more independent groups, an appropriate ANOVA can address an overall mean difference. For two quantitative variables, a scatterplot helps assess whether Pearson's correlation is a sensible description of a linear relationship. Categorical counts need different methods, such as a chi-square test under suitable conditions."
+        ],
+        [
+          "Fark mı, ilişki mi?",
+          "Sayısal bir ölçümde iki bağımsız grubun ortalamasını karşılaştıracaksanız Welch t-testi uygun bir başlangıç olabilir. Aynı kişilerin iki ölçümünde eşleştirilmiş t-testi farkları inceler. Üç veya daha fazla bağımsız grubun ortalamaları için uygun bir ANOVA düşünülebilir. İki sayısal değişken arasındaki doğrusal ilişkiyi incelemek için önce saçılım grafiğine bakın. Kategorik frekanslarda ise koşulları sağlandığında ki-kare gibi farklı yöntemler gerekir."
+        ]
+      ],
+      [
+        [
+          "Check what the calculation assumes",
+          "A test can return a number even when its assumptions do not match the data. Inspect missing observations, outliers, distribution shape and independence. For a paired t-test, it is the distribution of differences that matters. Ordinal ratings may need a different treatment depending on whether they are single items or validated composite scales. A small sample makes model diagnostics and uncertainty especially important."
+        ],
+        [
+          "Varsayımları kontrol edin",
+          "Programın bir sonuç vermesi, test seçiminin doğru olduğu anlamına gelmez. Eksik verileri, uç değerleri, dağılımı ve gözlemlerin bağımsızlığını inceleyin. Eşleştirilmiş t-testinde önemli olan iki ölçüm arasındaki farkların dağılımıdır. Tek bir sıralı anket maddesiyle birden fazla maddeden oluşturulmuş ölçeği aynı şekilde ele almak her zaman doğru olmaz. Küçük örneklemlerde belirsizlik daha da önem kazanır."
+        ]
+      ],
+      [
+        [
+          "Report the size of a difference",
+          "Suppose a class's mean score rises from 62 to 67. The observed improvement is five points, but its precision depends on the variability of the paired differences and the sample size. A p-value alone does not describe the practical importance of the improvement. Report the estimate, confidence interval and suitable effect size alongside the test. Without an appropriate comparison design, a change is not necessarily caused by the training."
+        ],
+        [
+          "Farkın büyüklüğünü gösterin",
+          "Bir sınıfın ortalama puanı 62'den 67'ye yükselsin. Gözlenen fark beş puandır. Bu farkın ne kadar hassas tahmin edildiği, eşleşmiş farkların değişkenliğine ve örneklem büyüklüğüne bağlıdır. Tek başına p-değeri iyileşmenin pratik önemini açıklamaz. Tahmini, güven aralığını ve uygun etki büyüklüğünü birlikte verin. Uygun karşılaştırma tasarımı yoksa değişimin nedeni eğitim olmayabilir."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "NIST/SEMATECH e-Handbook of Statistical Methods. Two-Sample t-Test for Equal Means.",
+        "https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm"
+      ]
+    ],
+    "related": [
+      ["Statistical test selector", "İstatistiksel test seçici", "/tools/statistical-test/", "/tools/statistical-test/"],
+      ["Pearson correlation calculator", "Pearson korelasyon hesaplayıcı", "/tools/pearson-correlation/", "/tools/pearson-correlation/"],
+      ["Cohen's d calculator", "Cohen d hesaplayıcı", "/tools/cohens-d/", "/tools/cohens-d/"],
+      ["Descriptive statistics calculator", "Tanımlayıcı istatistik hesaplayıcı", "/tools/descriptive-statistics/", "/tools/descriptive-statistics/"]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["research-methods", "arastirma-yontemleri"],
+    "slug": ["cronbach-alpha", "cronbach-alfa"],
+    "title": ["What does Cronbach's alpha tell us?", "Cronbach alfa bize ne anlatır?"],
+    "description": [
+      "Understand internal consistency, reverse-coded items and the limits of interpreting a reliability coefficient.",
+      "İç tutarlılık, ters kodlanan maddeler ve güvenirlik katsayısını yorumlarken dikkat edilmesi gerekenler."
+    ],
+    "sections": [
+      [
+        [
+          "A scale is more than a list of questions",
+          "Imagine a five-item scale designed to measure academic engagement. If students who score highly on one item also tend to score highly on the others, their responses may provide evidence of internal consistency. Cronbach's alpha summarises one aspect of that pattern across items. Tavakol and Dennick (2011) explain its interpretation and common problems; a satisfactory number is not proof that the scale measures the intended construct."
+        ],
+        [
+          "Ölçek yalnızca soru listesi değildir",
+          "Akademik katılımı ölçmek için beş maddelik bir ölçek kullandığınızı düşünün. Bir maddeye yüksek puan veren öğrencilerin diğer maddelere de yüksek puan verme eğilimi, iç tutarlılığa ilişkin kanıt sağlayabilir. Cronbach alfa bu örüntünün bir yönünü özetler. Tavakol ve Dennick (2011), katsayının yorumlanmasını ve sık yapılan hataları ele alır. Yüksek bir değer ölçeğin hedeflenen kavramı ölçtüğünü tek başına kanıtlamaz."
+        ]
+      ],
+      [
+        [
+          "Prepare the item data",
+          "Calculate alpha from respondents' item scores, not from a column containing each respondent's already-computed total. Check the scoring key. For a genuine reverse-worded item scored from 1 to 5, reverse scoring is 6 minus the observed response. This is only correct when the instrument requires it. Decide how missing responses will be handled before analysis and document the rule."
+        ],
+        [
+          "Madde verilerini hazırlayın",
+          "Alfayı katılımcıların önceden hesaplanmış toplam puanlarından değil, ayrı ayrı madde puanlarından hesaplayın. Ölçeğin puanlama yönergesini kontrol edin. Gerçekten ters kodlanması gereken 1–5 arası bir maddede yeni puan 6 eksi eski puandır. Yalnızca ölçeğin gerektirdiği maddelerde bunu uygulayın. Eksik yanıtları nasıl ele alacağınızı önceden belirleyip raporlayın."
+        ]
+      ],
+      [
+        [
+          "Why more is not always better",
+          "Adding similar items can increase alpha even if a scale has not become more informative. A very high value can reflect redundant wording. Conversely, a short scale may have a modest alpha despite adequate coherence for a particular use. An often-used threshold such as .70 is a convention rather than a universal rule. Scale structure, intended use, sample and consequences of measurement error deserve attention."
+        ],
+        [
+          "Daha yüksek her zaman daha iyi değildir",
+          "Birbirine çok benzeyen maddeler eklemek, ölçeğe anlamlı yeni bilgi kazandırmadan alfayı artırabilir. Çok yüksek bir değer, tekrarlayan maddelerin göstergesi olabilir. Kısa bir ölçekte ise katsayı görece düşük çıkabilir. Sık karşılaşılan .70 sınırı evrensel bir kural değildir. Ölçeğin yapısı, kullanım amacı, örneklem ve ölçüm hatasının sonuçları birlikte düşünülmelidir."
+        ]
+      ],
+      [
+        [
+          "What to report when analysing your study",
+          "If a hypothetical four-item scale gives α = .78, report the actual number of items, analysed sample, scoring and missing-data method. Examine dimensionality and consider other reliability estimates when the assumptions of alpha are not suitable. Avoid deleting an item merely because alpha rises: first check the item's substantive role. Reliability is a property of scores in a particular setting, not a permanent guarantee attached to an instrument."
+        ],
+        [
+          "Araştırmanızda nasıl raporlanır?",
+          "Dört maddelik varsayımsal bir ölçekte α = .78 elde ettiğinizi düşünün. Madde sayısını, analizdeki katılımcı sayısını, puanlamayı ve eksik veri yöntemini belirtin. Ölçeğin boyut yapısını inceleyin ve alfa varsayımları uygun değilse diğer güvenirlik tahminlerini değerlendirin. Katsayı yükseliyor diye kuramsal olarak önemli bir maddeyi otomatik silmeyin. Güvenirlik belirli bir bağlamda elde edilen puanlara ilişkindir."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "Tavakol, M., & Dennick, R. (2011). Making sense of Cronbach's alpha. International Journal of Medical Education, 2, 53–55.",
+        "https://doi.org/10.5116/ijme.4dfb.8dfd"
+      ]
+    ],
+    "related": [
+      ["Cronbach's alpha calculator", "Cronbach alfa hesaplayıcı", "/tools/cronbach-alpha/", "/tools/cronbach-alpha/"],
+      ["Descriptive statistics calculator", "Tanımlayıcı istatistik hesaplayıcı", "/tools/descriptive-statistics/", "/tools/descriptive-statistics/"]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["research-methods", "arastirma-yontemleri"],
+    "slug": ["apa-referencing", "apa-kaynak-gosterme"],
+    "title": ["APA 7 referencing: from citation to reference list", "APA 7 kaynak gösterme: metin içi atıftan kaynakçaya"],
+    "description": [
+      "A practical workflow for citing, checking and organising sources without losing the connection between evidence and claims.",
+      "Metin içi atıfları, kaynakçayı ve araştırma kanıtlarını birlikte düzenlemek için uygulamalı rehber."
+    ],
+    "sections": [
+      [
+        [
+          "Why a citation is there",
+          "A citation is not an ornament at the end of a paragraph. It lets readers see where a claim comes from and find the work themselves. Keep notes on the specific claim, its source and the relevant page while you read. In APA 7, in-text citations typically use author and year; direct quotations additionally need a locator, such as a page number, where available."
+        ],
+        [
+          "Atıf neden yapılır?",
+          "Atıf, paragraf sonuna eklenen biçimsel bir süs değildir. Okurun bir iddianın nereden geldiğini görmesini ve kaynağa ulaşmasını sağlar. Okurken hangi bilgiyi hangi çalışmadan aldığınızı ve ilgili sayfayı not edin. APA 7'de metin içi atıflarda genellikle yazar ve yıl kullanılır; doğrudan alıntıda mümkünse sayfa numarası gibi bir konum bilgisi de verilir."
+        ]
+      ],
+      [
+        [
+          "Collect the right details first",
+          "For a journal article, record the authors, year, article title, journal name, volume, issue, pages or article number and DOI where available. A web page or edited book chapter needs a different set of fields. Do not guess a missing DOI or assume a website footer date is the publication date. The APA Style reference examples explain how the elements vary by source type."
+        ],
+        [
+          "Önce doğru bilgileri toplayın",
+          "Bir makale için yazarları, yayın yılını, makale ve dergi adını, cilt ve sayıyı, sayfa aralığını veya makale numarasını ve varsa DOI'yi kaydedin. Web sayfasında ya da editörlü kitap bölümünde gereken alanlar farklı olabilir. Eksik bir DOI'yi tahmin etmeyin; sitenin altındaki telif yılını yayın tarihi sanmayın. APA'nın örnekleri kaynak türüne göre hangi bilgilerin gerektiğini gösterir."
+        ]
+      ],
+      [
+        [
+          "A worked example of a consistency check",
+          "Assume your draft cites Lee (2021), Patel (2023) and Lee (2022), but the reference list contains Lee (2021), Patel (2023) and Chen (2020). Lee (2022) is missing from the list; Chen (2020) may be uncited. These fictional names illustrate a common problem. Confirm the actual sources before adding or removing an entry. Matching surnames and years is not enough if two works share the same author and date."
+        ],
+        [
+          "Kaynakça tutarlılığına örnek",
+          "Taslakta Lee (2021), Patel (2023) ve Lee (2022) atıfları var. Kaynakçada ise Lee (2021), Patel (2023) ve Chen (2020) yer alıyor. Lee (2022) kaynakçada eksik, Chen (2020) ise metinde kullanılmamış olabilir. Bu kurgusal örnekte önce gerçek kaynakları kontrol etmek gerekir. Aynı yazarın aynı yıldaki farklı eserlerinde yalnızca soyad ve yıl eşleştirmesi yeterli değildir."
+        ]
+      ],
+      [
+        [
+          "Separate writing assistance from verification",
+          "A reference generator can format the information you provide, and a consistency checker can flag possible mismatches. Neither can guarantee that the source exists or supports your statement. Open the publisher record or DOI, compare bibliographic details and check the passage. Reserve time for this when planning a report or dissertation. Follow your institution's requirements as well as the citation style."
+        ],
+        [
+          "Araç kullanımı ile doğrulamayı ayırın",
+          "Kaynakça oluşturucu verdiğiniz bilgileri biçimlendirebilir; tutarlılık kontrolü olası eksikleri gösterebilir. İkisi de kaynağın gerçekten var olduğunu veya yazdığınız iddiayı desteklediğini garanti etmez. Yayıncı kaydını ya da DOI'yi açıp künyeyi ve ilgili bölümü kontrol edin. Rapor veya tez planında bu iş için zaman ayırın. Atıf stilinin yanında üniversitenizin kurallarını da izleyin."
+        ]
+      ]
+    ],
+    "references": [
+      ["American Psychological Association. APA Style: References.", "https://apastyle.apa.org/style-grammar-guidelines/references"],
+      ["American Psychological Association. APA Style: In-text citations.", "https://apastyle.apa.org/style-grammar-guidelines/citations"]
+    ],
+    "related": [
+      ["APA 7 citation generator", "APA 7 kaynakça oluşturucu", "/tools/apa7-citation-generator/", "/tools/apa7-citation-generator/"],
+      [
+        "Reference consistency checker",
+        "Kaynakça tutarlılık kontrolü",
+        "/tools/reference-consistency-checker/",
+        "/tools/reference-consistency-checker/"
+      ],
+      ["Word count planner", "Kelime sayısı planlayıcı", "/tools/word-count-planner/", "/tools/word-count-planner/"]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["consumer-behaviour", "tuketici-davranislari"],
+    "slug": ["perceived-value", "algilanan-deger"],
+    "title": [
+      "Perceived value: why the cheapest option is not always the best",
+      "Algılanan değer: en ucuz ürün neden her zaman en iyi seçenek değildir?"
+    ],
+    "description": [
+      "Understand how consumers weigh benefits, quality, price, time and effort when evaluating a product.",
+      "Tüketicilerin bir ürünü değerlendirirken fayda, kalite, fiyat, zaman ve çabayı nasıl karşılaştırdığını öğrenin."
+    ],
+    "sections": [
+      [
+        [
+          "Price and value are different ideas",
+          "Two people may look at the same pair of shoes and reach different conclusions. One needs something for occasional use; the other walks to work every day. The second buyer may value durability more. Zeithaml's (1988) conceptual model separates price, perceived quality and perceived value. Value is about what someone expects to receive relative to the sacrifices they perceive, not just the amount on a price tag."
+        ],
+        [
+          "Fiyat ile değer farklıdır",
+          "Aynı ayakkabıya bakan iki kişinin biri ara sıra kullanacak, diğeri her gün işe yürüyerek gidecek olabilir. İkinci kişi dayanıklılığa daha fazla önem verebilir. Zeithaml'ın (1988) kavramsal modeli fiyatı, algılanan kaliteyi ve algılanan değeri birbirinden ayırır. Değer yalnızca etiketteki tutar değil, kişinin elde etmeyi beklediği faydalar ile katlandığını düşündüğü maliyetlerin karşılaştırılmasıdır."
+        ]
+      ],
+      [
+        [
+          "Make a comparable example",
+          "Imagine two hypothetical vacuum cleaners. One costs €100 and the other €150. If the first is sufficient for a small flat, the higher price may deliver little extra benefit. If the second has an accessible repair service and better suited attachments for a large home, it might be preferable for another household. Specifications, independent evidence, warranties and the user's needs matter more than a simple price ranking."
+        ],
+        [
+          "Karşılaştırılabilir iki seçenek",
+          "Biri 3.000 TL, diğeri 4.500 TL olan iki elektrikli süpürge düşünün. Küçük bir ev için ilki yeterliyse daha pahalı ürünün ek faydası sınırlı olabilir. Büyük bir evde ikinci ürünün uygun başlıkları ve ulaşılabilir tamir hizmeti daha değerli görülebilir. Özellikleri, bağımsız değerlendirmeleri, garanti koşullarını ve ihtiyacı birlikte karşılaştırmak gerekir."
+        ]
+      ],
+      [
+        [
+          "Hidden sacrifices change the picture",
+          "Delivery charges, time spent searching, uncertainty about returns and effort needed to learn a product can all affect the decision. Perceived quality is also influenced by information available at the time. A familiar brand may reduce uncertainty for a buyer, but recognition does not guarantee quality. The eventual experience may confirm or contradict the expectations formed before purchase."
+        ],
+        [
+          "Görünmeyen maliyetler",
+          "Kargo bedeli, araştırmaya ayrılan zaman, iade konusundaki belirsizlik ve ürünü kullanmayı öğrenmek için harcanan çaba kararı etkileyebilir. Tüketici kaliteyi çoğu zaman satın almadan önce elindeki sınırlı bilgiyle değerlendirir. Tanıdık bir marka belirsizliği azaltabilir fakat kaliteli olduğunun garantisi değildir. Gerçek kullanım deneyimi beklentilerden farklı çıkabilir."
+        ]
+      ],
+      [
+        [
+          "A useful decision aid",
+          "Write down three benefits that matter for your intended use. Compare total cost and whether each product can deliver those benefits. Distinguish verified facts from seller claims. For businesses, ask customers what they value and check whether actual usage and return patterns corroborate survey responses. The framework helps organise decisions; it does not produce a universal answer for every consumer."
+        ],
+        [
+          "Kararı kolaylaştıracak bir yöntem",
+          "Ürünü hangi amaçla kullanacağınızı ve sizin için önemli üç faydayı yazın. Alternatiflerin toplam maliyetini ve bu faydaları sağlayıp sağlamadığını karşılaştırın. Doğrulanmış özellikleri satıcı iddialarından ayırın. İşletmeler müşterilere neye değer verdiklerini sorabilir, ardından anket yanıtlarını kullanım ve iade verileriyle karşılaştırabilir. Bu yaklaşım kararları düzenler, herkese aynı cevabı vermez."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "Zeithaml, V. A. (1988). Consumer perceptions of price, quality, and value: A means-end model and synthesis of evidence. Journal of Marketing, 52(3), 2–22.",
+        "https://doi.org/10.1177/002224298805200302"
+      ]
+    ],
+    "related": [
+      [
+        "Pricing psychology",
+        "Fiyatlandırma psikolojisi",
+        "/knowledge/digital-marketing/pricing-psychology/",
+        "/bilgi-merkezi/dijital-pazarlama/fiyatlandirma-psikolojisi/"
+      ],
+      [
+        "Research note on online discounts",
+        "Çevrimiçi indirimler üzerine araştırma notu",
+        "/insights/online-discounts/",
+        "/arastirma-notlari/internet-indirimleri/"
+      ]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["consumer-behaviour", "tuketici-davranislari"],
+    "slug": ["impulse-buying", "plansiz-satin-alma"],
+    "title": ["Impulse buying: how unplanned purchases happen", "Dürtüsel satın alma: plansız alışveriş nasıl gerçekleşir?"],
+    "description": [
+      "Explore what distinguishes an impulse from an ordinary unplanned purchase and how shopping environments shape decisions.",
+      "Dürtüsel satın almayı sıradan plansız alışverişten ayıran özellikleri ve alışveriş ortamının rolünü inceleyin."
+    ],
+    "sections": [
+      [
+        [
+          "Not every unplanned purchase is impulsive",
+          "You go to a supermarket for bread and remember that you also need milk. The milk was not on the list, but the decision may be entirely deliberate. Impulse buying involves a stronger sense of immediacy or urge. Rook's (1987) exploratory research examined how consumers experience such urges, deal with them and sometimes encounter unwelcome consequences. This is not a diagnosis or a description of every shopper."
+        ],
+        [
+          "Listede olmayan her ürün dürtüsel alışveriş değildir",
+          "Ekmek almak için markete girdiniz ve sütün de bittiğini hatırladınız. Süt listede yoktu ancak satın alma kararınız düşünülmüş olabilir. Dürtüsel satın almada ise bir ürünü hemen alma isteği daha baskın hale gelebilir. Rook'un (1987) keşifsel araştırması, tüketicilerin bu isteği nasıl yaşadığını, yönettiğini ve karşılaşabildiği olumsuz sonuçları incelemiştir. Bu, her alışverişi açıklayan bir tanı değildir."
+        ]
+      ],
+      [
+        [
+          "The environment can shape the moment",
+          "A convenient checkout, attractive display or time-limited offer can shorten the interval between discovering a product and paying for it. That does not mean the design causes everyone to purchase. Motives, mood, prior needs, available money and context differ. A seller cannot infer a psychological impulse from purchase timing alone; an unplanned purchase and an urge-driven decision are distinct concepts."
+        ],
+        [
+          "Alışveriş ortamı kararı etkileyebilir",
+          "Kolay ödeme, dikkat çekici ürün yerleşimi veya süresi sınırlı kampanya, ürünü fark etmeyle ödeme arasındaki süreyi kısaltabilir. Bunun herkesin alışveriş yapmasına neden olduğu söylenemez. İhtiyaçlar, duygu durumu, bütçe ve içinde bulunulan durum kişiye göre değişir. Bir satıcı yalnızca ödeme hızına bakarak kişinin dürtüsel satın alma yaptığını belirleyemez."
+        ]
+      ],
+      [
+        [
+          "Try adding a little decision time",
+          "Suppose you intend to buy a €30 shirt but encounter an accessory for €18 at checkout. Instead of framing the extra item as a minor addition, consider the full €48 total. Ask whether you would actively search for the accessory tomorrow. Saving it to a list and revisiting it later is one way to create space for a considered decision, not a requirement to avoid all spontaneous purchases."
+        ],
+        [
+          "Karara biraz zaman tanıyın",
+          "900 TL'lik bir gömlek almayı planladığınızı, ödeme ekranında 450 TL'lik bir aksesuar gördüğünüzü düşünün. Aksesuarı küçük bir ek harcama olarak görmek yerine toplam 1.350 TL'yi değerlendirin. Yarın bu aksesuarı özellikle arayıp aramayacağınızı düşünün. Ürünü listeye kaydedip sonra bakmak daha düşünülmüş bir seçim yapmanıza yardımcı olabilir. Her spontane alışverişi engellemek şart değildir."
+        ]
+      ],
+      [
+        [
+          "What businesses should measure",
+          "If a retailer adds a checkout recommendation, measuring the immediate increase in basket value captures only part of the effect. Returns, customer complaints and subsequent purchases can reveal trade-offs. Test the design transparently and avoid misleading urgency. Researchers should collect evidence on the intention and experience behind a purchase rather than labelling every extra item an impulse."
+        ],
+        [
+          "İşletmeler neyi ölçmeli?",
+          "Ödeme aşamasına ürün önerisi ekleyen işletmenin yalnızca sepet tutarındaki anlık artışı ölçmesi eksik kalabilir. İadeler, şikâyetler ve sonraki alışverişler de değerlendirilmelidir. Tasarım testleri şeffaf olmalı, yanıltıcı aciliyet yaratılmamalıdır. Araştırmacı ise her ek ürünü dürtüsel kabul etmek yerine kararın amacı ve satın alma deneyimi hakkında veri toplamalıdır."
+        ]
+      ]
+    ],
+    "references": [["Rook, D. W. (1987). The buying impulse. Journal of Consumer Research, 14(2), 189–199.", "https://doi.org/10.1086/209105"]],
+    "related": [
+      ["Research note on impulse buying", "Plansız satın alma araştırma notu", "/insights/impulse-buying/", "/arastirma-notlari/plansiz-satin-alma/"],
+      [
+        "Perceived value",
+        "Algılanan değer",
+        "/knowledge/consumer-behaviour/perceived-value/",
+        "/bilgi-merkezi/tuketici-davranislari/algilanan-deger/"
+      ]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["consumer-behaviour", "tuketici-davranislari"],
+    "slug": ["mental-accounting", "zihinsel-muhasebe"],
+    "title": ["Mental accounting: how we mentally divide our money", "Zihinsel muhasebe: paramızı zihnimizde nasıl ayırıyoruz?"],
+    "description": [
+      "Why money labelled as a gift, bonus or budget can influence how spending decisions are evaluated.",
+      "Hediye, ek gelir veya bütçe olarak etiketlenen paranın harcama kararlarında nasıl farklı değerlendirilebildiğini öğrenin."
+    ],
+    "sections": [
+      [
+        [
+          "The label can matter",
+          "Money in separate envelopes may have the same purchasing power but be treated differently. Richard Thaler's (1999) review describes mental accounting as the processes people use to organise and evaluate financial activities. Someone may mentally reserve money for groceries, entertainment or a holiday. These categories can support planning, yet the label can also influence how attractive a purchase appears."
+        ],
+        [
+          "Paranın etiketi önem kazanabilir",
+          "Ayrı zarflardaki para aynı satın alma gücüne sahip olabilir, ancak farklı amaçlar için ayrıldığı düşünülerek farklı değerlendirilebilir. Richard Thaler'ın (1999) incelemesi, insanların mali faaliyetlerini zihinsel olarak düzenleme ve değerlendirme biçimlerini ele alır. Market, eğlence veya tatil için ayrı bütçeler belirlemek planlamayı kolaylaştırabilir; aynı zamanda bir alışverişin cazibesini algılama biçimini de değiştirebilir."
+        ]
+      ],
+      [
+        [
+          "An everyday illustration",
+          "Imagine receiving a €50 unrestricted cash gift. You might spend it on a €50 meal you would normally decline, because the money feels like an unexpected extra. If you had earned the same €50, your decision might be different. This is a hypothetical illustration, not proof that everyone spends gifts differently. Actual gift vouchers may also have genuine restrictions, making them unlike unrestricted cash."
+        ],
+        [
+          "Gündelik hayattan bir örnek",
+          "Beklemediğiniz bir anda 1.500 TL nakit hediye aldığınızı düşünün. Normalde tercih etmeyeceğiniz 1.500 TL'lik bir yemeği, bu para beklenmedik bir ek gelir gibi hissettirdiği için seçebilirsiniz. Aynı tutarı çalışarak kazansaydınız kararınız farklı olabilirdi. Bu varsayımsal bir örnektir, herkesin hediye parayı farklı harcadığının kanıtı değildir. Hediye kartlarının ayrıca gerçek kullanım kısıtları olabilir."
+        ]
+      ],
+      [
+        [
+          "The benefit of a category",
+          "Dividing money into categories can be useful when commitments compete. A grocery budget can help someone remember the resources they intended to allocate to other needs. The problem arises when a category becomes disconnected from the overall picture. A surplus in one envelope does not eliminate a shortfall in another; similarly, an unexpected refund is still money that can serve several purposes."
+        ],
+        [
+          "Bütçe kategorileri yararlı da olabilir",
+          "Birden fazla ihtiyaç aynı bütçeyi etkilediğinde kategoriler belirlemek işe yarayabilir. Market bütçesi, kişinin diğer ihtiyaçlara ayırdığı kaynağı hatırlamasını sağlar. Sorun, bir kategoriyi toplam bütçeden tamamen ayrı düşünmeye başladığımızda ortaya çıkabilir. Bir zarfta fazla para kalması, diğer zarftaki açığı kendiliğinden kapatmaz. Beklenmedik bir iade tutarı da farklı amaçlar için kullanılabilecek paradır."
+        ]
+      ],
+      [
+        [
+          "Distinguish restrictions from framing",
+          "Before treating a payment, credit or voucher as interchangeable, check whether its terms limit when and where it can be used. Then consider the practical alternatives that really are available. For researchers, asking how the same price is presented, and varying the framing experimentally, is more informative than assuming a single universal mental category. Mental accounting describes tendencies rather than prescribing financial choices."
+        ],
+        [
+          "Gerçek kısıt ile zihinsel çerçeveyi ayırın",
+          "Bir ödeme, mağaza kredisi veya hediye kartının aynı şey olduğunu varsaymadan önce nerede ve ne zamana kadar kullanılabildiğini kontrol edin. Daha sonra gerçekten mümkün olan alternatifleri düşünün. Araştırmacılar için aynı tutarın nasıl sunulduğunu değiştiren deneyler, herkesin tek bir zihinsel kategori kullandığını varsaymaktan daha bilgilendirici olabilir. Zihinsel muhasebe davranış eğilimlerini açıklar, mali kararlar için tek bir reçete sunmaz."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "Thaler, R. H. (1999). Mental accounting matters. Journal of Behavioral Decision Making, 12(3), 183–206.",
+        "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291099-0771%28199909%2912%3A3%3C183%3A%3AAID-BDM318%3E3.0.CO%3B2-F"
+      ]
+    ],
+    "related": [
+      [
+        "Research note on unused gift cards",
+        "Kullanılmayan hediye kartları araştırma notu",
+        "/insights/unused-christmas-gift-cards/",
+        "/arastirma-notlari/unutulan-hediye-kartlari/"
+      ]
+    ],
+    "published": "2026-12-27"
   },
   {
     "category": ["digital-marketing", "dijital-pazarlama"],
@@ -155,12 +556,157 @@
     ],
     "related": [
       ["Research note: online discounts", "Araştırma notu: çevrimiçi indirimler", "/insights/online-discounts/", "/arastirma-notlari/"],
-      ["Research notes", "Araştırma notları", "/insights/", "/arastirma-notlari/"]
+      [
+        "Perceived value",
+        "Algılanan değer",
+        "/knowledge/consumer-behaviour/perceived-value/",
+        "/bilgi-merkezi/tuketici-davranislari/algilanan-deger/"
+      ]
     ]
   },
   {
+    "category": ["digital-marketing", "dijital-pazarlama"],
+    "slug": ["digital-marketing-fundamentals", "dijital-pazarlama-temelleri"],
+    "title": ["What is digital marketing? A practical starting point", "Dijital pazarlama nedir? Uygulamalı bir başlangıç"],
+    "description": [
+      "Learn how digital channels, customer journeys and meaningful business goals fit into a marketing strategy.",
+      "Dijital kanallar, müşteri yolculuğu ve ölçülebilir işletme hedeflerinin pazarlama stratejisini nasıl oluşturduğunu öğrenin."
+    ],
+    "sections": [
+      [
+        [
+          "It starts with a customer problem",
+          "Digital marketing uses digital channels to communicate with audiences and support marketing objectives. It does not start with choosing a social network. Imagine a local bakery that wants customers to order celebration cakes. Its first task is to understand what people need: availability, a reliable delivery date and a price they can understand. The American Marketing Association describes a range of digital marketing approaches; choosing among them depends on the objective."
+        ],
+        [
+          "Başlangıç noktası müşterinin ihtiyacıdır",
+          "Dijital pazarlama, hedef kitlelerle iletişim kurmak ve pazarlama amaçlarını gerçekleştirmek için dijital kanalları kullanır. İşe hangi sosyal ağda hesap açacağınızı düşünerek başlamak zorunda değilsiniz. Özel gün pastası siparişi almak isteyen bir pastane için müşterinin ihtiyacı; müsaitlik, teslim tarihi ve anlaşılır fiyat olabilir. American Marketing Association, birbirinden farklı dijital pazarlama yöntemlerini ele alır; seçim işletmenin amacına bağlıdır."
+        ]
+      ],
+      [
+        [
+          "A journey rarely fits one channel",
+          "A person may discover the bakery through search, check photos on social media, visit the website and ask a question before ordering. Each interaction provides different information. Lemon and Verhoef (2016) examine customer experiences across multiple stages and touchpoints. A customer's final click is not necessarily the only interaction that mattered. The journey also continues after purchase through delivery and customer service."
+        ],
+        [
+          "Müşteri yolculuğu tek kanala sığmaz",
+          "Bir kişi pastaneyi arama motorunda bulup sosyal medyada fotoğraflarına bakabilir, internet sitesini açabilir ve siparişten önce soru sorabilir. Her temas farklı bir bilgi sağlar. Lemon ve Verhoef (2016), müşteri deneyimini çeşitli aşama ve temas noktaları üzerinden inceler. Ödeme öncesindeki son tıklama her zaman en önemli temas olmayabilir. Teslimat ve müşteri hizmetleriyle yolculuk devam eder."
+        ]
+      ],
+      [
+        [
+          "Choose measures that fit the objective",
+          "A hypothetical advertisement reaches 10,000 people, generates 200 website visits and leads to ten confirmed orders. The visit-to-order rate is 5% for that measured traffic. But reach does not mean everyone noticed the advert, and those orders may not all be caused by it. A meaningful evaluation also considers costs, returns, margin and how visitors were counted."
+        ],
+        [
+          "Amaca uygun göstergeleri seçin",
+          "Varsayımsal bir reklam 10.000 kişiye ulaşıyor, 200 site ziyareti ve on onaylanmış siparişle sonuçlanıyor. Ölçülen ziyaretler için sipariş oranı %5'tir. Ancak erişim, herkesin reklamı fark ettiğini göstermez; siparişlerin tamamı da reklamdan kaynaklanmayabilir. Değerlendirmede maliyet, iade, kâr marjı ve ziyaretlerin nasıl sayıldığı önemlidir."
+        ]
+      ],
+      [
+        [
+          "Build a simple plan",
+          "Identify one audience, one problem and one observable outcome. Choose channels based on how customers actually search, compare and buy. Make product information and terms easy to find. Review the results and improve weak points rather than posting more content by default. A small business may need a clear website and reliable contact channel before expanding its paid advertising."
+        ],
+        [
+          "Basit bir plan kurun",
+          "Bir hedef kitle, bir ihtiyaç ve gözlemlenebilir bir sonuç belirleyin. İnsanların gerçekten nasıl araştırma yaptığını, karşılaştırdığını ve alışveriş ettiğini düşünerek kanal seçin. Ürün bilgilerini ve koşullarını kolay bulunur hale getirin. Sırf daha çok paylaşım yapmak yerine sonuçları inceleyip zayıf noktaları iyileştirin. Küçük bir işletme ücretli reklama geçmeden önce anlaşılır bir siteye ve güvenilir iletişim kanalına ihtiyaç duyabilir."
+        ]
+      ]
+    ],
+    "references": [
+      ["American Marketing Association. What is Digital Marketing?", "https://www.ama.org/what-is-digital-marketing/"],
+      [
+        "Lemon, K. N., & Verhoef, P. C. (2016). Understanding customer experience throughout the customer journey. Journal of Marketing, 80(6), 69–96.",
+        "https://doi.org/10.1509/jm.15.0420"
+      ]
+    ],
+    "related": [
+      ["Campaign testing", "Kampanya testleri", "/knowledge/digital-marketing/ab-testing/", "/bilgi-merkezi/dijital-pazarlama/ab-testi/"],
+      [
+        "Research notes on social media purchasing",
+        "Sosyal medya ve satın alma araştırma notu",
+        "/insights/social-media-purchasing/",
+        "/arastirma-notlari/sosyal-medya-ve-satin-alma/"
+      ]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["digital-marketing", "dijital-pazarlama"],
+    "slug": ["ab-testing", "ab-testi"],
+    "title": ["How to run an A/B test in digital marketing", "Dijital pazarlamada A/B testi nasıl yapılır?"],
+    "description": [
+      "Compare two campaign or website variants with a fair experiment and interpret conversion differences carefully.",
+      "İki kampanya veya web tasarımı sürümünü adil bir deneyle karşılaştırın ve dönüşüm farklarını doğru yorumlayın."
+    ],
+    "sections": [
+      [
+        [
+          "Turn an idea into a testable question",
+          "Suppose an online retailer wants to know whether showing delivery information next to the product price improves completed orders. Version A uses the current layout; version B places the delivery information next to the price. Keep the rest of the experience comparable. Kohavi and colleagues (2009) describe the opportunities and pitfalls of controlled web experiments. Randomisation helps separate the change being tested from other influences."
+        ],
+        [
+          "Fikri test edilebilir soruya dönüştürün",
+          "Bir çevrimiçi mağaza kargo bilgisini ürün fiyatının yanında göstermenin tamamlanan siparişleri artırıp artırmadığını öğrenmek istiyor. A sürümü mevcut tasarım, B sürümü ise kargo bilgisinin fiyat yanında yer aldığı tasarım olsun. Diğer koşulları olabildiğince benzer tutun. Kohavi ve arkadaşları (2009), web ortamındaki kontrollü deneylerin olanaklarını ve sorunlarını ele alır. Rastgele gruplama, test edilen değişikliği diğer etkilerden ayırmaya yardımcı olur."
+        ]
+      ],
+      [
+        [
+          "Agree on the outcome before launch",
+          "Choose the primary measure: for example, the percentage of eligible visitors who complete an order. Assign eligible users randomly, and keep their assignment stable where repeat visits matter. Decide the minimum important improvement, sample size and stopping rule in advance. Include safeguards such as refund rates or customer complaints. Running one design on Monday and the other on Saturday may confound day of week with design."
+        ],
+        [
+          "Başlamadan ölçümü belirleyin",
+          "Birincil göstergeyi seçin: örneğin uygun ziyaretçilerin sipariş tamamlayan yüzdesi. Katılımcıları rastgele gruplara ayırın ve tekrar ziyaretler önemliyse atamayı sabit tutun. Anlamlı sayacağınız en küçük iyileşmeyi, örneklem büyüklüğünü ve bitirme kuralını önceden belirleyin. İade oranı ve şikâyetler gibi yan etkileri de ölçün. Bir tasarımı pazartesi, diğerini cumartesi göstermek gün etkisiyle tasarım etkisini birbirine karıştırabilir."
+        ]
+      ],
+      [
+        [
+          "Read the difference correctly",
+          "In a fictional experiment, 50 of 1,000 people in A buy, compared with 60 of 1,000 in B. The rates are 5% and 6%: one percentage point apart, or a 20% relative increase. These are observed rates, not a guarantee B is better. The uncertainty around the difference matters, alongside experiment integrity. Looking every hour and stopping at the first encouraging result can distort inference."
+        ],
+        [
+          "Farkı doğru okuyun",
+          "Kurgusal deneyde A grubundaki 1.000 kişiden 50'si, B grubundaki 1.000 kişiden 60'ı alışveriş yapsın. Oranlar %5 ve %6'dır: fark bir yüzde puanı, göreli artış ise %20'dir. Bunlar gözlenen oranlardır, B'nin kesinlikle daha iyi olduğunun garantisi değildir. Farkın belirsizliği ve deneyin doğru yürütülmesi önemlidir. Her saat sonucu kontrol edip ilk olumlu sonuçta durmak istatistiksel çıkarımı bozabilir."
+        ]
+      ],
+      [
+        [
+          "Look beyond a single conversion rate",
+          "A variant may produce more orders while creating more returns or customer-service work. Assess the outcome in business context, and check for broken tracking or unequal allocation before interpreting the result. Report the experiment dates, eligible population, design and uncertainty. Do not claim that an experiment on one website will necessarily predict behaviour on another."
+        ],
+        [
+          "Dönüşümün ötesine bakın",
+          "Bir sürüm daha fazla sipariş getirdiği halde iade veya müşteri hizmeti yükü artabilir. Sonucu işletmenin koşulları içinde değerlendirin. Yorumlamadan önce ölçüm hatalarını ve grupların dengesini kontrol edin. Deneyin tarihlerini, uygun katılımcı grubunu, tasarımını ve belirsizliğini raporlayın. Bir sitedeki deneyin diğer sitelerde aynı davranışı göstereceğini varsaymayın."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "Kohavi, R., Longbotham, R., Sommerfield, D., & Henne, R. M. (2009). Controlled experiments on the web: Survey and practical guide. Data Mining and Knowledge Discovery, 18, 140–181.",
+        "https://doi.org/10.1007/s10618-008-0114-1"
+      ]
+    ],
+    "related": [
+      [
+        "How to choose a statistical test",
+        "İstatistiksel test seçimi",
+        "/knowledge/research-methods/choosing-a-statistical-test/",
+        "/bilgi-merkezi/arastirma-yontemleri/istatistiksel-test-secimi/"
+      ],
+      [
+        "Sample size planning guide",
+        "Örneklem planlama rehberi",
+        "/knowledge/research-methods/sample-size/",
+        "/bilgi-merkezi/arastirma-yontemleri/orneklem-buyuklugu/"
+      ]
+    ],
+    "published": "2026-12-27"
+  },
+  {
     "category": ["digital-wellbeing", "dijital-yorgunluk"],
-    "categoryTitle": ["Digital Wellbeing", "Dijital Yaşam ve Yorgunluk"],
+    "categoryTitle": ["Digital Wellbeing", "Bilinçli Dijital Yaşam"],
     "categoryDesc": [
       "Evidence-based explanations of video meeting fatigue, digital strain and working practices.",
       "Video toplantı yorgunluğu, dijital zorlanma ve çalışma alışkanlıklarına bilimsel yaklaşım."
@@ -242,5 +788,358 @@
       ],
       ["Research interests", "Araştırma alanları", "/research/", "/arastirma/"]
     ]
+  },
+  {
+    "category": ["digital-wellbeing", "dijital-yorgunluk"],
+    "slug": ["digital-notifications", "dijital-bildirimler"],
+    "title": ["Digital notifications and attention: managing interruptions", "Dijital bildirimler ve dikkat: kesintileri yönetmek"],
+    "description": [
+      "Understand how interruptions can compete for attention and design realistic notification habits without expecting everyone to disconnect.",
+      "Bildirimlerin dikkatle nasıl rekabet edebildiğini ve herkesin bağlantıyı kesmesini beklemeden uygulanabilecek alışkanlıkları öğrenin."
+    ],
+    "sections": [
+      [
+        [
+          "A notification can be a task of its own",
+          "You are halfway through reading a document when a phone vibrates. Even without opening the message, you might wonder who sent it. Stothart, Mitchum and Yehnert (2015) studied cellphone notifications in an attention-demanding laboratory task. Their findings suggest that notifications can interfere with performance even without phone interaction. A laboratory effect does not establish the size of the impact on every job or person."
+        ],
+        [
+          "Bildirim başlı başına bir zihinsel iş olabilir",
+          "Bir belgeyi okurken telefonunuz titreşiyor. Mesajı açmasanız bile kimin yazdığını düşünebilirsiniz. Stothart, Mitchum ve Yehnert (2015), dikkat gerektiren laboratuvar görevinde telefon bildirimlerini incelemiştir. Bulgular, telefona dokunulmasa bile bildirimlerin görev performansını etkileyebileceğine işaret eder. Laboratuvar bulgusu her işte ve her kişide etkinin aynı büyüklükte olduğunu göstermez."
+        ]
+      ],
+      [
+        [
+          "Separate interruptions by purpose",
+          "A message from a child's school and a promotional notification do not serve the same purpose. A workable approach distinguishes alerts that genuinely need immediate attention from messages that can wait. This is also a matter of context: a person responsible for emergency communication may need reliable notifications. A blanket instruction to turn everything off would be inappropriate."
+        ],
+        [
+          "Bildirimleri amacına göre ayırın",
+          "Çocuğunuzun okulundan gelen mesajla bir mağazanın kampanya bildirimi aynı ihtiyaca hizmet etmez. Hemen dikkat edilmesi gereken uyarılarla bekleyebilecek mesajları ayırmak daha uygulanabilir bir yaklaşım olabilir. Bağlam da önemlidir; acil iletişimden sorumlu kişinin bazı bildirimlere güvenilir şekilde ulaşması gerekir. Her bildirimi kapatmayı herkese önermek doğru olmaz."
+        ]
+      ],
+      [
+        [
+          "Try an ordinary work experiment",
+          "For a week, try a protected reading or writing period with nonessential notifications muted and agreed exceptions left on. Compare how many uninterrupted minutes you achieve and whether important messages are missed. Use the same type of task as far as practical. The result is a personal observation, not a controlled experiment, because workload and motivation may differ."
+        ],
+        [
+          "Kendi çalışma düzeninizde küçük bir deneme yapın",
+          "Bir hafta boyunca okuma veya yazma için ayırdığınız sürede önemsiz bildirimleri sessize almayı, gerekli istisnaları açık bırakmayı deneyin. Ne kadar kesintisiz çalışabildiğinize ve önemli mesajları kaçırıp kaçırmadığınıza bakın. Mümkün olduğunca benzer görevleri karşılaştırın. Bu kişisel bir gözlemdir; iş yükü ve motivasyon değişebileceği için kontrollü deney sayılmaz."
+        ]
+      ],
+      [
+        [
+          "Teams can change expectations",
+          "Changing individual settings helps only partly if colleagues expect instantaneous replies all day. Teams can agree on channels for urgent issues, normal response expectations and periods when focused work is possible. These practices should fit the role and remain flexible. The point is to match communication patterns to work, rather than measuring productivity simply by screen time or response speed."
+        ],
+        [
+          "Ekiplerin beklentileri de değişebilir",
+          "Ekip arkadaşları gün boyu anında yanıt bekliyorsa bireysel bildirim ayarlarını değiştirmek tek başına yeterli olmayabilir. Acil işler için kullanılacak kanal, normal yanıt beklentisi ve odaklanmaya ayrılabilecek süre ekip içinde belirlenebilir. Kurallar işe uygun ve esnek olmalıdır. Üretkenliği yalnızca ekran süresi veya cevap hızıyla ölçmek yerine iletişim düzenini işin gereksinimlerine uydurmak daha anlamlıdır."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "Stothart, C., Mitchum, A., & Yehnert, C. (2015). The attentional cost of receiving a cell phone notification. Journal of Experimental Psychology: Human Perception and Performance, 41(4), 893–897.",
+        "https://doi.org/10.1037/xhp0000100"
+      ]
+    ],
+    "related": [
+      [
+        "Research note: after-hours messages",
+        "Mesai dışında iş mesajları araştırma notu",
+        "/insights/after-hours-work-messages/",
+        "/arastirma-notlari/mesai-disinda-is-mesajlari/"
+      ],
+      [
+        "Hybrid work practices guide",
+        "Hibrit çalışma rehberi",
+        "/knowledge/digital-wellbeing/hybrid-work-practices/",
+        "/bilgi-merkezi/dijital-yorgunluk/hibrit-calisma-duzeni/"
+      ]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["digital-wellbeing", "dijital-yorgunluk"],
+    "slug": ["hybrid-work-practices", "hibrit-calisma-duzeni"],
+    "title": ["Hybrid work: designing meetings and work boundaries", "Hibrit çalışma: toplantıları ve çalışma sınırlarını düzenlemek"],
+    "description": [
+      "Practical approaches to meeting purpose, remote collaboration and workload, with attention to different jobs and team needs.",
+      "Toplantı amacını, uzaktan iş birliğini ve iş yükünü farklı görev ve ekip ihtiyaçlarına göre düzenleme yolları."
+    ],
+    "sections": [
+      [
+        [
+          "The format should follow the task",
+          "Hybrid working is not simply a count of days at home and in the office. Different tasks need different forms of interaction. A short information update may work as a written message; a complicated discussion may benefit from conversation. The WHO and ILO (2022) technical brief on telework emphasises the organisation of work and employee health and wellbeing. Work arrangement decisions should consider job demands, working conditions and the needs of the people involved."
+        ],
+        [
+          "İletişim biçimi işe uygun olmalıdır",
+          "Hibrit çalışma yalnızca evde ve ofiste geçirilen günlerin sayısından ibaret değildir. İşler farklı iletişim biçimlerine ihtiyaç duyar. Kısa bir bilgilendirme yazılı mesajla yapılabilir; karmaşık bir konu için konuşmak gerekebilir. Dünya Sağlık Örgütü ve ILO'nun (2022) uzaktan çalışma rehberi işin düzenlenmesi ve çalışanların iyi oluşu üzerinde durur. İşin gereksinimleri, çalışma koşulları ve çalışanların ihtiyaçları birlikte ele alınmalıdır."
+        ]
+      ],
+      [
+        [
+          "Reduce meetings with unclear purposes",
+          "Consider a weekly meeting attended by eight people for an hour. It takes eight person-hours before preparation time. If the meeting only circulates information, a written update could be tested instead. If a decision needs several perspectives, a short meeting with an agenda may be worthwhile. The aim is not to eliminate meetings indiscriminately but to make participation useful."
+        ],
+        [
+          "Amacı belirsiz toplantıları azaltın",
+          "Sekiz kişinin bir saat katıldığı haftalık toplantıyı düşünün. Hazırlık süresi dışında toplam sekiz kişi-saat harcanır. Toplantıda yalnızca bilgi aktarılıyorsa yazılı güncelleme denenebilir. Bir karar için farklı görüşler gerekiyorsa gündemi belli kısa bir toplantı işe yarayabilir. Amaç bütün toplantıları kaldırmak değil, katılımı anlamlı hale getirmektir."
+        ]
+      ],
+      [
+        [
+          "Agree on boundaries and inclusion",
+          "Remote workers can miss decisions made informally in the office. Record agreed actions and share them with the relevant people. Make room for accessibility needs and different time zones. Agree on workable availability expectations, realistic breaks and how urgent requests should be handled. Sending an email outside someone's working hours need not imply an immediate reply; team conventions can clarify this distinction."
+        ],
+        [
+          "Sınırları ve katılım koşullarını birlikte belirleyin",
+          "Uzaktan çalışanlar ofiste gayriresmî biçimde alınan kararlardan habersiz kalabilir. Kararları kaydedip ilgili kişilerle paylaşın. Erişilebilirlik ihtiyaçları ve saat dilimi farklılıklarını dikkate alın. Ulaşılabilirlik beklentileri, gerçekçi molalar ve acil işlerin nasıl ele alınacağı konusunda anlaşın. Birine çalışma saati dışında e-posta göndermek hemen cevap beklemek anlamına gelmeyebilir; ekip bunu netleştirebilir."
+        ]
+      ],
+      [
+        [
+          "Evaluate a change instead of assuming it works",
+          "A team might pilot a different meeting schedule for four weeks. Track whether decisions are completed, whether people have the information they need, and how workloads and meeting fatigue are reported. Compare similar periods and listen to both remote and office-based staff. Perceived improvement alone does not establish causality. Changing practice should not simply transfer the burden to written messages or other colleagues."
+        ],
+        [
+          "Değişikliği varsaymak yerine değerlendirin",
+          "Bir ekip dört hafta farklı bir toplantı düzeni deneyebilir. Kararların tamamlanıp tamamlanmadığına, kişilerin ihtiyaç duyduğu bilgiye ulaşıp ulaşmadığına, iş yükü ve toplantı yorgunluğuna ilişkin görüşlere bakın. Benzer dönemleri karşılaştırın; hem uzaktaki hem ofisteki çalışanları dinleyin. Algılanan iyileşme tek başına nedensellik kanıtı değildir. Yeni düzen, yükü yalnızca yazılı mesajlara veya başka çalışanlara aktarmamalıdır."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "World Health Organization & International Labour Organization. (2022). Healthy and safe telework: Technical brief.",
+        "https://www.who.int/publications/i/item/9789240040977"
+      ],
+      [
+        "Fauville, G., Luo, M., Queiroz, A. C. M., Bailenson, J. N., & Hancock, J. (2021). Zoom Exhaustion & Fatigue Scale. Computers in Human Behavior Reports, 4, 100119.",
+        "https://doi.org/10.1016/j.chbr.2021.100119"
+      ]
+    ],
+    "related": [
+      [
+        "Videoconferencing fatigue guide",
+        "Video konferans yorgunluğu rehberi",
+        "/knowledge/digital-wellbeing/videoconferencing-fatigue/",
+        "/bilgi-merkezi/dijital-yorgunluk/video-konferans-yorgunlugu/"
+      ],
+      ["Hybrid working research note", "Hibrit çalışma araştırma notu", "/insights/hybrid-working/", "/arastirma-notlari/hibrit-calisma/"]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["ai-digital-economy", "yapay-zeka-ve-dijital-ekonomi"],
+    "slug": ["evaluating-ai-recommendations", "yapay-zeka-onerilerini-degerlendirme"],
+    "title": ["How to evaluate AI-generated recommendations", "Yapay zekâ önerileri nasıl değerlendirilir?"],
+    "description": [
+      "A practical framework for checking sources, comparison criteria, commercial incentives and the limits of AI-assisted decisions.",
+      "Kaynakları, karşılaştırma ölçütlerini, ticari ilişkileri ve yapay zekâ destekli kararların sınırlarını kontrol etmek için rehber."
+    ],
+    "sections": [
+      [
+        [
+          "A confident answer is not evidence",
+          "A generative AI system can produce a fluent explanation of which product to choose without having verified the products' prices, availability or specifications. The NIST generative AI risk profile (2024) describes confabulation as a risk: systems may generate erroneous content that appears credible. Some systems retrieve current information; others do not. In either case, the wording of a recommendation is not a substitute for checking its evidence."
+        ],
+        [
+          "Kendinden emin bir yanıt kanıt değildir",
+          "Üretken yapay zekâ, ürünlerin fiyatını, stok durumunu veya özelliklerini doğrulamadan hangi ürünü tercih edebileceğinize dair akıcı bir açıklama oluşturabilir. NIST'in (2024) üretken yapay zekâ risk profili, inandırıcı görünen hatalı içerik oluşturma riskini ele alır. Bazı sistemler güncel bilgiye ulaşır, bazıları ulaşmaz. Her iki durumda da önerinin ikna edici anlatımı kanıtı kontrol etmenin yerini tutmaz."
+        ]
+      ],
+      [
+        [
+          "Provide criteria that can be inspected",
+          "If you need an office chair, ask which options meet specific dimensions, warranty needs and delivery constraints instead of simply asking for the best chair. A system can help organise that comparison. A recommendation is more useful when it identifies what it checked, what it could not establish and the alternatives excluded. Product specifications and retailer terms should be checked directly."
+        ],
+        [
+          "Karşılaştırılabilir ölçütler belirleyin",
+          "Bir çalışma sandalyesi arıyorsanız en iyi sandalyeyi sormak yerine boyut, garanti ve teslimat gibi ihtiyaçlarınızı belirtin. Sistem karşılaştırmayı düzenlemenize yardımcı olabilir. Hangi bilgilerin kontrol edildiğini, hangilerinin doğrulanamadığını ve hangi alternatiflerin neden elendiğini görebilmek önemlidir. Ürün özelliklerini ve satıcı koşullarını doğrudan kontrol edin."
+        ]
+      ],
+      [
+        [
+          "Consider the ranking and its incentives",
+          "Some commercial recommendation systems may include sponsored results or use selected seller catalogues. Do not assume this applies to every AI system, but ask how the alternatives are selected and whether paid placement is identified. Imagine two otherwise identical options priced at €80 and €95. An unexplained preference for the €95 product deserves a closer look; it does not by itself prove bias."
+        ],
+        [
+          "Sıralamayı ve ticari ilişkileri düşünün",
+          "Bazı ticari öneri sistemleri sponsorlu sonuçlara yer verebilir veya belirli satıcıların kataloglarıyla sınırlı çalışabilir. Bu durumun her yapay zekâ sisteminde geçerli olduğunu varsaymayın. Alternatiflerin nasıl seçildiğini ve ücretli yerleşimin belirtilip belirtilmediğini inceleyin. Diğer özellikleri aynı olan 2.400 TL ve 2.850 TL'lik iki üründe gerekçesiz biçimde pahalı olanın önerilmesi daha yakından incelenebilir; tek başına yanlılık kanıtı değildir."
+        ]
+      ],
+      [
+        [
+          "Keep a person in charge of consequential choices",
+          "For consequential actions, it helps to distinguish research assistance from permission to act. Ask for a recommendation and supporting sources, verify important conditions and make the final choice yourself. If automation is involved, use explicit limits and approval steps appropriate to the decision. NIST's framework is a risk-management resource, not a guarantee that following a checklist eliminates every error."
+        ],
+        [
+          "Önemli kararların kontrolü sizde kalsın",
+          "Sonuçları önemli olabilecek bir işlemde bilgi toplama desteği ile işlem yapma iznini birbirinden ayırmak yararlı olur. Öneriyi ve kaynaklarını isteyin, önemli koşulları doğrulayın ve son kararı kendiniz verin. Otomasyon söz konusuysa karara uygun açık sınırlar ve onay adımları belirleyin. NIST'in çerçevesi risk yönetimine yönelik bir kaynaktır; kontrol listesi tüm yanlışları ortadan kaldırmaz."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "NIST. (2024). Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1).",
+        "https://doi.org/10.6028/NIST.AI.600-1"
+      ]
+    ],
+    "related": [
+      [
+        "Research note: would you let AI spend your money?",
+        "Yapay zekânın paranızı harcamasına izin verir miydiniz?",
+        "/insights/ai-spend-your-money/",
+        "/arastirma-notlari/yapay-zekanin-paranizi-harcamasina-izin-verir-miydiniz/"
+      ],
+      [
+        "Personal data guide",
+        "Kişisel veri rehberi",
+        "/knowledge/ai-digital-economy/personal-data/",
+        "/bilgi-merkezi/yapay-zeka-ve-dijital-ekonomi/kisisel-veriler/"
+      ]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["ai-digital-economy", "yapay-zeka-ve-dijital-ekonomi"],
+    "slug": ["personal-data", "kisisel-veriler"],
+    "title": ["Personal data: why services ask for information", "Kişisel veriler: dijital hizmetler neden bilgi istiyor?"],
+    "description": [
+      "Understand the purposes of collecting data, data minimisation and the questions to ask before providing information.",
+      "Veri toplamanın amaçlarını, gerekli olanla sınırlama ilkesini ve bilgi paylaşmadan önce sorulabilecek soruları öğrenin."
+    ],
+    "sections": [
+      [
+        [
+          "A service and its information needs",
+          "An online shop needs a delivery address when it ships a parcel. A newsletter that only sends articles may not need the same address. Information associated with an identifiable person can constitute personal data. Context matters: even data that do not include a name may identify someone when combined with other information. Organisations should be able to explain why they need information."
+        ],
+        [
+          "Hizmetin bilgi ihtiyacını düşünün",
+          "Bir internet mağazası ürün göndermek için teslimat adresine ihtiyaç duyabilir. Yalnızca yazı gönderen bir e-posta bülteninde adres gerekmeyebilir. Kimliği belirli veya belirlenebilir kişiyle ilişkili bilgiler kişisel veri olabilir. Bağlam önemlidir: ad içermeyen bilgiler bile başka bilgilerle birleştirildiğinde kişiyi belirlenebilir kılabilir. Kuruluşların bir bilgiyi neden istediklerini açıklayabilmeleri gerekir."
+        ]
+      ],
+      [
+        [
+          "The purpose should determine the data",
+          "The European Commission's explanation of GDPR principles includes purpose limitation and collecting only data necessary for the intended purpose. Türkiye's Personal Data Protection Authority explains the requirement for processing to be relevant, limited and proportionate to its purpose under Law No. 6698. These are jurisdiction-specific frameworks; not every data request is unlawful, and consent is not the only possible legal basis under data protection law."
+        ],
+        [
+          "Toplanan veri amaçla bağlantılı olmalıdır",
+          "Avrupa Komisyonunun GDPR ilkelerine ilişkin açıklamasında amaçla sınırlılık ve amaç için gerekli olan verilerin toplanması yer alır. Türkiye'de Kişisel Verileri Koruma Kurumu, 6698 sayılı Kanun kapsamında verinin işlendikleri amaçla bağlantılı, sınırlı ve ölçülü olması ilkesini açıklar. Bunlar farklı hukuk sistemlerine ait çerçevelerdir. Her bilgi talebi hukuka aykırı değildir; veri işleme her durumda yalnızca rızaya dayanmaz."
+        ]
+      ],
+      [
+        [
+          "Look at what is optional",
+          "Consider a registration form asking for an email address, birth date, postal address and occupation. Ask which information is required to provide the service, which is optional and what may be used for additional purposes. Check the privacy notice for retention, sharing and contact details. A mandatory field on a form is not evidence that collecting it is justified."
+        ],
+        [
+          "Zorunlu ve isteğe bağlı alanları ayırın",
+          "Bir kayıt formunun e-posta, doğum tarihi, posta adresi ve meslek bilgisi istediğini varsayalım. Hizmeti sunmak için hangisinin gerekli olduğunu, hangisinin isteğe bağlı olduğunu ve verilerin ek amaçlarla kullanılıp kullanılmayacağını inceleyin. Aydınlatma veya gizlilik metninden saklama, paylaşım ve iletişim bilgilerine bakın. Bir formdaki alanın zorunlu olması, o verinin toplanmasını tek başına haklı kılmaz."
+        ]
+      ],
+      [
+        [
+          "Design better questions, not automatic distrust",
+          "Different activities have different information needs. A delivery service, regulated organisation and anonymous reading service cannot be judged by an identical form. Businesses can review each field against a stated purpose, restrict unnecessary access and explain optional uses clearly. For a specific legal question, consult the relevant authority and current law. This guide is a general explanation, not legal advice."
+        ],
+        [
+          "Her hizmete aynı gözle bakmak gerekmiyor",
+          "Teslimat hizmetinin, düzenlemeye tabi bir kuruluşun ve anonim okuma hizmetinin bilgi gereksinimi aynı değildir. İşletmeler formdaki her alanı açıklanmış bir amaçla ilişkilendirebilir, gereksiz erişimi sınırlandırabilir ve isteğe bağlı kullanımları açıkça anlatabilir. Belirli bir hukuki soruda ilgili kurumun güncel açıklamalarına ve mevzuata başvurun. Bu rehber genel bilgilendirmedir, hukuki görüş değildir."
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "European Commission. Principles of personal data processing under the GDPR.",
+        "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en"
+      ],
+      [
+        "Kişisel Verileri Koruma Kurumu. General Principles in Processing of Personal Data.",
+        "https://www.kvkk.gov.tr/Icerik/6606/General-Principles-in-Processing-of-Personal-Data"
+      ]
+    ],
+    "related": [
+      [
+        "Research note: the receipt for my personal data",
+        "Kişisel verilerimin fişi nerede?",
+        "/insights/personal-data-receipt/",
+        "/arastirma-notlari/kisisel-verilerimin-fisi-nerede/"
+      ]
+    ],
+    "published": "2026-12-27"
+  },
+  {
+    "category": ["ai-digital-economy", "yapay-zeka-ve-dijital-ekonomi"],
+    "slug": ["online-platforms", "cevrimici-platformlar"],
+    "title": ["How online platforms and the sharing economy work", "Çevrimiçi platformlar ve paylaşım ekonomisi nasıl çalışır?"],
+    "description": [
+      "Explore intermediary business models, network effects, trust systems and the difference between ownership and access.",
+      "Aracılık modellerini, ağ etkilerini, güven sistemlerini ve sahiplik ile erişim arasındaki farkı inceleyin."
+    ],
+    "sections": [
+      [
+        [
+          "Intermediaries connect different sides",
+          "An online marketplace can bring people who sell second-hand goods together with people looking for them. It may provide search, payment, messaging and reputation systems rather than owning the goods itself. The OECD's 2019 work on platforms and e-commerce explains how some digital intermediaries connect distinct groups of users. Not every online business is an intermediary: an online store may sell its own inventory."
+        ],
+        [
+          "Aracılar farklı grupları buluşturur",
+          "Çevrimiçi bir pazar yeri, ikinci el ürün satanlarla bu ürünleri arayanları bir araya getirebilir. Malları kendisi mülkiyetine almak yerine arama, ödeme, mesajlaşma ve değerlendirme sistemi sağlayabilir. OECD'nin 2019 tarihli platform ve e-ticaret çalışmaları dijital aracıların farklı kullanıcı gruplarını nasıl buluşturabildiğini açıklar. Her çevrimiçi işletme aracı değildir; internet mağazası kendi stoklarını satıyor olabilir."
+        ]
+      ],
+      [
+        [
+          "Why both sides matter",
+          "An accommodation platform may become more useful to travellers when more hosts offer suitable properties. Hosts may, in turn, benefit from a larger pool of travellers. These cross-side network effects help explain why bringing both groups together is important. The effect is not automatically positive: more providers may increase competition, more demand may create congestion, and the quality of matches matters."
+        ],
+        [
+          "İki taraf da neden önemlidir?",
+          "Bir konaklama platformunda daha fazla ev sahibi uygun seçenekler sunduğunda gezginler için platformun faydası artabilir. Gezgin sayısının artması da ev sahipleri için potansiyel müşteri kitlesini genişletebilir. Taraflar arası ağ etkisi denilen bu ilişki, iki grubun buluşmasının önemini açıklar. Etki kendiliğinden olumlu olmak zorunda değildir: sağlayıcıların artması rekabeti, talebin artması yoğunluğu artırabilir. Eşleşmelerin kalitesi de önemlidir."
+        ]
+      ],
+      [
+        [
+          "Access, resale and ownership are not the same",
+          "Imagine renting a drill for a weekend rather than purchasing it. Access to an existing asset is different from selling that asset outright. The term sharing economy is used in several ways, and a resale marketplace, peer-to-peer rental service and conventional rental business need not be identical models. A platform may earn commissions, subscription fees or advertising revenue; the way it earns income can affect what it optimises."
+        ],
+        [
+          "Erişim, yeniden satış ve sahiplik aynı değildir",
+          "Bir matkabı satın almak yerine hafta sonu için kiraladığınızı düşünün. Mevcut bir varlığa geçici erişim sağlamak, mülkiyetini tamamen devralmaktan farklıdır. Paylaşım ekonomisi terimi çeşitli biçimlerde kullanılır. İkinci el pazar yeri, kişiler arası kiralama ve geleneksel kiralama işletmesi aynı model olmak zorunda değildir. Platform komisyon, abonelik veya reklam geliri elde edebilir; gelir modeli hangi sonuçlara öncelik verildiğini etkileyebilir."
+        ]
+      ],
+      [
+        [
+          "Trust and total transaction value",
+          "Ratings can help users form expectations, but scores are imperfect and may reflect selective participation or manipulation. Check the total charges, payment protection, dispute process and who is responsible for fulfilling the service. For a researcher, compare platform participation, user trust and successful transactions rather than assuming that a large registered user count represents active use. Platform economics describes relationships and incentives; it does not guarantee benefits for all participants."
+        ],
+        [
+          "Güven ve işlemin toplam değeri",
+          "Değerlendirmeler kullanıcıların beklenti oluşturmasına yardım edebilir fakat puanlar seçici katılımdan veya yanıltıcı uygulamalardan etkilenebilir. Toplam bedeli, ödeme korumasını, uyuşmazlık sürecini ve hizmeti kimin sunacağını kontrol edin. Araştırmada kayıtlı üye sayısını aktif kullanım kabul etmek yerine katılımı, kullanıcı güvenini ve gerçekleşen işlemleri karşılaştırın. Platform ekonomisi ilişkileri ve teşvikleri açıklar; her katılımcının fayda sağlayacağını garanti etmez."
+        ]
+      ]
+    ],
+    "references": [
+      ["OECD. (2019). An Introduction to Online Platforms and Their Role in the Digital Transformation.", "https://doi.org/10.1787/53e5f593-en"],
+      [
+        "OECD. (2019). Unpacking E-commerce: Evolving E-commerce Business Models.",
+        "https://www.oecd.org/en/publications/unpacking-e-commerce_23561431-en/full-report/component-7.html"
+      ]
+    ],
+    "related": [
+      ["Research on the sharing economy", "Paylaşım ekonomisi araştırmaları", "/research/#marketing", "/arastirma/#marketing"],
+      [
+        "Digital marketing fundamentals",
+        "Dijital pazarlama temelleri",
+        "/knowledge/digital-marketing/digital-marketing-fundamentals/",
+        "/bilgi-merkezi/dijital-pazarlama/dijital-pazarlama-temelleri/"
+      ]
+    ],
+    "published": "2026-12-27"
   }
 ]

@@ -1,4 +1,4 @@
-"""Build the bilingual Knowledge Hub with evergreen guides and linked research notes."""
+"""Build the bilingual evergreen Knowledge Hub; research notes remain in their own archive."""
 from pathlib import Path
 from bs4 import BeautifulSoup
 from xml.etree import ElementTree as ET
@@ -39,27 +39,62 @@ def archive_notes(folder, archive, local_routes):
     return cards
 
 en_notes = archive_notes(root, '/insights/', note_routes)
-tr_notes = archive_notes(root / 'tr', TR_ROUTES['/insights/'], [TR_ROUTES[r] for r in note_routes])
 placements = {r: categories_for(r.strip('/').split('/')[-1], *en_notes[r]) for r in en_notes}
 assert set(placements) == set(note_routes)
 assert all(set(ids) <= {c[0] for c in CATEGORIES} for ids in placements.values())
 guide_routes = {tuple(g['slug']): [bases[j]+g['category'][j]+'/'+g['slug'][j]+'/' for j in range(2)] for g in data}
+assert len(guide_routes) == len(data)
+assert all(len({routes[i] for routes in guide_routes.values()}) == len(data) for i in range(2))
+assert all(sum(g['category'][0] == c[0] for g in data) >= 3 for c in CATEGORIES)
+# This library is an evergreen editorial resource, not another note archive.
+knowledge_css = """
+.knowledge .brt-grid { gap: 12px; margin: 16px 0 24px; }
+.knowledge .brt-card {
+  margin: 0; padding: 16px; background: var(--surface); border-color: var(--line); border-radius: 8px;
+}
+.knowledge .brt-card h2, .knowledge .brt-card h3 { font-size: 1.08rem; line-height: 1.35; margin: 0 0 8px; overflow-wrap: anywhere; }
+.knowledge .brt-card p { font-size: .94rem; line-height: 1.55; margin: 0; color: var(--muted); }
+.knowledge .brt-card small { font-size: .82rem; color: var(--accent); display: block; margin-top: 8px; }
+.knowledge .brt-card:hover { border-color: var(--accent); }
+.knowledge-guide { max-width: 696px; }
+.knowledge-guide .knowledge-copy { font-size: 18px; line-height: 1.8; overflow-wrap: anywhere; }
+.knowledge-guide .knowledge-copy h2 { font-size: 1.5rem; line-height: 1.35; margin: 26px 0 12px; }
+.knowledge-guide .knowledge-copy p { margin-bottom: 18px; }
+.knowledge-guide .knowledge-copy section { scroll-margin-top: 16px; }
+.knowledge-guide .knowledge-toc { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+.knowledge-guide .knowledge-toc h2 { font-size: 1rem; margin-bottom: 8px; }
+.knowledge-guide .knowledge-toc ol { margin: 0; padding-left: 20px; }
+.knowledge-guide .knowledge-toc li { margin: 4px 0; line-height: 1.55; }
+.knowledge-guide .knowledge-resources { margin: 26px 0 0; border-top: 1px solid var(--line); padding-top: 20px; }
+.knowledge-guide .knowledge-resources li { margin: 8px 0; overflow-wrap: anywhere; }
+.knowledge-guide .knowledge-resources h2 { margin-bottom: 10px; }
+.knowledge-guide .knowledge-editorial { margin-top: 18px; color: var(--muted); font-size: .83rem; line-height: 1.55; }
+@media (max-width: 680px) {
+  .knowledge-guide .knowledge-copy { font-size: 17px; line-height: 1.75; }
+  .knowledge .brt-card { padding: 14px; }
+}
+"""
+
 for i in range(2):
     tr=i==1; lang='tr' if tr else 'en'; prefix='/tr' if tr else ''
     def L(a,b):return b if tr else a
     def link(path,label):return f'<a href="{E(prefix+path,quote=True)}">{E(label)}</a>'
-    def card(path,title,desc,heading=2):return f'<a class="brt-card" href="{E(prefix+path,quote=True)}"><h{heading}>{E(title)}</h{heading}><p>{E(desc)}</p><strong>{L("Read more","Devamını oku")} →</strong></a>'
+    def card(path,title,desc,heading=2,count=''):
+        detail = '<small>'+E(count)+'</small>' if count else ''
+        return f'<a class="brt-card" href="{E(prefix+path,quote=True)}"><h{heading}>{E(title)}</h{heading}><p>{E(desc)}</p>{detail}</a>'
     folder=root/'tr' if tr else root
     template=BeautifulSoup((folder/'tools/index.html').read_text(encoding='utf-8'),'html.parser')
     pages=[]
-    def render(routes,title,desc,body,guide=False):
+    def render(routes,title,desc,body,guide=None,hide_intro=False):
         route=routes[i]; doc=BeautifulSoup(str(template),'html.parser')
         for s in doc.select('script[src]'):
-            if any(k in s['src'] for k in ('burak-research-tools.js','burak-everyday-tools.js','burak-apa7.')):s.decompose()
+            if any(k in s['src'] for k in ('burak-research-tools.js','burak-everyday-tools.js','burak-apa7.','burak-student-tools.','burak-student-docx.')):s.decompose()
         doc.title.string=title+' | Burak Öçlü'
         doc.select_one('h1').string=title
         heading=doc.select_one('.bo-page-title p')
-        if heading:heading.string=desc
+        if heading:
+            if hide_intro: heading.decompose()
+            else: heading.string=desc
         for tag in doc.select('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]'):tag['content']=desc
         for tag in doc.select('meta[property="og:title"],meta[name="twitter:title"]'):tag['content']=title
         for tag in doc.select('meta[property="og:url"]'):tag['content']=hosts[i]+route
@@ -72,54 +107,77 @@ for i in range(2):
                 j=1 if tag['hreflang']=='tr' else 0
                 tag['href']=hosts[j]+routes[j]+('?lang=en' if j==0 else '')
         for tag in doc.select('script[type="application/ld+json"]'):tag.decompose()
-        schema={'@context':'https://schema.org','@type':'Article' if guide else 'CollectionPage','headline':title,'description':desc,'url':hosts[i]+route,'inLanguage':lang}
-        if guide:schema.update(datePublished=date,dateModified=date,mainEntityOfPage=hosts[i]+route,publisher={'@type':'Person','name':'Burak Öçlü','url':hosts[i]+'/'})
+        schema={'@context':'https://schema.org','@type':'Article' if guide else 'CollectionPage','name':title,'description':desc,'url':hosts[i]+route,'inLanguage':lang}
+        if guide:
+            published=guide.get('published',date)
+            schema.update(headline=title,datePublished=published,dateModified=published,mainEntityOfPage=hosts[i]+route,
+                          citation=[ref[1] for ref in guide['references']+([guide['localRefs'][i]] if 'localRefs' in guide else [])],
+                          publisher={'@type':'Person','name':'Burak Öçlü','url':hosts[i]+'/'})
+        og_type=doc.select_one('meta[property="og:type"]')
+        if og_type: og_type['content']='article' if guide else 'website'
+        style=doc.new_tag('style',id='bo-knowledge-css');style.string=knowledge_css;doc.head.append(style)
         sd=doc.new_tag('script',type='application/ld+json');sd.string=json.dumps(schema,ensure_ascii=False);doc.head.append(sd)
         for tag in doc.select('#bo-navigation [aria-current]'):tag.attrs.pop('aria-current',None)
         nav=doc.select_one('#bo-navigation a[href="'+prefix+L('/research/','/arastirma/')+'"]')
         if nav:nav['aria-current']='page'
-        article=doc.select_one('main article');article.clear();article.append(BeautifulSoup('<div class="brt knowledge">'+body+'</div>','html.parser'))
+        article=doc.select_one('main article');article.clear()
+        article.append(BeautifulSoup('<div class="brt knowledge'+(' knowledge-guide' if guide else '')+'">'+body+'</div>','html.parser'))
         out=folder/route.strip('/')/'index.html';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(str(doc),encoding='utf-8')
         pages.append(routes)
     hubtitle=L('Knowledge Hub','Bilgi Merkezi')
-    hubdesc=L('Research-informed guides and research notes, organised by topic for students, researchers and curious readers.','Öğrenciler, araştırmacılar ve konuya ilgi duyan okurlar için konularına göre düzenlenmiş bilimsel kaynaklara dayalı rehberler ve araştırma notları.')
+    # The description is metadata only on the hub. The cards explain the available topics.
+    hubdesc=L('Practical, research-informed guides to research methods, consumer behaviour, digital marketing, digital wellbeing and the digital economy.','Araştırma yöntemleri, tüketici davranışları, dijital pazarlama, bilinçli dijital yaşam ve dijital ekonomi üzerine bilimsel kaynaklara dayalı uygulamalı rehberler.')
     cats=[]
     category_titles = {c[0]: c[2:4] for c in CATEGORIES}
+    tool_guides={}
+    archive_route=L('/insights/',TR_ROUTES['/insights/'])
     for g in data:
         cat=[bases[j]+g['category'][j]+'/' for j in range(2)]
         guide=guide_routes[tuple(g['slug'])]
         sections=''.join('<section id="section-'+str(n)+'"><h2>'+E(s[i][0])+'</h2><p>'+E(s[i][1])+'</p></section>' for n,s in enumerate(g['sections'],1))
-        toc='<nav aria-label="'+L('Contents','İçindekiler')+'"><h2>'+L('On this page','Bu sayfada')+'</h2><ol>'+''.join('<li><a href="#section-'+str(n)+'">'+E(s[i][0])+'</a></li>' for n,s in enumerate(g['sections'],1))+'</ol></nav>'
+        toc='<nav class="knowledge-toc" aria-label="'+L('Contents','İçindekiler')+'"><h2>'+L('On this page','İçindekiler')+'</h2><ol>'+''.join('<li><a href="#section-'+str(n)+'">'+E(s[i][0])+'</a></li>' for n,s in enumerate(g['sections'],1))+'</ol></nav>'
         refs=g['references']+([g['localRefs'][i]] if 'localRefs' in g else [])
-        refhtml='<h2>'+L('Sources and further reading','Kaynaklar ve ileri okuma')+'</h2><ul>'+''.join('<li><a href="'+E(url,quote=True)+'">'+E(label)+'</a></li>' for label,url in refs)+'</ul>'
-        related='<h2>'+L('Related resources','İlgili kaynaklar')+'</h2><ul>'+''.join('<li>'+link(TR_ROUTES.get(r[2],r[3]) if tr else r[2],r[i])+'</li>' for r in g['related'])+'</ul>'
-        note='<p class="brt-small">'+L('Editorial guide · 13 December 2026 · A synthesis of cited sources, not a report of new research. Prepared with AI assistance; personal author review pending.','Editoryal rehber · 13 Aralık 2026 · Atıf verilen kaynakların sentezidir, yeni bir araştırma raporu değildir. Yapay zekâ desteğiyle hazırlanmıştır; kişisel yazar incelemesi beklenmektedir.')+'</p>'
-        render(guide,g['title'][i],g['description'][i],'<p>'+link(bases[i],hubtitle)+' / '+link(cat[i],category_titles[g['category'][0]][i])+'</p>'+note+toc+sections+refhtml+related,True)
+        refhtml='<section class="knowledge-resources knowledge-sources"><h2>'+L('Sources and further reading','Kaynaklar ve ileri okuma')+'</h2><ul>'+''.join('<li><a href="'+E(url,quote=True)+'">'+E(label)+'</a></li>' for label,url in refs)+'</ul></section>'
+        def related_group(items,heading,css):
+            if not items:return ''
+            return '<section class="knowledge-resources '+css+'"><h2>'+heading+'</h2><ul>'+''.join('<li>'+link(TR_ROUTES.get(r[2],r[3]) if tr else r[2],r[i])+'</li>' for r in items)+'</ul></section>'
+        tools=[r for r in g['related'] if r[2].startswith('/tools/')]
+        other=[r for r in g['related'] if r not in tools]
+        related=related_group(tools,L('Apply this with free tools','Ücretsiz araçlarla uygulayın'),'knowledge-tool-links')
+        related+=related_group(other,L('Related reading','İlgili okumalar'),'knowledge-related')
+        for r in tools:
+            tool_guides.setdefault(r[2],[]).append((guide[i],g['title'][i]))
+        published=g.get('published',date)
+        stamp=L('27 December 2026','27 Aralık 2026') if published=='2026-12-27' else L('13 December 2026','13 Aralık 2026')
+        note='<p class="knowledge-editorial">'+L('Editorial guide · ','Editoryal rehber · ')+stamp+' · '+L('Based on cited sources; not a report of original research. AI-assisted preparation; author review pending.','Atıf verilen kaynaklara dayanır; özgün araştırma raporu değildir. Yapay zekâ destekli hazırlık; yazar incelemesi beklenmektedir.')+'</p>'
+        render(guide,g['title'][i],g['description'][i],'<p class="brt-small">'+link(bases[i],hubtitle)+' / '+link(cat[i],category_titles[g['category'][0]][i])+'</p>'+toc+'<div class="knowledge-copy">'+sections+'</div>'+related+refhtml+note,g)
     for category in CATEGORIES:
         key, _, en_title, tr_title, en_desc, tr_desc = category
         cat = category_routes(category)
         title, desc = L(en_title, tr_title), L(en_desc, tr_desc)
-        # Pricing psychology is also useful to consumer-behaviour readers,
-        # but it keeps its original Digital Marketing URL and canonical page.
-        guides = [g for g in data if g['category'][0] == key or (
-            key == 'consumer-behaviour' and g['slug'][0] == 'pricing-psychology')]
-        notes = [r for r in en_notes if key in placements[r]]
-        count = L(f'{len(notes)} research note' + ('s' if len(notes) != 1 else ''), f'{len(notes)} araştırma notu')
-        if guides:
-            count = L(f'{len(guides)} guide' + ('s' if len(guides) != 1 else ''), f'{len(guides)} rehber') + ' · ' + count
-        cats.append(card(cat[i], title, desc+' '+count+'.'))
+        guides = [g for g in data if g['category'][0] == key]
+        count = L(f'{len(guides)} guides', f'{len(guides)} rehber')
+        cats.append(card(cat[i], title, desc, count=count))
         category_body = '<p>'+link(bases[i],'← '+hubtitle)+'</p>'
-        if guides:
-            category_body += '<section class="knowledge-guides"><h2>'+L('Essential guides','Temel rehberler')+'</h2><div class="brt-grid">'+''.join(
-                card(guide_routes[tuple(g['slug'])][i],g['title'][i],g['description'][i],3) for g in guides
-            )+'</div></section>'
-        if notes:
-            category_body += '<section class="knowledge-notes"><h2>'+L('Research notes','Araştırma notları')+'</h2><div class="brt-grid">'+''.join(
-                card(TR_ROUTES[r] if tr else r, *(tr_notes[TR_ROUTES[r]] if tr else en_notes[r]), heading=3) for r in notes
-            )+'</div></section>'
-        category_body += '<p>'+link(TR_ROUTES['/insights/'] if tr else '/insights/',L('All research notes','Tüm araştırma notları'))+'</p>'
+        category_body += '<section class="knowledge-guides"><div class="brt-grid">'+''.join(
+            card(guide_routes[tuple(g['slug'])][i],g['title'][i],g['description'][i]) for g in guides
+        )+'</div></section>'
+        # Pricing psychology lives at its original canonical URL and is linked, not duplicated.
+        if key == 'consumer-behaviour':
+            pricing=next(g for g in data if g['slug'][0]=='pricing-psychology')
+            category_body += '<p>'+L('Related guide: ','İlgili rehber: ')+link(guide_routes[tuple(pricing['slug'])][i],pricing['title'][i])+'</p>'
+        category_body += '<p class="brt-small">'+link(archive_route+'?topic='+key,L('Research notes on this topic','Bu konudaki araştırma notları'))+'</p>'
         render(cat,title,desc,category_body)
-    render(bases,hubtitle,hubdesc,'<div class="brt-grid knowledge-categories">'+''.join(cats)+'</div><p>'+link('/tools/',L('Explore free online tools','Ücretsiz çevrimiçi araçları keşfedin'))+' · '+link(TR_ROUTES['/insights/'] if tr else '/insights/',L('All research notes','Tüm araştırma notları'))+'</p>')
+    render(bases,hubtitle,hubdesc,'<div class="brt-grid knowledge-categories">'+''.join(cats)+'</div><p>'+link('/tools/',L('Free online tools','Ücretsiz çevrimiçi araçlar'))+' · '+link(archive_route,L('Research notes','Araştırma notları'))+'</p>',hide_intro=True)
+    # Link each relevant research tool back to its explanatory guide(s).
+    for tool, guides in tool_guides.items():
+        path=folder/tool.strip('/')/'index.html'
+        assert path.is_file(), f'Missing linked research tool: {path}'
+        tool_doc=BeautifulSoup(path.read_text(encoding='utf-8'),'html.parser')
+        tool_body=tool_doc.select_one('main article .brt')
+        assert tool_body, f'Missing tool body: {path}'
+        tool_body.append(BeautifulSoup('<section class="bo-section knowledge-tool-backlinks"><h2>'+L('Learn the method','Yöntemi öğrenin')+'</h2><ul>'+''.join('<li>'+link(route,title)+'</li>' for route,title in guides)+'</ul></section>','html.parser'))
+        path.write_text(str(tool_doc),encoding='utf-8')
     # Make the archive and topic-based collection discoverable in both directions.
     archive_path = folder / L('insights/index.html','arastirma-notlari/index.html')
     archive_doc = BeautifulSoup(archive_path.read_text(encoding='utf-8'), 'html.parser')
@@ -128,9 +186,9 @@ for i in range(2):
         subtitle.decompose()
     archive_grid = archive_doc.select_one('main article .bo-grid')
     if archive_grid:
-        archive_grid.insert_before(BeautifulSoup('<p class="bo-note">'+link(bases[i],L('Browse by topic in the Knowledge Hub','Bilgi Merkezi’nde konularına göre inceleyin'))+'</p>', 'html.parser'))
-        # Reuse the canonical Knowledge Hub taxonomy so both languages and future
-        # articles stay in sync. Links work as category navigation without JS.
+        archive_grid.insert_before(BeautifulSoup('<p class="bo-note">'+link(bases[i],L('Explore practical guides in the Knowledge Hub','Bilgi Merkezi’ndeki uygulamalı rehberleri inceleyin'))+'</p>', 'html.parser'))
+        # The archive keeps its own topic filters, independent of the evergreen hub.
+        # Query links permit sharing a filtered archive; without JS all notes remain available.
         archive_routes = {prefix + (TR_ROUTES[r] if tr else r): r for r in note_routes}
         for card in archive_grid.select('a.bo-card[href]'):
             note = archive_routes.get(card['href'])
@@ -147,7 +205,7 @@ for i in range(2):
         # Lead with the main editorial topics; the shared taxonomy retains its original order in the hub.
         filter_order = ('consumer-behaviour', 'digital-marketing', 'digital-wellbeing', 'ai-digital-economy', 'research-methods')
         for category in sorted(CATEGORIES, key=lambda c: filter_order.index(c[0]) if c[0] in filter_order else len(filter_order)):
-            chip = archive_doc.new_tag('a', href=prefix + category_routes(category)[i],
+            chip = archive_doc.new_tag('a', href=prefix + archive_route + '?topic=' + category[0],
                                         attrs={'data-insight-filter': category[0]})
             chip.string = category[2+i]
             filters.append(chip)
@@ -186,13 +244,11 @@ for i in range(2):
   const status = document.querySelector('.bo-insight-filter-status');
   if (!filters || !grid || !status) return;
   const cards = Array.from(grid.querySelectorAll('a.bo-card'));
-  filters.addEventListener('click', event => {
-    const link = event.target.closest('[data-insight-filter]');
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const selected = link.dataset.insightFilter;
-    for (const item of filters.querySelectorAll('[data-insight-filter]')) {
-      if (item === link) item.setAttribute('aria-current', 'true');
+  const links = Array.from(filters.querySelectorAll('[data-insight-filter]'));
+  function apply(selected) {
+    if (!links.some(link => link.dataset.insightFilter === selected)) selected = 'all';
+    for (const item of links) {
+      if (item.dataset.insightFilter === selected) item.setAttribute('aria-current', 'true');
       else item.removeAttribute('aria-current');
     }
     let count = 0;
@@ -202,7 +258,23 @@ for i in range(2):
       if (matches) count++;
     }
     status.textContent = count + status.dataset.countLabel;
+  }
+  function fromUrl() {
+    return new URLSearchParams(window.location.search).get('topic') || 'all';
+  }
+  apply(fromUrl());
+  filters.addEventListener('click', event => {
+    const link = event.target.closest('[data-insight-filter]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const selected = link.dataset.insightFilter;
+    const url = new URL(window.location.href);
+    if (selected === 'all') url.searchParams.delete('topic');
+    else url.searchParams.set('topic', selected);
+    window.history.pushState(null, '', url);
+    apply(selected);
   });
+  window.addEventListener('popstate', () => apply(fromUrl()));
 })();
 """
         archive_doc.body.append(script)
@@ -212,7 +284,7 @@ for i in range(2):
         doc=BeautifulSoup(path.read_text(encoding='utf-8'),'html.parser')
         article=doc.select_one('main article')
         if not article:continue
-        box=BeautifulSoup('<section class="bo-section"><h2>'+hubtitle+'</h2><p>'+E(hubdesc)+'</p><div class="bo-actions"><a class="bo-action secondary" href="'+prefix+bases[i]+'">'+L('Explore the Knowledge Hub','Bilgi Merkezini keşfedin')+' →</a></div></section>','html.parser')
+        box=BeautifulSoup('<section class="bo-section knowledge-entry"><div class="bo-section-head"><h2>'+E(hubtitle)+'</h2>'+link(bases[i],L('All guides','Tüm rehberler'))+'</div></section>','html.parser')
         if path == folder/L('research/index.html','arastirma/index.html'):
             # Put visitor resources immediately after the academic introduction.
             # The existing research sections and their related-note links stay intact.
@@ -223,7 +295,7 @@ for i in range(2):
             resources=BeautifulSoup(
                 '<section class="bo-section" id="research-resources"><h2>'+L('Research resources','Araştırma kaynakları')+'</h2>'
                 '<div class="bo-grid">'
-                '<a class="bo-card" href="'+prefix+bases[i]+'"><strong>'+E(hubtitle)+' →</strong><span>'+E(hubdesc)+'</span></a>'
+                '<a class="bo-card" href="'+prefix+bases[i]+'"><strong>'+E(hubtitle)+' →</strong><span>'+L('Practical guides by subject.','Konulara göre uygulamalı rehberler.')+'</span></a>'
                 '<a class="bo-card" href="'+tool_url+'"><strong>'+L('Free Research Tools','Ücretsiz Araştırma Araçları')+' →</strong><span>'
                 +L('Practical online tools for research planning, calculations and referencing.','Araştırma planlama, hesaplama ve kaynak gösterme için ücretsiz çevrimiçi araçlar.')+'</span></a>'
                 '</div><p class="bo-note"><a href="'+prefix+L('/insights/','/arastirma-notlari/')+'">'+L('Browse research notes','Araştırma yazılarını inceleyin')+'</a> · '
@@ -253,4 +325,4 @@ for i in range(2):
             entry=ET.SubElement(entries,'{'+ns+'}url');ET.SubElement(entry,'{'+ns+'}loc').text=url
             for code,j in [('en',0),('tr',1),('x-default',0)]:ET.SubElement(entry,'{'+xh+'}link',rel='alternate',hreflang=code,href=hosts[j]+routes[j])
         tree.write(path,encoding='utf-8',xml_declaration=True)
-print(f'Built both Knowledge Hubs: {len(CATEGORIES)} categories, {len(data)} guides, {len(note_routes)} unique research notes.')
+print(f'Built both Knowledge Hubs: {len(CATEGORIES)} categories and {len(data)} evergreen guides; {len(note_routes)} notes remain in the separate archive.')
