@@ -12,7 +12,7 @@ CATEGORIES = [
     ('digital-marketing', 'dijital-pazarlama', 'Digital Marketing', 'Dijital Pazarlama',
      'Brand authenticity, social media, retail marketing and digital commerce.',
      'Marka özgünlüğü, sosyal medya, perakende pazarlaması ve dijital ticaret.'),
-    ('digital-wellbeing', 'dijital-yorgunluk', 'Digital Wellbeing', 'Dijital İyi Oluş',
+    ('digital-wellbeing', 'dijital-yorgunluk', 'Digital Wellbeing', 'Bilinçli Dijital Yaşam',
      'Video meeting fatigue, digital strain, attention and working practices.',
      'Video konferans yorgunluğu, dijital zorlanma, dikkat ve çalışma alışkanlıkları.'),
     ('ai-digital-economy', 'yapay-zeka-ve-dijital-ekonomi', 'AI and the Digital Economy', 'Yapay Zekâ ve Dijital Ekonomi',
