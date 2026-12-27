@@ -126,6 +126,83 @@ for i in range(2):
     archive_grid = archive_doc.select_one('main article .bo-grid')
     if archive_grid:
         archive_grid.insert_before(BeautifulSoup('<p class="bo-note">'+link(bases[i],L('Browse by topic in the Knowledge Hub','Bilgi Merkezi’nde konularına göre inceleyin'))+'</p>', 'html.parser'))
+        # Reuse the canonical Knowledge Hub taxonomy so both languages and future
+        # articles stay in sync. Links work as category navigation without JS.
+        archive_routes = {prefix + (TR_ROUTES[r] if tr else r): r for r in note_routes}
+        for card in archive_grid.select('a.bo-card[href]'):
+            note = archive_routes.get(card['href'])
+            if note:
+                card['data-insight-categories'] = ' '.join(placements[note])
+        filters = archive_doc.new_tag('nav', attrs={
+            'class': 'bo-insight-filters',
+            'aria-label': L('Filter research notes by topic', 'Araştırma notlarını konuya göre filtrele'),
+        })
+        all_link = archive_doc.new_tag('a', href=prefix + L('/insights/', '/arastirma-notlari/'),
+                                       attrs={'data-insight-filter': 'all', 'aria-current': 'true'})
+        all_link.string = L('All', 'Tümü')
+        filters.append(all_link)
+        # Lead with the main editorial topics; the shared taxonomy retains its original order in the hub.
+        filter_order = ('consumer-behaviour', 'digital-marketing', 'digital-wellbeing', 'ai-digital-economy', 'research-methods')
+        for category in sorted(CATEGORIES, key=lambda c: filter_order.index(c[0]) if c[0] in filter_order else len(filter_order)):
+            chip = archive_doc.new_tag('a', href=prefix + category_routes(category)[i],
+                                        attrs={'data-insight-filter': category[0]})
+            chip.string = category[2+i]
+            filters.append(chip)
+        archive_grid.insert_before(filters)
+        status = archive_doc.new_tag('p', attrs={'class': 'bo-insight-filter-status', 'role': 'status', 'aria-live': 'polite'})
+        status.string = str(len(note_routes)) + L(' research notes', ' araştırma notu')
+        status['data-count-label'] = L(' research notes', ' araştırma notu')
+        filters.insert_after(status)
+        style = archive_doc.new_tag('style', id='bo-insight-filter-css')
+        style.string = """
+.bo-insight-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
+.bo-insight-filters a {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 7px 12px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    color: var(--text); font-size: 14px; line-height: 1.35; text-decoration: none;
+}
+.bo-insight-filters a:hover { border-color: var(--accent); color: var(--link); }
+.bo-insight-filters a[aria-current="true"] {
+    background: var(--button); border-color: var(--button); color: var(--button-text); font-weight: 650;
+}
+.bo-insight-filter-status {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media (max-width: 680px) {
+    .bo-insight-filters { gap: 7px; margin: 14px 0; }
+    .bo-insight-filters a { min-height: 44px; padding: 8px 12px; }
+}
+"""
+        archive_doc.head.append(style)
+        script = archive_doc.new_tag('script', id='bo-insight-filter-js')
+        script.string = """
+(() => {
+  const filters = document.querySelector('.bo-insight-filters');
+  const grid = document.querySelector('.bo-insight-cover-grid');
+  const status = document.querySelector('.bo-insight-filter-status');
+  if (!filters || !grid || !status) return;
+  const cards = Array.from(grid.querySelectorAll('a.bo-card'));
+  filters.addEventListener('click', event => {
+    const link = event.target.closest('[data-insight-filter]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const selected = link.dataset.insightFilter;
+    for (const item of filters.querySelectorAll('[data-insight-filter]')) {
+      if (item === link) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    }
+    let count = 0;
+    for (const card of cards) {
+      const matches = selected === 'all' || (card.dataset.insightCategories || '').split(' ').includes(selected);
+      card.hidden = !matches;
+      if (matches) count++;
+    }
+    status.textContent = count + status.dataset.countLabel;
+  });
+})();
+"""
+        archive_doc.body.append(script)
         archive_path.write_text(str(archive_doc),encoding='utf-8')
     # Preserve the compact navigation: place the hub on the homepage, research page and tools page.
     for path in [folder/'index.html',folder/L('research/index.html','arastirma/index.html'),folder/'tools/index.html']:

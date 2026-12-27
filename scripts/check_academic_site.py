@@ -42,6 +42,7 @@ for route in routes:
         assert f'https://www.burak.name.tr{route[3:]}' in html, f'Missing Turkish canonical: {route}'
 # Check the topic archive covers every canonical note in both languages.
 note_routes = [r for r in TR_ROUTES if r.startswith('/insights/') and r != '/insights/']
+knowledge_filter_notes = {}
 for i, prefix, hub in [(0, '', '/knowledge/'), (1, '/tr', '/bilgi-merkezi/')]:
     hub_doc = BeautifulSoup((root / (prefix+hub).strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
     assert {a['href'] for a in hub_doc.select('.knowledge-categories a.brt-card')} == {
@@ -52,6 +53,7 @@ for i, prefix, hub in [(0, '', '/knowledge/'), (1, '/tr', '/bilgi-merkezi/')]:
         route = prefix+category_routes(category)[i]
         doc = BeautifulSoup((root / route.strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
         notes = [a['href'] for a in doc.select('.knowledge-notes a.brt-card[href]')]
+        knowledge_filter_notes[(i, category[0])] = set(notes)
         assert notes and len(notes) == len(set(notes)), f'Empty or duplicate category notes: {route}'
         expected = {prefix+(TR_ROUTES[r] if i else r) for r in note_routes
                     if category[0] in NOTE_CATEGORIES.get(r.strip('/').split('/')[-1], ())}
@@ -248,6 +250,23 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         assert card.locator('span').evaluate('(el) => el.getBoundingClientRect().width') <= 1
                     cards.first.locator('img').evaluate("(img) => img.decode()")
                     assert cards.first.locator('img').evaluate('(img) => img.naturalWidth') == 1200
+                    filters = page.locator('.bo-insight-filters')
+                    assert filters.locator('a[data-insight-filter]').count() == 1 + len(CATEGORIES)
+                    assert filters.locator('[aria-current="true"]').get_attribute('data-insight-filter') == 'all'
+                    assert gallery.locator('a[data-insight-categories]').count() == len(note_routes)
+                    assert gallery.locator('a.bo-insight-cover-card:visible').count() == len(note_routes)
+                    for category in CATEGORIES:
+                        key = category[0]
+                        expected = knowledge_filter_notes[(int(route.startswith('/tr/')), key)]
+                        chip = filters.locator(f'[data-insight-filter="{key}"]')
+                        assert chip.get_attribute('href') == ('/tr' + category_routes(category)[1] if route.startswith('/tr/') else category_routes(category)[0])
+                        chip.click()
+                        assert filters.locator('[aria-current="true"]').get_attribute('data-insight-filter') == key
+                        assert set(gallery.locator('a.bo-insight-cover-card:visible').evaluate_all("els => els.map(el => el.getAttribute('href'))")) == expected
+                        assert gallery.locator(f'a.bo-insight-cover-card[data-insight-categories~="{key}"]:visible').count() == len(expected)
+                    filters.locator('[data-insight-filter="all"]').click()
+                    assert gallery.locator('a.bo-insight-cover-card:visible').count() == len(note_routes)
+                    assert page.locator('.bo-insight-filter-status').text_content().startswith(str(len(note_routes)))
                     for slug in ('permanent-sales', 'ai-spend-your-money', 'personal-data-receipt', 'marketing-and-infinite-scroll', 'unused-christmas-gift-cards', 'pay-it-forward', 'premium-brand-authenticity', 'subscription-cancellation', 'after-hours-work-messages', 'buy-now-pay-later-consumer-behaviour', 'discount-psychology-reference-prices'):
                         target = f'/insights/{slug}/'
                         if route.startswith('/tr/'): target = '/tr' + turkish_route(target)
