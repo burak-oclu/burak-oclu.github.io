@@ -299,6 +299,14 @@ def jsonld(doc, key, data, tag=None):
 # Each article may opt in to a pair of small local cover assets. JPEG is
 # used for social crawlers; modern browsers select WebP without downloading both.
 COVERS = {
+    '/insights/buy-now-pay-later-consumer-behaviour/': {
+        'en': ('buy-now-pay-later-consumer-behaviour-en', 'Headphones, payment cards and four emerald tokens illustrating instalment payments.'),
+        'tr': ('buy-now-pay-later-consumer-behaviour-tr', 'Taksitli ödemeyi anlatan kulaklık, ödeme kartları ve dört zümrüt renkli jeton.'),
+    },
+    '/insights/discount-psychology-reference-prices/': {
+        'en': ('discount-psychology-reference-prices-en', 'Headphones with two blank price tags illustrating discount psychology.'),
+        'tr': ('discount-psychology-reference-prices-tr', 'İndirim psikolojisini anlatan iki boş fiyat etiketinin yanındaki kulaklık.'),
+    },
     '/insights/permanent-sales/': {'en': ('permanent-sales-en', 'Stacked retail price tags on a dark counter'), 'tr': ('permanent-sales-tr', 'Koyu renkli bir tezgâhta üst üste duran fiyat etiketleri')},
     '/insights/unused-christmas-gift-cards/': {'en': ('unused-christmas-gift-cards-en', 'A green gift card in a drawer with a Christmas ribbon'), 'tr': ('unused-christmas-gift-cards-tr', 'Çekmecede kırmızı kurdelenin yanında yeşil bir hediye kartı')},
     '/insights/marketing-and-infinite-scroll/': {'en': ('marketing-and-infinite-scroll-en', 'A ribbon of videos looping above a phone'), 'tr': ('marketing-and-infinite-scroll-tr', 'Telefonun üzerinde döngü oluşturan video şeridi')},

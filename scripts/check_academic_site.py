@@ -274,8 +274,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         stem = 'spotify-wrapped-2026' if slug == 'why-we-advertise-spotify-for-free' else slug
                         jpg = f'/assets/img/research-covers/{stem}-{lang}.jpg'
                         webp = f'/assets/img/research-covers/{stem}-{lang}.webp'
-                        if slug in ('permanent-sales', 'ai-spend-your-money', 'personal-data-receipt', 'marketing-and-infinite-scroll', 'unused-christmas-gift-cards', 'pay-it-forward', 'premium-brand-authenticity', 'free-returns-and-consumer-behaviour', 'is-zoom-fatigue-still-a-thing', 'subscription-cancellation', 'after-hours-work-messages'):
-                            assert (root / jpg.lstrip('/')).is_file() and (root / webp.lstrip('/')).is_file(), f'Missing new localized cover: {route}'
+                        assert (root / jpg.lstrip('/')).is_file() and (root / webp.lstrip('/')).is_file(), f'Missing localized cover pair: {route}'
                         if (root / jpg.lstrip('/')).is_file():
                             cover = page.locator('.bo-article-cover img')
                             assert cover.count() == 1 and cover.get_attribute('width') == '1200' and cover.get_attribute('height') == '630'

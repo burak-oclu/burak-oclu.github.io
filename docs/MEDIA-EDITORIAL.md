@@ -38,11 +38,13 @@ This is the standing editorial guide for Burak's research notes, insights and re
 
 ## 5. Covers and visual identity
 
-- Follow the existing cover template in [Research cover images](../assets/img/research-covers/README.md) and visually compare recent approved covers before creating new ones.
-- Keep the site's restrained graphite/emerald editorial palette and a single clear, topic-specific subject. Use related bilingual compositions and the existing file naming convention.
-- Covers must be horizontal, without text, logos, real people, or unnecessary decoration. Do not add an AI-generated-cover caption or similar disclosure note to the article solely because the cover is an illustration. Use user-provided evidence images in the article body when the topic calls for it, with appropriate context and source.
-- Produce 1200 × 630 images, WebP at most 80 KB and JPEG at most 150 KB per language. Keep correctly localised descriptive alt text and matching social preview images. Do not add expensive imagery to the homepage or archive.
-- Preserve approved cover images when revising text unless Burak requests a cover change or the cover violates the established standard.
+- Use the fixed bilingual **Graphite & Emerald – Research Note** cover template documented in [Research cover images](../assets/img/research-covers/README.md). Always render the typography deterministically with `scripts/render_research_cover.cjs`; do not ask an image generator to draw the title, category, date, or name.
+- Every cover is a complete, standalone article card: Research Note / Araştırma Notu, readable title in sentence case, the primary Knowledge Hub category in the appropriate language, the true publication date and Burak Öçlü. Use Open Sans for all text, fixed sizes and anchors, an emerald accent line and graphite background. The right-hand 40% is a distinctive, topic-specific illustration. Keep the same photo composition in the two languages. No decorative logos, extra captions or irrelevant objects.
+- Generate or commission a text-free, realistic illustration without people, logos or readable lettering for future notes. Leave text to the template. The artwork may depict a relevant product or object without claiming documentary evidence.
+- Produce 1200 × 630 images, WebP at most 80 KB and JPEG at most 150 KB per language. Keep correctly localised descriptive alt text and matching social preview images. Keep the original article headings and accessibility names in HTML, even if a future archive design visually uses cover-only cards. Do not duplicate the visible title, date or category on such cards.
+- Do not add an AI-generated-cover caption or similar disclosure note to the article solely because the cover is an illustration. Use user-provided evidence images in the article body when the topic calls for it, with appropriate context and source.
+- Keep cover titles and dates consistent with the published note; do not change article titles or publication dates when updating cover typography. Preserve approved cover art when revising text unless Burak requests a cover change or the cover violates the established standard.
+- Visually check both languages at archive-card size (approximately 500 px desktop and 350 px mobile), particularly long Turkish titles. If text does not fit, agree a faithful short cover title rather than shrinking the font or cropping words.
 
 ## 6. Site presentation and publication
 
