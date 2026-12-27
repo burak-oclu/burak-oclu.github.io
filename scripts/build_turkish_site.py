@@ -1,6 +1,7 @@
 """Produce Turkish pages from the same built English pages, preserving HTML structure and links."""
 from pathlib import Path
 import re
+import hashlib
 import json
 import sys
 from bs4 import BeautifulSoup, NavigableString, Comment
@@ -416,6 +417,11 @@ def finalize_cover_metadata(doc, route, lang):
     assert [tag.get('content') for tag in serialized.select('meta[property="og:image"]')] == [full], f'Invalid final cover metadata: {route} {lang}'
     print(f'Cover SEO: {lang} {route} -> {full}')
 
+def versioned_cover_url(path):
+    """Change image URLs whenever the underlying cover content changes."""
+    digest = hashlib.sha256((root / path.lstrip('/')).read_bytes()).hexdigest()[:12]
+    return f'{path}?v={digest}'
+
 def article_cover(doc, route, lang):
     spec = COVERS.get(route, {}).get(lang)
     if not spec:
@@ -440,8 +446,8 @@ def article_cover(doc, route, lang):
     if note:
         picture = doc.new_tag('picture', attrs={'class': 'bo-article-cover'})
         if (root / webp.lstrip('/')).is_file():
-            picture.append(doc.new_tag('source', attrs={'srcset': webp, 'type': 'image/webp'}))
-        picture.append(doc.new_tag('img', attrs={'src': jpg, 'alt': alt, 'width': '1200',
+            picture.append(doc.new_tag('source', attrs={'srcset': versioned_cover_url(webp), 'type': 'image/webp'}))
+        picture.append(doc.new_tag('img', attrs={'src': versioned_cover_url(jpg), 'alt': alt, 'width': '1200',
             'height': '630', 'decoding': 'async', 'loading': 'eager', 'fetchpriority': 'high'}))
         note.insert_after(picture)
     return full
@@ -468,9 +474,9 @@ def archive_cover_cards(doc, lang):
         card['aria-label'] = title.get_text(' ', strip=True)
         picture = doc.new_tag('picture')
         if (root / webp.lstrip('/')).is_file():
-            picture.append(doc.new_tag('source', attrs={'srcset': webp, 'type': 'image/webp'}))
+            picture.append(doc.new_tag('source', attrs={'srcset': versioned_cover_url(webp), 'type': 'image/webp'}))
         picture.append(doc.new_tag('img', attrs={
-            'src': jpg, 'alt': '', 'width': '1200', 'height': '630',
+            'src': versioned_cover_url(jpg), 'alt': '', 'width': '1200', 'height': '630',
             'loading': 'eager' if index < 2 else 'lazy', 'decoding': 'async',
         }))
         card.insert(0, picture)

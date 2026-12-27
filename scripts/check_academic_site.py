@@ -236,8 +236,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         img = card.locator('picture img')
                         assert img.count() == 1 and card.locator('picture source[type="image/webp"]').count() == 1
                         assert img.get_attribute('loading') == ('eager' if i < 2 else 'lazy')
+                        assert urlsplit(img.get_attribute('src')).query.startswith('v=')
+                        assert urlsplit(card.locator('picture source').get_attribute('srcset')).query.startswith('v=')
                         assert img.get_attribute('width') == '1200' and img.get_attribute('height') == '630'
-                        assert img.get_attribute('src').endswith(('-tr.jpg' if route.startswith('/tr/') else '-en.jpg'))
+                        assert urlsplit(img.get_attribute('src')).path.endswith(('-tr.jpg' if route.startswith('/tr/') else '-en.jpg'))
                         title = card.locator('strong')
                         assert title.text_content().strip() and card.get_attribute('aria-label') == title.text_content().strip()
                         assert title.evaluate('(el) => el.getBoundingClientRect().width') <= 1
@@ -278,7 +280,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         assert (root / jpg.lstrip('/')).stat().st_size <= 150000
                         if (root / webp.lstrip('/')).is_file():
                             assert (root / webp.lstrip('/')).stat().st_size <= 80000
-                            assert cover.evaluate('el => el.currentSrc').endswith(webp)
+                            assert urlsplit(cover.evaluate('el => el.currentSrc')).path.endswith(webp)
                 if route == '/tr/arastirma-notlari/sahte-kargo-mesajlari/':
                     assert page.locator('.bo-insight a[href="https://gonderitakip.ptt.gov.tr/"]').count() == 1
                 # Every available localized cover must load and provide the matching OG image.
@@ -300,7 +302,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                             assert (root / jpg.lstrip('/')).stat().st_size <= 150000
                             if (root / webp.lstrip('/')).is_file():
                                 assert (root / webp.lstrip('/')).stat().st_size <= 80000
-                                assert cover.evaluate('el => el.currentSrc').endswith(webp)
+                                assert urlsplit(cover.evaluate('el => el.currentSrc')).path.endswith(webp)
                 if (route.startswith('/insights/') or route.startswith('/tr/arastirma-notlari/')) and route not in ('/insights/', '/tr/arastirma-notlari/'):
                     assert page.locator('.bo-insight').count() == 1
                     assert page.locator('#bo-research-schema').count() == 1
