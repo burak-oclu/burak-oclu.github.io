@@ -228,6 +228,22 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                         assert page.locator(f'.bo-card[href="{target}"]').count() == 1
                 if route in ('/insights/', '/tr/arastirma-notlari/'):
                     assert page.locator('.bo-grid .bo-card').count() == len(note_routes)
+                    gallery = page.locator('.bo-insight-cover-grid')
+                    cards = gallery.locator('a.bo-insight-cover-card')
+                    assert cards.count() == len(note_routes), f'Missing gallery covers: {route}'
+                    assert gallery.evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == (1 if width <= 680 else 2)
+                    for i, card in enumerate(cards.all()):
+                        img = card.locator('picture img')
+                        assert img.count() == 1 and card.locator('picture source[type="image/webp"]').count() == 1
+                        assert img.get_attribute('loading') == ('eager' if i < 2 else 'lazy')
+                        assert img.get_attribute('width') == '1200' and img.get_attribute('height') == '630'
+                        assert img.get_attribute('src').endswith(('-tr.jpg' if route.startswith('/tr/') else '-en.jpg'))
+                        title = card.locator('strong')
+                        assert title.text_content().strip() and card.get_attribute('aria-label') == title.text_content().strip()
+                        assert title.evaluate('(el) => el.getBoundingClientRect().width') <= 1
+                        assert card.locator('span').evaluate('(el) => el.getBoundingClientRect().width') <= 1
+                    cards.first.locator('img').evaluate("(img) => img.decode()")
+                    assert cards.first.locator('img').evaluate('(img) => img.naturalWidth') == 1200
                     for slug in ('permanent-sales', 'ai-spend-your-money', 'personal-data-receipt', 'marketing-and-infinite-scroll', 'unused-christmas-gift-cards', 'pay-it-forward', 'premium-brand-authenticity', 'subscription-cancellation', 'after-hours-work-messages', 'buy-now-pay-later-consumer-behaviour', 'discount-psychology-reference-prices'):
                         target = f'/insights/{slug}/'
                         if route.startswith('/tr/'): target = '/tr' + turkish_route(target)

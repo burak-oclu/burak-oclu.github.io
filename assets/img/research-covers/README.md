@@ -11,7 +11,7 @@ Every research note has a complete cover card in English and Turkish, with a Web
 - Right 40%: realistic topic-specific editorial artwork, ideally without readable text, logos or people. Keep the same illustration for both languages. Do not create text with an image model; use the renderer for all lettering.
 - Maintain the title/date/author/category layout and the safe margins; inspect at desktop and mobile thumbnail sizes. Long titles must use natural wrapping or a faithful shorter approved cover headline, not a smaller font. Preserve article headings and accessible link names in HTML.
 - WebP ≤ 80,000 bytes; JPEG ≤ 150,000 bytes. File name: `<cover-stem>-{en,tr}.{jpg,webp}`. Use the canonical article slug, except the existing Spotify note retains `spotify-wrapped-2026`.
-- Keep covers out of the homepage and archive until the cover-only card design is separately approved. Article headings, descriptive alt text, Open Graph and Article schema stay intact.
+- The English Expert Insights and Turkish Araştırma Notları archives use cover-only clickable cards: two columns on desktop, one on mobile, WebP with JPEG fallback, lazy loading below the first two cards, and accessible HTML link titles. Do not add duplicated visible titles or snippets below covers. The homepage and Knowledge Hub retain compact text cards. Article headings, descriptive alt text, Open Graph and Article schema stay intact.
 
 ## Reproduce a cover pair
 

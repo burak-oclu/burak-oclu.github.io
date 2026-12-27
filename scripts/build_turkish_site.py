@@ -446,6 +446,57 @@ def article_cover(doc, route, lang):
         note.insert_after(picture)
     return full
 
+def archive_cover_cards(doc, lang):
+    """Render the complete bilingual archive as cover-only, accessible links."""
+    grid = doc.select_one('main article .bo-grid')
+    assert grid is not None, f'Missing research archive grid: {lang}'
+    grid['class'] = grid.get('class', []) + ['bo-insight-cover-grid']
+    local_routes = {'/tr' + turkish_route(route): route for route in COVERS}
+    for index, card in enumerate(grid.select('a.bo-card[href]')):
+        route = card['href'] if lang == 'en' else local_routes.get(card['href'])
+        spec = COVERS.get(route, {}).get(lang)
+        if not spec:
+            continue  # Keep a readable text card until an approved cover is available.
+        stem, _ = spec
+        jpg = '/assets/img/research-covers/' + stem + '.jpg'
+        webp = '/assets/img/research-covers/' + stem + '.webp'
+        if not (root / jpg.lstrip('/')).is_file():
+            continue
+        title = card.find('strong')
+        assert title and title.get_text(strip=True), f'Missing accessible card title: {route}'
+        card['class'] = card.get('class', []) + ['bo-insight-cover-card']
+        card['aria-label'] = title.get_text(' ', strip=True)
+        picture = doc.new_tag('picture')
+        if (root / webp.lstrip('/')).is_file():
+            picture.append(doc.new_tag('source', attrs={'srcset': webp, 'type': 'image/webp'}))
+        picture.append(doc.new_tag('img', attrs={
+            'src': jpg, 'alt': '', 'width': '1200', 'height': '630',
+            'loading': 'eager' if index < 2 else 'lazy', 'decoding': 'async',
+        }))
+        card.insert(0, picture)
+    # Scope the gallery rules to the archive; home and Knowledge Hub retain text cards.
+    style = doc.new_tag('style', id='bo-insight-cover-css')
+    style.string = """
+.bo-insight-cover-grid { gap: 18px; }
+.bo-insight-cover-grid .bo-insight-cover-card {
+    position: relative; display: block; padding: 0; overflow: hidden;
+    border-radius: 8px; line-height: 0;
+}
+.bo-insight-cover-card picture, .bo-insight-cover-card img {
+    display: block; width: 100%; height: auto; margin: 0;
+}
+.bo-insight-cover-card img { aspect-ratio: 1200 / 630; object-fit: contain; }
+.bo-insight-cover-card > strong, .bo-insight-cover-card > span {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.bo-insight-cover-card:focus-visible { outline: 3px solid #49c9a0; outline-offset: 3px; }
+@media (max-width: 680px) {
+    .bo-insight-cover-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+"""
+    doc.head.append(style)
+
 def page_seo(doc, route, lang):
     i = 0 if lang == 'en' else 1
     host = en_host if lang == 'en' else tr_host
@@ -857,6 +908,9 @@ for route in routes:
     optimize_home(tr,route,'tr')
     finalize_cover_metadata(english,route,'en')
     finalize_cover_metadata(tr,route,'tr')
+    if route == '/insights/':
+        archive_cover_cards(english, 'en')
+        archive_cover_cards(tr, 'tr')
     if route.startswith('/insights/') and route != '/insights/':
         apply_article_readability(english,'en')
         apply_article_readability(tr,'tr')
