@@ -25,4 +25,4 @@ node scripts/render_research_cover.cjs artwork.jpg "Yazının başlığı" "Tük
 
 The optional `--crop-right` flag is intended only for migrating legacy covers which already contain text on the left. Future images should be text-free and use the default photographic crop. The renderer checks text fit, dimensions and image-size limits and exports both file formats. Add the cover pair to the `COVERS` mapping in `scripts/build_turkish_site.py` with meaningful localised image descriptions. Use the existing editorial checklist in `docs/MEDIA-EDITORIAL.md` and verify the article and social metadata in both languages.
 
-The site build adds the localised cover, alt text, Open Graph and Article schema. Missing files do not break pages, but all published research notes should now have a cover pair.
+The site build adds the localised cover, alt text, Open Graph and Article schema. Visible archive and article image URLs use a content hash so browsers fetch revised images instead of stale cached versions. Missing files do not break pages, but all published research notes should now have a cover pair.
