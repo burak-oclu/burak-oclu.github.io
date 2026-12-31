@@ -23,6 +23,7 @@ CATEGORIES = [
 # Editorial placement can override automatic suggestions below.
 # Notes can belong to more than one category without duplicating their article.
 NOTE_CATEGORIES = {
+    'new-year-attention': ('digital-wellbeing', 'ai-digital-economy'),
     'permanent-sales': ('consumer-behaviour', 'digital-marketing'),
     'ai-spend-your-money': ('ai-digital-economy', 'consumer-behaviour'),
     'personal-data-receipt': ('ai-digital-economy', 'digital-marketing'),

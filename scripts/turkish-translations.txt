@@ -407,3 +407,5 @@ Would You Let AI Spend Your Money?|Yapay Zekânın Paranızı Harcamasına İzin
 We increasingly ask AI what to buy. Are we ready to let it do the shopping for us?|Ne satın alacağımızı giderek daha fazla yapay zekâya soruyoruz. Peki, alışverişi tamamen ona bırakmaya hazır mıyız?
 If Everything Is Always on Sale, What Is the Real Price?|Her Gün İndirim Varsa, Gerçek Fiyat Nedir?
 How repeated discounts can change the price we expect to pay, and why that matters for retailers and shoppers.|Tekrarlanan indirimler bir ürüne ödemeyi beklediğimiz fiyatı nasıl değiştirir?
+Who Will Get Your Attention in 2027?|2027’de dikkatinizi kime vereceksiniz?
+Technology can save us time. As we enter 2027, how much of that time do we actually get back?|Teknoloji bize zaman kazandırabiliyor. Peki 2027’ye girerken kazandığımız bu zamanın ne kadarını kendimize ayırabiliyoruz?

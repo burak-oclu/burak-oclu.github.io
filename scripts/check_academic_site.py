@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 root = Path(sys.argv[1]).resolve()
 en_routes = ['/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/']
 en_routes.append('/media/')
-all_routes = en_routes + ['/insights/permanent-sales/', '/insights/ai-spend-your-money/', '/insights/personal-data-receipt/', '/insights/marketing-and-infinite-scroll/', '/insights/unused-christmas-gift-cards/', '/insights/pay-it-forward/', '/insights/premium-brand-authenticity/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/']
+all_routes = en_routes + ['/insights/new-year-attention/', '/insights/permanent-sales/', '/insights/ai-spend-your-money/', '/insights/personal-data-receipt/', '/insights/marketing-and-infinite-scroll/', '/insights/unused-christmas-gift-cards/', '/insights/pay-it-forward/', '/insights/premium-brand-authenticity/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/']
 from academic_routes import TR_ROUTES, turkish_route
 assert set(all_routes) == set(TR_ROUTES)
 tool_routes = ['/tools/', '/tools/sample-size/', '/tools/statistical-test/', '/tools/cronbach-alpha/', '/tools/descriptive-statistics/', '/tools/pearson-correlation/', '/tools/cohens-d/', '/tools/net-salary/', '/tools/mortgage/', '/tools/ev-charging/', '/tools/deposit-interest/', '/tools/electricity-cost/', '/tools/rent-vs-buy/', '/tools/apa7-citation-generator/', '/tools/reference-consistency-checker/', '/tools/word-count-planner/']
@@ -267,12 +267,12 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                     assert page.locator(f'.bo-hero a[href="{prefix}{archive}"]').count() == 1
                     latest = page.locator(f'.bo-section-head:has(a[href="{prefix}{archive}"]) + .bo-grid .bo-card')
                     assert latest.count() == 2, f'Expected two latest notes: {route}'
-                    for index, slug in enumerate(('permanent-sales', 'ai-spend-your-money')):
+                    for index, slug in enumerate(('new-year-attention', 'permanent-sales')):
                         article_route = f'/insights/{slug}/'
                         if prefix: article_route = turkish_route(article_route)
                         assert latest.nth(index).get_attribute('href') == prefix + article_route
                 if route in ('/media/', '/tr/medya/'):
-                    for target in ('/insights/permanent-sales/', '/insights/ai-spend-your-money/', '/insights/personal-data-receipt/', '/insights/marketing-and-infinite-scroll/', '/insights/unused-christmas-gift-cards/', '/insights/pay-it-forward/', '/insights/premium-brand-authenticity/'):
+                    for target in ('/insights/new-year-attention/', '/insights/permanent-sales/', '/insights/ai-spend-your-money/', '/insights/personal-data-receipt/', '/insights/marketing-and-infinite-scroll/', '/insights/unused-christmas-gift-cards/', '/insights/pay-it-forward/', '/insights/premium-brand-authenticity/'):
                         if route.startswith('/tr/'): target = '/tr' + turkish_route(target)
                         assert page.locator(f'.bo-card[href="{target}"]').count() == 1
                 if route in ('/insights/', '/tr/arastirma-notlari/'):

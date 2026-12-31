@@ -11,7 +11,7 @@ from html import escape
 from urllib.parse import urlsplit
 
 root = Path(sys.argv[1])
-routes = ('/insights/permanent-sales/', '/insights/ai-spend-your-money/', '/insights/personal-data-receipt/', '/insights/marketing-and-infinite-scroll/', '/insights/unused-christmas-gift-cards/', '/insights/pay-it-forward/','/insights/premium-brand-authenticity/', '/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/')
+routes = ('/insights/new-year-attention/', '/insights/permanent-sales/', '/insights/ai-spend-your-money/', '/insights/personal-data-receipt/', '/insights/marketing-and-infinite-scroll/', '/insights/unused-christmas-gift-cards/', '/insights/pay-it-forward/','/insights/premium-brand-authenticity/', '/', '/research/', '/publications/', '/teaching/', '/projects/', '/cv/', '/updates/', '/contact/', '/media/', '/insights/', '/media-kit/', '/insights/video-meeting-fatigue/', '/insights/hybrid-working/', '/insights/impulse-buying/', '/insights/social-media-purchasing/', '/insights/digital-fatigue-at-work/', '/insights/online-discounts/', '/insights/supermarket-shopping-paths/', '/insights/black-friday-consumer-value/', '/insights/ai-christmas-shopping/', '/insights/january-consumer-behaviour/', '/insights/christmas-instalment-shopping/', '/insights/christmas-delivery-scam-messages/', '/insights/why-we-advertise-spotify-for-free/', '/insights/free-returns-and-consumer-behaviour/', '/insights/is-zoom-fatigue-still-a-thing/', '/insights/subscription-cancellation/', '/insights/after-hours-work-messages/', '/insights/buy-now-pay-later-consumer-behaviour/', '/insights/discount-psychology-reference-prices/')
 assert set(TR_ROUTES) == set(routes), 'Every bilingual page needs an explicit Turkish URL'
 assert len(set(TR_ROUTES.values())) == len(routes), 'Duplicate Turkish URLs'
 terms = dict(line.split('|', 1) for line in Path('scripts/turkish-translations.txt').read_text(encoding='utf-8').splitlines() if '|' in line)
@@ -51,6 +51,7 @@ def translate(text):
 
 # Search metadata is kept apart from the visible page headings and translations.
 SEO = {
+  "/insights/new-year-attention/": ["Who Will Get Your Attention in 2027? | Burak Öçlü","2027’de dikkatinizi kime vereceksiniz? | Burak Öçlü","Technology can save us time. As we enter 2027, how much of that time do we actually get back?","Teknoloji bize zaman kazandırabiliyor. Peki 2027’ye girerken kazandığımız bu zamanın ne kadarını kendimize ayırabiliyoruz?"],
   "/insights/permanent-sales/": ["If Everything Is Always on Sale, What Is the Real Price? | Burak Öçlü","Her Gün İndirim Varsa, Gerçek Fiyat Nedir? | Burak Öçlü","How repeated discounts can change the price we expect to pay, and why that matters for retailers and shoppers.","Tekrarlanan indirimler bir ürüne ödemeyi beklediğimiz fiyatı nasıl değiştirir?"],
   "/insights/unused-christmas-gift-cards/": ["The Christmas Gift You Keep Saving for Later | Burak Öçlü","Bir türlü harcamaya kıyamadığımız hediye kartları | Burak Öçlü","Why might a €50 bookshop voucher stay in a drawer while you pay for books with your own money?","Kitap parasını kendi cebinizden öderken 1.500 TL’lik hediye kartınız neden hâlâ çekmecede duruyor?"],
   "/insights/marketing-and-infinite-scroll/": ["When Does Good Marketing Become Bad Design? | Burak Öçlü","İyi pazarlama ne zaman kötü tasarıma dönüşür? | Burak Öçlü","A longer visit looks good in a marketing report. Would the person who stayed agree?","Bir uygulamada daha uzun vakit geçirmek pazarlama raporunda iyi görünüyor. Peki kullanıcı da öyle mi düşünüyor?"],
@@ -251,6 +252,7 @@ PERSON_ID = en_host + '/#person'
 PERSON_NAME = 'Burak Öçlü'
 INSTITUTION = 'https://www.tudublin.ie/explore/faculties-and-schools/business/marketing-and-entrepreneurship/people/dr-burak-oclu.php'
 RELATED = {
+    '/insights/new-year-attention/': ('/research/#fatigue', '/insights/marketing-and-infinite-scroll/', '/insights/after-hours-work-messages/'),
     '/insights/permanent-sales/': ('/research/#behaviour', '/insights/discount-psychology-reference-prices/', '/insights/black-friday-consumer-value/'),
     '/insights/unused-christmas-gift-cards/': ('/research/#behaviour', '/insights/personal-data-receipt/', '/insights/marketing-and-infinite-scroll/'),
     '/insights/marketing-and-infinite-scroll/': ('/research/#marketing', '/insights/unused-christmas-gift-cards/', '/insights/personal-data-receipt/'),
@@ -300,6 +302,7 @@ def jsonld(doc, key, data, tag=None):
 # Each article may opt in to a pair of small local cover assets. JPEG is
 # used for social crawlers; modern browsers select WebP without downloading both.
 COVERS = {
+    '/insights/new-year-attention/': {'en': ('new-year-attention-en', 'An analogue clock near midnight beside a phone with its screen off'), 'tr': ('new-year-attention-tr', 'Gece yarısına yaklaşan bir saat ve ekranı kapalı bir telefon')},
     '/insights/buy-now-pay-later-consumer-behaviour/': {
         'en': ('buy-now-pay-later-consumer-behaviour-en', 'Headphones, payment cards and four emerald tokens illustrating instalment payments.'),
         'tr': ('buy-now-pay-later-consumer-behaviour-tr', 'Taksitli ödemeyi anlatan kulaklık, ödeme kartları ve dört zümrüt renkli jeton.'),
