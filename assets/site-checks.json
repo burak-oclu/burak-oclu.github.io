@@ -54,6 +54,11 @@
       "passed": true
     },
     {
+      "route": "/insights/new-year-attention/",
+      "width": 320,
+      "passed": true
+    },
+    {
       "route": "/insights/permanent-sales/",
       "width": 320,
       "passed": true
@@ -235,6 +240,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 320,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/2027-dikkatinizi-kime-vereceksiniz/",
       "width": 320,
       "passed": true
     },
@@ -804,6 +814,11 @@
       "passed": true
     },
     {
+      "route": "/insights/new-year-attention/",
+      "width": 390,
+      "passed": true
+    },
+    {
       "route": "/insights/permanent-sales/",
       "width": 390,
       "passed": true
@@ -985,6 +1000,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 390,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/2027-dikkatinizi-kime-vereceksiniz/",
       "width": 390,
       "passed": true
     },
@@ -1554,6 +1574,11 @@
       "passed": true
     },
     {
+      "route": "/insights/new-year-attention/",
+      "width": 768,
+      "passed": true
+    },
+    {
       "route": "/insights/permanent-sales/",
       "width": 768,
       "passed": true
@@ -1735,6 +1760,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 768,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/2027-dikkatinizi-kime-vereceksiniz/",
       "width": 768,
       "passed": true
     },
@@ -2304,6 +2334,11 @@
       "passed": true
     },
     {
+      "route": "/insights/new-year-attention/",
+      "width": 1024,
+      "passed": true
+    },
+    {
       "route": "/insights/permanent-sales/",
       "width": 1024,
       "passed": true
@@ -2485,6 +2520,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/2027-dikkatinizi-kime-vereceksiniz/",
       "width": 1024,
       "passed": true
     },
@@ -3054,6 +3094,11 @@
       "passed": true
     },
     {
+      "route": "/insights/new-year-attention/",
+      "width": 1440,
+      "passed": true
+    },
+    {
       "route": "/insights/permanent-sales/",
       "width": 1440,
       "passed": true
@@ -3235,6 +3280,11 @@
     },
     {
       "route": "/tr/medya/",
+      "width": 1440,
+      "passed": true
+    },
+    {
+      "route": "/tr/arastirma-notlari/2027-dikkatinizi-kime-vereceksiniz/",
       "width": 1440,
       "passed": true
     },
